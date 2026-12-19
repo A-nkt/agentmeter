@@ -27,7 +27,7 @@
 <main>
 <section>
 <h1>AIの利用枠、あとどれだけ？<br>Macのメニューバーで。</h1>
-<p class="lead">Claude Code、Codex、Gemini CLI、GitHub Copilot CLI、OpenCode。使っているコーディングエージェントの残りと回復の時刻を、メニューバーに並べて表示します。止まる前に作業を切り替えられます。Pro では、何が枠を食ったかを作業ごとにレポートにします。</p>
+<p class="lead">Claude Code、Codex、Gemini CLI、GitHub Copilot CLI、OpenCode。使っているコーディングエージェントの残りと回復の時刻を、メニューバーに並べて表示します。止まる前に作業を切り替えられます。Pro では、何が枠を食ったかを作業ごとにレポートにします。Claude Code と Codex を一日中使う人のために。読むのはこの Mac のログだけで、ログインもキーチェーンへのアクセスもいりません。</p>
 <div class="bar" aria-label="メニューバーの表示例">
 <div class="chip">C 65%・3:15&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code・Codex・Gemini CLI・Copilot CLI を並べて</small></div>
 <div class="chip">C 上限・0:33&nbsp;&nbsp;X 64%<small>上限中・回復まで33分</small></div>
@@ -38,19 +38,21 @@
 <section id="features">
 <h2>できること</h2>
 <div class="cards">
-<div class="card"><h3>上限の近さがわかる</h3><p>上限に達したときの概算額を覚えておき、いまの枠でその何%を使ったかを表示します。「あと少しで止まりそう」が数字でわかります。</p></div>
+<div class="card"><h3>上限の近さがわかる</h3><p>上限に達したときの概算額を覚えておき、いまの枠でその何%を使ったかを表示します。「あと少しで止まりそう」が数字でわかります。Claude Code の公式の使用率を取り込めば、「経過 40%・使用 52%（12 ポイント速い）」のようにペースを表示し、1週間の枠の1日あたりの目安も出します（平日だけで数えることもできます）。</p></div>
 <div class="card"><h3>回復の時刻を正確に</h3><p>上限に達すると、Claude Code がログに残す公式の回復時刻を読み取ります。上限中は回復までの残り時間を表示します。</p></div>
 <div class="card"><h3>複数アカウントを同時に</h3><p>アカウントを使い分けていても、切り替えずに並べて表示します（C1・C2）。どのアカウントに余裕があるかが、ひと目でわかります。</p></div>
 <div class="card"><h3>Codex もまとめて</h3><p>Codex の5時間枠と週の枠の使用率、回復までの時間を表示します。クレジットを使い切ったという通知も表示します。</p></div>
 <div class="card"><h3>Gemini CLI・Copilot CLI・OpenCode も</h3><p>Gemini CLI は今日のリクエスト数を、選んだ1日の上限と比べます。Copilot CLI は今月の GitHub の AI クレジットを、プランの月の付与と比べます。OpenCode は今日のトークンと金額を表示します。</p></div>
-<div class="card"><h3>見せ方を選べる</h3><p>メニューバーは、詳しく・短く・使用率だけ・回復までの時間だけ・アイコンのゲージだけ、の5通り。ツールごとに色のついた文字のバッジで見分けられます。常に手前に出る小さなウィンドウに、バーで並べることもできます。</p></div>
-<div class="card"><h3>ターミナルからも</h3><p><code>agentmeter --line</code> で1行、<code>agentmeter --json</code> で JSON を出します。tmux、SketchyBar、Raycast、自作のスクリプトに。動いているアプリの最新の値を使うので、すぐ返ります。</p></div>
-<div class="card"><h3>近づいたら通知</h3><p>前回の上限の70%・90%、Codex の80%・上限で通知します。回復したときも知らせるので、待っている間は別の作業に集中できます。</p></div>
-<div class="card"><h3>何が枠を使ったか <small>Pro</small></h3><p>作業（セッション）の名前ごと、フォルダごとに、どれがどれだけ使ったかを表示します。「このペースだと何時に上限」も予測します。</p></div>
-<div class="card"><h3>レポート <small>Pro</small></h3><p>直近7・30・90日を1枚にまとめます。API 換算でプラン料金の何倍ぶん使ったか、どこを減らせるかがわかります。ログが消えた後も履歴は残ります。</p></div>
-<div class="card"><h3>セッションの状態 <small>Pro</small></h3><p>並べて走らせているセッションの、どれが動いていて、どれがあなたの返事を待っているかを一覧にします。長い作業が終わったら通知します。キャッシュが切れたセッションには、戻るといくらかかるかも出します。</p></div>
+<div class="card"><h3>見せ方を選べる</h3><p>メニューバーは、詳しく・短く・使用率だけ・回復までの時間だけ・アイコンのゲージだけ、の5通り。使った量の代わりに残りを出すこともできます。ツールごとに色のついた文字のバッジで見分けられます。常に手前に出る小さなウィンドウに、バーで並べることもできます。画面共有のときは、作業名とフォルダ名を伏せられます。⌥⌘U で詳細を開き、使用量を画像でコピーできます。エージェントが動いている間は、こまめに更新します。</p></div>
+<div class="card"><h3>ターミナルからも</h3><p><code>agentmeter --line</code> で1行、<code>agentmeter --json</code> で JSON を出します。tmux、SketchyBar、Raycast、自作のスクリプトに。動いているアプリの最新の値を使うので、すぐ返ります。自分のステータスラインを設定していなければ、Claude Code のステータスラインに AgentMeter の1行を出せます。</p></div>
+<div class="card"><h3>近づいたら通知</h3><p>通知する段階を選べます（70%・90%、50%・75%・90% など）。上限や1週間の枠が回復したときも知らせるので、待っている間は別の作業に集中できます。Pro では、1週間の枠を使い残しそうなときと、今日の使用量がいつもの3倍になったときにも知らせます。</p></div>
+<div class="card"><h3>何が枠を使ったか <small>Pro</small></h3><p>作業（セッション）の名前ごと、フォルダごとに、どれがどれだけ使ったかを表示します。消費の速さ（1時間あたりの金額）と、「このペースだと何時に上限」の予測も出します。</p></div>
+<div class="card"><h3>レポート <small>Pro</small></h3><p>直近7・30・90日を1枚にまとめます。API 換算でプラン料金の何倍ぶん使ったか（月末の見込みも）、どこを減らせるかがわかります。ヒートマップ、曜日ごとの平均、モデルごとの表、キャッシュのヒット率、前の期間との比較も。CSV と JSON に書き出せます。ログが消えた後も履歴は残ります。</p></div>
+<div class="card"><h3>セッションの状態 <small>Pro</small></h3><p>並べて走らせているセッションの、どれが動いていて、どれがあなたの返事を待っているかを一覧にします。クリックすると、そのセッションのターミナルを前に出します。長い作業が終わったら通知します。キャッシュが切れたセッションには、戻るといくらかかるかも出します。</p></div>
+<div class="card"><h3>呼ばれたらすぐわかる <small>Pro</small></h3><p>Claude Code が許可の確認やあなたの入力を待ち始めたら、すぐに通知します。スマホにも送れます。Claude Code の hook の仕組みを使い、ほかの hook はそのまま残します。</p></div>
 <div class="card"><h3>切り替え先の案内 <small>Pro</small></h3><p>上限が近づくと、いちばん余裕のあるアカウントやツールを1行で示します。「次はどれを使うか」で迷いません。</p></div>
-<div class="card"><h3>スマホに通知 <small>Pro</small></h3><p>「上限に達した」「回復した」「返事を待っています」「週のまとめ」などの通知を、スマホにも送れます。送り先は ntfy（無料のアプリ、登録不要）か、Slack・Discord の Webhook。送るのは通知の題と本文だけで、ログは送りません。初期設定ではオフです。</p></div>
+<div class="card"><h3>スマホに通知 <small>Pro</small></h3><p>「上限に達した」「回復した」「許可を待っています」「返事を待っています」「週のまとめ」などの通知を、スマホにも送れます。送り先は ntfy（無料のアプリ、登録不要）か、Slack・Discord の Webhook。送るのは通知の題と本文だけで、ログは送りません。初期設定ではオフです。</p></div>
+<div class="card"><h3>エージェントからも使える</h3><p>MCP サーバー（<code>agentmeter --mcp</code>）を内蔵しているので、Claude Code や Codex が <code>check_limit</code> で自分の残りを確かめられます。<code>agentmeter --guard 90</code> は上限が近いとエラーで終わるので、スクリプトや hook で止めどきに使えます。エージェントが動いている間、Mac をスリープさせない設定もあります。<a href="#mcp">設定のしかた</a></p></div>
 <div class="card"><h3>金額の目安</h3><p>トークン数をモデルごとの公開価格で円に換算します。今日の合計、モデル別の内訳も確認できます。</p></div>
 <div class="card"><h3>17の言語、好きな通貨</h3><p>日本語、English、简体中文、繁體中文、한국어、Deutsch、Français、Español、Português、Italiano、Nederlands、Polski、Русский、Українська、Türkçe、Tiếng Việt、Bahasa Indonesia。時刻は地域の書き方（12時間制・24時間制）に合わせます。金額は日本語なら円、ほかはドルが既定で、ユーロ・ポンド・ルピーなどにも切り替えられます（レートは自分で入れます。通信はしません）。</p></div>
 </div>
@@ -74,6 +76,9 @@ brew install --cask agentmeter</code></pre>
 <p>自前の tap から入れます。<code>agentmeter</code> コマンドも一緒に入ります。</p>
 <h3>zip をダウンロード</h3>
 <p><a href="https://github.com/A-nkt/agentmeter/releases/latest">AgentMeter.zip (GitHub Releases)</a> を開いて、AgentMeter をアプリケーションフォルダに移します。ブラウザで落とした場合は、初回に macOS の確認が出ることがあります。そのときは、システム設定の「プライバシーとセキュリティ」から開くことを許可してください。</p>
+<h3 id="mcp">エージェントに残りを確かめさせる</h3>
+<pre><code>claude mcp add agentmeter -- /Applications/AgentMeter.app/Contents/MacOS/AgentMeter --mcp</code></pre>
+<p>AgentMeter の MCP サーバーを Claude Code に登録します。長い作業の前に、Claude Code が <code>check_limit</code> で残りを確かめられます。Codex なら、<code>agentmeter --install-mcp codex</code> が ~/.codex/config.toml に足す内容を出します。スクリプトや hook では、<code>agentmeter --guard 90</code> がどれかのツールが90%以上のときにエラーで終わります。どれもこの Mac の中だけで動きます。</p>
 <h3>取り除く</h3>
 <pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/uninstall.sh | sh</code></pre>
 <p>Claude Code のステータスラインを連携の前の状態に戻してから、アプリとコマンドを消します。履歴と設定は残します（消すときは <code>AGENTMETER_PURGE=1</code> を付けます）。</p>
@@ -81,28 +86,30 @@ brew install --cask agentmeter</code></pre>
 
 <section id="compare">
 <h2>無料のメーターとの違い</h2>
-<p>残量を出すだけなら、無料の CodexBar や ccusage で十分なことも多いです。違いを正直に並べます。</p>
+<p>残量を出すだけなら、無料の CodexBar や ccusage で十分なことも多いです。AgentMeter は、Claude Code と Codex をたくさん使い、すべてを自分の Mac の中で済ませたい人のためのものです。違いを正直に並べます。</p>
 <div class="compare">
 <table>
 <thead><tr><th></th><th>AgentMeter</th><th>CodexBar</th><th>ccusage</th></tr></thead>
 <tbody>
 <tr><th>形</th><td>Mac のメニューバー</td><td>Mac のメニューバー</td><td>ターミナルのコマンド</td></tr>
-<tr><th>価格</th><td>メーターは無料、Pro は買い切り</td><td>無料（オープンソース）</td><td>無料（オープンソース）</td></tr>
+<tr><th>価格</th><td>メーターは無料、Pro は買い切り 600円</td><td>無料（オープンソース）</td><td>無料（オープンソース）</td></tr>
 <tr><th>対応ツールの数</th><td>5つ</td><td>100以上</td><td>Claude Code ほか</td></tr>
 <tr><th>数字の出どころ</th><td>この Mac のログ（Claude Code は公式の使用率の取り込みも可）</td><td>提供元への問い合わせを含む</td><td>この Mac のログ</td></tr>
 <tr><th>キーチェーンの確認</th><td>出ない（キーチェーンを使わない）</td><td>出ることがある（利用者の報告あり）</td><td>出ない</td></tr>
 <tr><th>複数アカウント</th><td>同時に並べて表示</td><td>切り替えて表示</td><td>フォルダを指定して集計</td></tr>
-<tr><th>何が枠を食ったか</th><td>作業名・フォルダ別、5時間枠に対する内訳、7・30・90日のレポート（Pro）</td><td>履歴のグラフ</td><td>日・週・月・セッション・プロジェクト別の集計</td></tr>
-<tr><th>スマホへの通知</th><td>ntfy・Slack・Discord（Pro、初期設定ではオフ）</td><td>確認できず</td><td>確認できず</td></tr>
+<tr><th>何が枠を食ったか</th><td>作業名・フォルダ別、5時間枠に対する内訳、ヒートマップやモデル別の表つきの7・30・90日のレポート、CSV・JSON 書き出し（Pro）</td><td>履歴のグラフ</td><td>日・週・月・セッション・プロジェクト別の集計</td></tr>
+<tr><th>スマホへの通知</th><td>ntfy・Slack・Discord（Pro、初期設定ではオフ）</td><td>—</td><td>—</td></tr>
+<tr><th>許可の確認・入力待ちの即時通知</th><td>Claude Code、Mac とスマホに（Pro）</td><td>—</td><td>—</td></tr>
+<tr><th>エージェント向けの MCP サーバー</th><td>あり（<code>check_limit</code>）、スクリプト向けの <code>--guard</code> も</td><td>—</td><td>あり</td></tr>
 </tbody>
 </table>
 </div>
-<p class="note">2026年12月時点の公開情報をもとにした比較です。「確認できず」は、公開情報で見つけられなかったという意味です。間違いがあれば直します。たくさんのサービスを1か所で見たいなら CodexBar、ターミナルで細かく集計したいなら ccusage が向いています。</p>
+<p class="note">2026年12月時点の公開情報をもとにした比較です。「—」は、公開情報で見つけられなかったという意味です。間違いがあれば直します。たくさんのサービスを1か所で見たいなら CodexBar、ターミナルで細かく集計したいなら ccusage が向いています。</p>
 </section>
 
 <section id="privacy">
 <h2>ふだんは通信しない、ログインもいらない</h2>
-<p>AgentMeter が読むのは、この Mac にある Claude Code（~/.claude）、Codex（~/.codex）、Gemini CLI（~/.gemini）、Copilot CLI（~/.copilot）、OpenCode（~/.local/share/opencode）のログだけです。ログの内容を外部に送りません。アカウントの連携や API キーも、キーチェーンへのアクセスも必要ありません。</p>
+<p>AgentMeter が読むのは、この Mac にある Claude Code（~/.claude）、Codex（~/.codex）、Gemini CLI（~/.gemini）、Copilot CLI（~/.copilot）、OpenCode（~/.local/share/opencode）のログだけです。ログの内容を外部に送りません。アカウントの連携や API キーも、キーチェーンへのアクセスも必要ありません。MCP サーバーや Claude Code の hook も、この Mac の中だけで動きます。</p>
 <p>インターネットに接続するのは、スマホへの通知（Pro）を自分で設定したときだけです。そのときも、送るのは通知の題と本文だけで、送り先は選んだサービス（ntfy、Slack、Discord）です。初期設定ではオフです。くわしくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
 </section>
 
@@ -128,7 +135,7 @@ brew install --cask agentmeter</code></pre>
 <dt>ログの形式が変わったら？</dt>
 <dd>読めない行が増えると、0 を表示せずに「ログの形式が変わった可能性があります」と警告します。</dd>
 <dt>無料で使えますか？</dt>
-<dd>はい。メーター本体（5つのツールの使用量・回復時刻・基本の通知・表示の切り替え・ターミナルのコマンド）はずっと無料です。Pro では、上限に達する時刻の予測、何が枠を使ったかの内訳、直近7・30・90日のレポート、セッションの状態、スマホへの通知が加わります。最初の14日間は Pro を試せます。ライセンスキーの確認もこの Mac の中だけで行い、通信はしません。</dd>
+<dd>はい。メーター本体（5つのツールの使用量・回復時刻・基本の通知・表示の切り替え・ターミナルのコマンド）はずっと無料です。Pro では、上限に達する時刻の予測と消費の速さ、何が枠を使ったかの内訳、直近7・30・90日のレポートと書き出し、セッションの状態、許可の確認の即時通知、追加の通知、スマホへの通知が加わります。最初の14日間は Pro を試せます。ライセンスキーの確認もこの Mac の中だけで行い、通信はしません。</dd>
 <dt>対応環境は？</dt>
 <dd>macOS 13 以降です。対応しているツールのどれかを、同じ Mac で使っている必要があります。</dd>
 </dl>
@@ -139,6 +146,7 @@ brew install --cask agentmeter</code></pre>
 <h2>価格</h2>
 <p><strong>メーターは無料。Pro は買い切り 600円</strong></p>
 <p>Pro は14日間試せます。1つのライセンスで、ご自身が使う Mac すべてに入れられます。macOS 13 以降向け。</p>
+<p class="note">参考までに、Mac 向けのほかの有料の使用量メーターは $6.99〜$19.99 です（SessionWatcher、AIStats、CUStats、Vibe Island。2026年12月時点）。</p>
 <!-- buy --><p><a class="buy" href="https://buy.stripe.com/5kQcN41BW90UaM742L6c001">Pro を購入する</a></p>
 <p class="note">お支払いは Stripe が扱い、明細には「Link」と表示されます。ライセンスキーは支払いの直後に画面に表示されます。控えておいてください。確認はお使いの Mac の中だけで行います。</p>
 <p class="note">中国、ロシア、キューバ、イラン、北朝鮮、シリア、コソボ、アセンション島、トリスタンダクーニャからは Pro を購入できません（決済サービスの制限）。無料のメーターはどこでも使えます。</p><!-- /buy -->

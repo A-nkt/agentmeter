@@ -27,7 +27,7 @@
 <main>
 <section>
 <h1>还剩多少？<br>菜单栏里一眼就知道。</h1>
-<p class="lead">Claude Code、Codex、Gemini CLI、GitHub Copilot CLI、OpenCode。AgentMeter 把它们各自的剩余额度和重置时间并排放在菜单栏里——在被限流之前就能及时切换。Pro 版更进一步，按会话显示是什么用掉了你的额度。</p>
+<p class="lead">Claude Code、Codex、Gemini CLI、GitHub Copilot CLI、OpenCode。AgentMeter 把它们各自的剩余额度和重置时间并排放在菜单栏里——在被限流之前就能及时切换。Pro 版更进一步，按会话显示是什么用掉了你的额度。专为整天运行 Claude Code 和 Codex 的人打造：只读取你 Mac 上的日志——无需登录，也不访问钥匙串。</p>
 <div class="bar" aria-label="菜单栏示例">
 <div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code、Codex、Gemini CLI 和 Copilot CLI 并排显示</small></div>
 <div class="chip">C 上限・0:30&nbsp;&nbsp;X 64%<small>已达上限 · 30 分钟后重置</small></div>
@@ -38,19 +38,21 @@
 <section id="features">
 <h2>功能</h2>
 <div class="cards">
-<div class="card"><h3>知道离上限有多近</h3><p>AgentMeter 会记住你上一次触达上限时已经用掉的量，并显示当前窗口已用了其中的多少。</p></div>
+<div class="card"><h3>知道离上限有多近</h3><p>AgentMeter 会记住你上一次触达上限时已经用掉的量，并显示当前窗口已用了其中的多少。打开 Claude Code 的官方数值后，还能看到你的节奏——“窗口已过 40%，已用 52%（比节奏快 12 个百分点）”——以及每周窗口的每日预算（也可以只算工作日）。</p></div>
 <div class="card"><h3>精确的重置时间</h3><p>触达上限时，Claude Code 会把官方重置时间写入日志。AgentMeter 读取后开始倒计时。</p></div>
 <div class="card"><h3>多个账号同时显示</h3><p>如果你使用多个账号，它们会并排显示（C1、C2），无需切换。一眼就能看出哪个还有余量。</p></div>
 <div class="card"><h3>也支持 Codex</h3><p>显示 Codex 的 5 小时和每周用量及重置时间，当工作区的额度（credits）用完时还会提前提醒。</p></div>
 <div class="card"><h3>Gemini CLI、Copilot CLI、OpenCode</h3><p>Gemini CLI：今日请求数对比你选择的每日上限。Copilot CLI：本月 GitHub AI credits 对比所在套餐的每月额度。OpenCode：今日 token 数和费用。</p></div>
-<div class="card"><h3>按你的喜好显示</h3><p>五种菜单栏样式：详细、紧凑、仅用量、仅距重置时间，或仅图标仪表。每个工具都有自己的彩色字母徽章。也可以保留一个带进度条的置顶小窗口。</p></div>
-<div class="card"><h3>在终端中使用</h3><p><code>agentmeter --line</code> 输出一行文字，<code>agentmeter --json</code> 输出 JSON。适用于 tmux、SketchyBar、Raycast 或你自己的脚本。它复用正在运行的应用的最新数值，因此能立即返回。</p></div>
-<div class="card"><h3>通知</h3><p>在达到上次上限的 70% 和 90% 时通知；Codex 则在 80% 和 100% 时通知——额度重置时也会再次通知。</p></div>
-<div class="card"><h3>是什么用掉了你的窗口 <small>Pro</small></h3><p>按会话名称和文件夹查看用量，并按当前速度预测何时会触达上限。</p></div>
-<div class="card"><h3>报告 <small>Pro</small></h3><p>一页展示 7、30、90 天：按 API 价格计算，你用掉了套餐价格的多少倍，以及哪些地方可以节省。即使日志被删除，历史记录依然保留。</p></div>
-<div class="card"><h3>会话状态 <small>Pro</small></h3><p>查看并行的会话中哪些正在工作、哪些在等你，较长的回复完成时收到通知，还能看到回到缓存已过期的会话需要多少成本。</p></div>
+<div class="card"><h3>按你的喜好显示</h3><p>五种菜单栏样式：详细、紧凑、仅用量、仅距重置时间，或仅图标仪表——可显示已用量或剩余量。每个工具都有自己的彩色字母徽章。也可以保留一个带进度条的置顶小窗口。共享屏幕时，隐私模式会隐藏会话标题和文件夹；⌥⌘U 打开详情；还能把用量复制为图片。智能体工作时刷新会加快。</p></div>
+<div class="card"><h3>在终端中使用</h3><p><code>agentmeter --line</code> 输出一行文字，<code>agentmeter --json</code> 输出 JSON。适用于 tmux、SketchyBar、Raycast 或你自己的脚本。它复用正在运行的应用的最新数值，因此能立即返回。如果你没有自己的状态栏，Claude Code 的状态栏可以显示 AgentMeter 的这一行。</p></div>
+<div class="card"><h3>通知</h3><p>自选通知档位（70/90%、50/75/90% 等），额度或每周窗口重置时也会再次通知。Pro 还会在你即将剩下部分每周额度用不完时提前提醒，并在今日花费达到平时的 3 倍时通知你。</p></div>
+<div class="card"><h3>是什么用掉了你的窗口 <small>Pro</small></h3><p>按会话名称和文件夹查看用量、消耗速度（$/小时），并按当前速度预测何时会触达上限。</p></div>
+<div class="card"><h3>报告 <small>Pro</small></h3><p>一页展示 7、30、90 天：按 API 价格计算，你用掉了套餐价格的多少倍（含月底预测），哪些地方可以节省，以及热力图、按星期的平均值、按模型的表格、缓存命中率和与上一周期的对比。可导出为 CSV 或 JSON。即使日志被删除，历史记录依然保留。</p></div>
+<div class="card"><h3>会话状态 <small>Pro</small></h3><p>查看并行的会话中哪些正在工作、哪些在等你，点击即可跳转到它所在的终端。较长的回复完成时收到通知，还能看到回到缓存已过期的会话需要多少成本。</p></div>
+<div class="card"><h3>需要你时立刻知道 <small>Pro</small></h3><p>当 Claude Code 请求权限或等待你输入时，你会立即收到通知——在 Mac 上，也可以在手机上。它使用 Claude Code 自带的 hooks，不会改动你的其他 hooks。</p></div>
 <div class="card"><h3>该切换到哪里 <small>Pro</small></h3><p>额度快用完时，一行提示告诉你哪个账号或工具余量最多，下一步该用哪个就清楚了。</p></div>
-<div class="card"><h3>手机通知 <small>Pro</small></h3><p>“已达上限”“已重置”“轮到你了”、每周摘要等提醒也能发到手机，通过 ntfy（免费应用，无需注册）或 Slack、Discord 的 webhook。只发送通知的标题和正文，绝不发送你的日志。默认关闭。</p></div>
+<div class="card"><h3>手机通知 <small>Pro</small></h3><p>“已达上限”“已重置”“需要你的许可”“轮到你了”、每周摘要等提醒也能发到手机，通过 ntfy（免费应用，无需注册）或 Slack、Discord 的 webhook。只发送通知的标题和正文，绝不发送你的日志。默认关闭。</p></div>
+<div class="card"><h3>为智能体而生</h3><p>Claude Code 和 Codex 可以通过内置的 MCP 服务器自行查询额度（<code>agentmeter --mcp</code>，工具 <code>check_limit</code>）。<code>agentmeter --guard 90</code> 会在接近上限时以非零状态退出，适用于脚本和 hooks。还可以在智能体工作时防止 Mac 休眠。<a href="#mcp">设置方法</a></p></div>
 <div class="card"><h3>费用估算</h3><p>按公开的 API 价格对各模型的 token 计价，显示今日总计和按模型的明细。</p></div>
 <div class="card"><h3>17 种语言，任意货币</h3><p>English、日本語、简体中文、繁體中文、한국어、Deutsch、Français、Español、Português、Italiano、Nederlands、Polski、Русский、Українська、Türkçe、Tiếng Việt 和 Bahasa Indonesia。时间格式跟随你所在的地区（12 或 24 小时制）。费用默认以美元显示；可选择其他货币（EUR、GBP、INR、BRL 等）并自行设定汇率——不会联网获取任何数据。</p></div>
 </div>
@@ -74,6 +76,9 @@ brew install --cask agentmeter</code></pre>
 <p>从我们自己的 tap 安装，包含 <code>agentmeter</code> 命令。</p>
 <h3>下载 zip</h3>
 <p>打开 <a href="https://github.com/A-nkt/agentmeter/releases/latest">AgentMeter.zip (GitHub Releases)</a>，把 AgentMeter 移到“应用程序”文件夹。如果是用浏览器下载的，首次打开时 macOS 可能会要求确认；请在“系统设置 › 隐私与安全性”中允许。</p>
+<h3 id="mcp">让智能体查询自己的额度</h3>
+<pre><code>claude mcp add agentmeter -- /Applications/AgentMeter.app/Contents/MacOS/AgentMeter --mcp</code></pre>
+<p>把 AgentMeter 内置的 MCP 服务器注册到 Claude Code，这样它就能在执行长任务前调用 <code>check_limit</code>。对于 Codex，<code>agentmeter --install-mcp codex</code> 会输出需要添加到 ~/.codex/config.toml 的内容。在脚本和 hooks 中，<code>agentmeter --guard 90</code> 会在任一工具达到 90% 或以上时以非零状态退出。这一切都在你的 Mac 上运行。</p>
 <h3>卸载</h3>
 <pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/uninstall.sh | sh</code></pre>
 <p>把 Claude Code 的状态栏恢复成之前的样子，然后移除应用和命令。历史记录和设置会保留（加上 <code>AGENTMETER_PURGE=1</code> 可一并删除）。</p>
@@ -81,28 +86,30 @@ brew install --cask agentmeter</code></pre>
 
 <section id="compare">
 <h2>与免费工具有何不同</h2>
-<p>如果你只需要剩余百分比，免费的 CodexBar 或 ccusage 可能就足够了。下面如实列出差异。</p>
+<p>如果你只需要剩余百分比，免费的 CodexBar 或 ccusage 可能就足够了。AgentMeter 面向大量使用 Claude Code 和 Codex、并希望一切都留在自己 Mac 上的人。下面如实列出差异。</p>
 <div class="compare">
 <table>
 <thead><tr><th></th><th>AgentMeter</th><th>CodexBar</th><th>ccusage</th></tr></thead>
 <tbody>
 <tr><th>是什么</th><td>Mac 菜单栏应用</td><td>Mac 菜单栏应用</td><td>终端命令</td></tr>
-<tr><th>价格</th><td>计量器免费，Pro 一次性付费</td><td>免费（开源）</td><td>免费（开源）</td></tr>
+<tr><th>价格</th><td>计量器免费，Pro 一次性 $3.99</td><td>免费（开源）</td><td>免费（开源）</td></tr>
 <tr><th>支持的工具</th><td>5 个</td><td>100+</td><td>Claude Code 等</td></tr>
 <tr><th>数据来源</th><td>Mac 上的本地日志（可导入 Claude Code 的官方数值）</td><td>包括向服务商查询</td><td>Mac 上的本地日志</td></tr>
 <tr><th>钥匙串提示</th><td>无（不访问钥匙串）</td><td>有时会出现（用户反馈）</td><td>无</td></tr>
 <tr><th>多个账号</th><td>同时并排显示</td><td>在账号之间切换</td><td>汇总你所传入的各文件夹</td></tr>
-<tr><th>是什么用掉了额度</th><td>按会话名称和文件夹，对比 5 小时窗口，7/30/90 天报告（Pro）</td><td>历史图表</td><td>日、周、月、会话和项目报告</td></tr>
-<tr><th>手机通知</th><td>ntfy、Slack、Discord（Pro，默认关闭）</td><td>未找到</td><td>未找到</td></tr>
+<tr><th>是什么用掉了额度</th><td>按会话名称和文件夹，对比 5 小时窗口；7/30/90 天报告，含热力图、按模型的表格和 CSV/JSON 导出（Pro）</td><td>历史图表</td><td>日、周、月、会话和项目报告</td></tr>
+<tr><th>手机通知</th><td>ntfy、Slack、Discord（Pro，默认关闭）</td><td>—</td><td>—</td></tr>
+<tr><th>即时的权限/输入提醒</th><td>Claude Code，在 Mac 和手机上（Pro）</td><td>—</td><td>—</td></tr>
+<tr><th>面向智能体的 MCP 服务器</th><td>有（<code>check_limit</code>），另有用于脚本的 <code>--guard</code></td><td>—</td><td>有</td></tr>
 </tbody>
 </table>
 </div>
-<p class="note">截至 2026 年 12 月，依据各工具的公开信息。“未找到”表示我们在那里没有找到相关功能。如有错误，请告诉我们，我们会修正。如果你想把许多服务集中在一处，CodexBar 更合适；如果想在终端中查看详细报告，则选 ccusage。</p>
+<p class="note">截至 2026 年 12 月，依据各工具的公开信息。“—”表示我们在那里没有找到相关功能。如有错误，请告诉我们，我们会修正。如果你想把许多服务集中在一处，CodexBar 更合适；如果想在终端中查看详细报告，则选 ccusage。</p>
 </section>
 
 <section id="privacy">
 <h2>默认离线，无需登录。</h2>
-<p>AgentMeter 只读取你 Mac 上的 Claude Code (~/.claude)、Codex (~/.codex)、Gemini CLI (~/.gemini)、Copilot CLI (~/.copilot) 和 OpenCode (~/.local/share/opencode) 的日志。绝不会把你的日志发送到任何地方。无需关联账号，无需 API 密钥，不访问钥匙串。</p>
+<p>AgentMeter 只读取你 Mac 上的 Claude Code (~/.claude)、Codex (~/.codex)、Gemini CLI (~/.gemini)、Copilot CLI (~/.copilot) 和 OpenCode (~/.local/share/opencode) 的日志。绝不会把你的日志发送到任何地方。无需关联账号，无需 API 密钥，不访问钥匙串。MCP 服务器和 Claude Code 的 hooks 也都在你的 Mac 上运行。</p>
 <p>只有在你设置手机通知（Pro）时才会联网。即便如此，也只会把通知的标题和正文发送到你选择的服务（ntfy、Slack 或 Discord）。默认关闭。请参阅<a href="../privacy.html#en">隐私政策</a>。</p>
 </section>
 
@@ -128,7 +135,7 @@ brew install --cask agentmeter</code></pre>
 <dt>如果日志格式变了怎么办？</dt>
 <dd>如果大量行无法解析，AgentMeter 会向你发出警告，而不是悄悄地显示为零。</dd>
 <dt>免费吗？</dt>
-<dd>是的。计量器本身（五个工具的用量和重置时间、基础通知、显示选项、终端命令）永久免费。Pro 增加了额度预测、是什么用掉了窗口的明细、7/30/90 天报告、会话状态和手机通知。前 14 天可以使用 Pro。许可证密钥在你的 Mac 上离线验证。</dd>
+<dd>是的。计量器本身（五个工具的用量和重置时间、基础通知、显示选项、终端命令）永久免费。Pro 增加了额度预测和消耗速度、是什么用掉了窗口的明细、可导出的 7/30/90 天报告、会话状态、即时的权限提醒、更多提醒和手机通知。前 14 天可以使用 Pro。许可证密钥在你的 Mac 上离线验证。</dd>
 <dt>系统要求？</dt>
 <dd>macOS 13 或更高版本，且在同一台 Mac 上至少使用一个受支持的工具。</dd>
 </dl>
@@ -139,6 +146,7 @@ brew install --cask agentmeter</code></pre>
 <h2>价格</h2>
 <p><strong>计量器免费。Pro 一次性 $3.99</strong></p>
 <p>可免费试用 Pro 14 天。一个许可证适用于你本人使用的所有 Mac。需要 macOS 13 或更高版本。</p>
+<p class="note">作为对比，Mac 上其他付费用量计量器的价格为 $6.99 至 $19.99（SessionWatcher、AIStats、CUStats、Vibe Island；截至 2026 年 12 月）。</p>
 <!-- buy --><p><a class="buy" href="https://buy.stripe.com/5kQcN41BW90UaM742L6c001">购买 Pro</a></p>
 <p class="note">付款由 Stripe 处理，账单上显示为“Link”。付款后会立即在页面上显示许可证密钥，请妥善保存。密钥只在你的 Mac 上离线验证。</p>
 <p class="note">受支付服务商限制，中国大陆、俄罗斯、古巴、伊朗、朝鲜、叙利亚、科索沃、阿森松岛和特里斯坦-达库尼亚无法购买 Pro。免费的计量器在任何地区都可使用。</p><!-- /buy -->

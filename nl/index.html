@@ -27,7 +27,7 @@
 <main>
 <section>
 <h1>Hoeveel is er nog over?<br>Direct in je menubalk.</h1>
-<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. AgentMeter zet wat er van elk nog over is, en wanneer het reset, naast elkaar in je menubalk — zodat je kunt overstappen voordat je wordt afgekapt. Pro gaat een stap verder en laat per sessie zien waaraan je limiet opging.</p>
+<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. AgentMeter zet wat er van elk nog over is, en wanneer het reset, naast elkaar in je menubalk — zodat je kunt overstappen voordat je wordt afgekapt. Pro gaat een stap verder en laat per sessie zien waaraan je limiet opging. Gemaakt voor wie de hele dag Claude Code en Codex laat draaien: het leest alleen de logs op je Mac — geen aanmelding, geen toegang tot de sleutelhanger.</p>
 <div class="bar" aria-label="Voorbeelden van de menubalk">
 <div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code, Codex, Gemini CLI en Copilot CLI naast elkaar</small></div>
 <div class="chip">C limiet・0:30&nbsp;&nbsp;X 64%<small>Op de limiet · reset over 30 min</small></div>
@@ -38,19 +38,21 @@
 <section id="features">
 <h2>Functies</h2>
 <div class="cards">
-<div class="card"><h3>Weet hoe dicht je bij de limiet zit</h3><p>AgentMeter onthoudt hoeveel je had verbruikt toen je voor het laatst de limiet raakte en laat zien hoeveel daarvan je in het huidige venster hebt gebruikt.</p></div>
+<div class="card"><h3>Weet hoe dicht je bij de limiet zit</h3><p>AgentMeter onthoudt hoeveel je had verbruikt toen je voor het laatst de limiet raakte en laat zien hoeveel daarvan je in het huidige venster hebt gebruikt. Met de officiële cijfers van Claude Code ingeschakeld zie je ook je tempo — “40% van het venster verstreken, 52% gebruikt (12 punten voor op schema)” — en een dagbudget voor het weekvenster (desgewenst alleen werkdagen).</p></div>
 <div class="card"><h3>Exacte resettijden</h3><p>Als je een limiet raakt, schrijft Claude Code de officiële resettijd naar zijn log. AgentMeter leest die en telt ernaar af.</p></div>
 <div class="card"><h3>Meerdere accounts tegelijk</h3><p>Gebruik je meer dan één account, dan worden ze naast elkaar getoond (C1, C2) — zonder te wisselen. Je ziet in één oogopslag welke nog ruimte heeft.</p></div>
 <div class="card"><h3>Ook Codex</h3><p>Codex-gebruik over 5 uur en per week met resettijden, plus een waarschuwing wanneer je workspace zonder tegoed komt te zitten.</p></div>
 <div class="card"><h3>Gemini CLI, Copilot CLI, OpenCode</h3><p>Gemini CLI: de verzoeken van vandaag ten opzichte van de dagelijkse limiet die jij kiest. Copilot CLI: de GitHub AI-credits van deze maand ten opzichte van het maandelijkse tegoed van je abonnement. OpenCode: tokens en kosten van vandaag.</p></div>
-<div class="card"><h3>Toon het op jouw manier</h3><p>Vijf menubalkstijlen: uitgebreid, compact, alleen gebruik, alleen tijd tot reset of een meter met alleen een pictogram. Elke tool krijgt een eigen gekleurde letterbadge. Of houd een klein venster met balken altijd bovenop.</p></div>
-<div class="card"><h3>Vanuit de terminal</h3><p><code>agentmeter --line</code> geeft één regel, <code>agentmeter --json</code> geeft JSON. Voor tmux, SketchyBar, Raycast of je eigen scripts. Het hergebruikt de laatste waarden van de draaiende app en antwoordt dus direct.</p></div>
-<div class="card"><h3>Meldingen</h3><p>Krijg een melding bij 70% en 90% van je laatste limiet, bij 80% en 100% voor Codex — en opnieuw wanneer de limiet reset.</p></div>
-<div class="card"><h3>Waaraan je venster opging <small>Pro</small></h3><p>Zie het gebruik per sessienaam en per map, plus een voorspelling van wanneer je bij het huidige tempo de limiet raakt.</p></div>
-<div class="card"><h3>Rapporten <small>Pro</small></h3><p>7, 30 en 90 dagen op één pagina: hoeveel keer de prijs van je abonnement je tegen API-prijzen verbruikte en waar je kunt snijden. De geschiedenis blijft bestaan nadat de logs zijn verwijderd.</p></div>
-<div class="card"><h3>Sessiestatus <small>Pro</small></h3><p>Zie welke van je parallelle sessies bezig zijn en welke op jou wachten, krijg een melding wanneer een lang antwoord klaar is en zie wat het kost om terug te keren naar een sessie waarvan de cache is verlopen.</p></div>
+<div class="card"><h3>Toon het op jouw manier</h3><p>Vijf menubalkstijlen: uitgebreid, compact, alleen gebruik, alleen tijd tot reset of een meter met alleen een pictogram — met wat je hebt gebruikt of wat er nog over is. Elke tool krijgt een eigen gekleurde letterbadge. Of houd een klein venster met balken altijd bovenop. De privacymodus verbergt sessietitels en mappen wanneer je je scherm deelt; ⌥⌘U opent de details; kopieer je gebruik als afbeelding. Terwijl agents bezig zijn, wordt sneller ververst.</p></div>
+<div class="card"><h3>Vanuit de terminal</h3><p><code>agentmeter --line</code> geeft één regel, <code>agentmeter --json</code> geeft JSON. Voor tmux, SketchyBar, Raycast of je eigen scripts. Het hergebruikt de laatste waarden van de draaiende app en antwoordt dus direct. Heb je zelf geen statusregel, dan kan de statusregel van Claude Code de regel van AgentMeter tonen.</p></div>
+<div class="card"><h3>Meldingen</h3><p>Kies de stappen die je wilt (70/90%, 50/75/90% enzovoort) en krijg opnieuw een melding wanneer een limiet of het weekvenster reset. Pro waarschuwt je ook wanneer je op het punt staat een deel van je weekquotum ongebruikt te laten, en wanneer je vandaag 3× zoveel uitgeeft als normaal.</p></div>
+<div class="card"><h3>Waaraan je venster opging <small>Pro</small></h3><p>Zie het gebruik per sessienaam en per map, je verbruik per uur ($/uur) en een voorspelling van wanneer je bij het huidige tempo de limiet raakt.</p></div>
+<div class="card"><h3>Rapporten <small>Pro</small></h3><p>7, 30 en 90 dagen op één pagina: hoeveel keer de prijs van je abonnement je tegen API-prijzen verbruikte (met een prognose voor het einde van de maand), waar je kunt snijden, een heatmap, gemiddelden per weekdag, een tabel per model, het cache-hitpercentage en de verandering ten opzichte van de vorige periode. Exporteer naar CSV of JSON. De geschiedenis blijft bestaan nadat de logs zijn verwijderd.</p></div>
+<div class="card"><h3>Sessiestatus <small>Pro</small></h3><p>Zie welke van je parallelle sessies bezig zijn en welke op jou wachten, en klik op een sessie om naar de terminal ervan te springen. Krijg een melding wanneer een lang antwoord klaar is en zie wat het kost om terug te keren naar een sessie waarvan de cache is verlopen.</p></div>
+<div class="card"><h3>Weet meteen wanneer het je nodig heeft <small>Pro</small></h3><p>Als Claude Code om toestemming vraagt of op je invoer wacht, krijg je meteen een melding — op je Mac en, als je wilt, op je telefoon. Het gebruikt de eigen hooks van Claude Code en laat je andere hooks met rust.</p></div>
 <div class="card"><h3>Waar je naartoe kunt wisselen <small>Pro</small></h3><p>Als een limiet dichtbij is, vertelt één regel welk account of welke tool de meeste ruimte heeft, zodat je weet wat je hierna kunt gebruiken.</p></div>
-<div class="card"><h3>Meldingen op je telefoon <small>Pro</small></h3><p>Ontvang “limiet bereikt”, “reset”, “jouw beurt”, het wekelijkse overzicht en andere meldingen ook op je telefoon, via ntfy (gratis app, geen account nodig) of een Slack- of Discord-webhook. Alleen de titel en tekst van de melding worden verstuurd, nooit je logs. Standaard uit.</p></div>
+<div class="card"><h3>Meldingen op je telefoon <small>Pro</small></h3><p>Ontvang “limiet bereikt”, “reset”, “heeft je toestemming nodig”, “jouw beurt”, het wekelijkse overzicht en andere meldingen ook op je telefoon, via ntfy (gratis app, geen account nodig) of een Slack- of Discord-webhook. Alleen de titel en tekst van de melding worden verstuurd, nooit je logs. Standaard uit.</p></div>
+<div class="card"><h3>Gemaakt voor agents</h3><p>Claude Code en Codex kunnen hun eigen limieten controleren via de ingebouwde MCP-server (<code>agentmeter --mcp</code>, tool <code>check_limit</code>). <code>agentmeter --guard 90</code> stopt met een exitcode die niet nul is als je dicht bij een limiet zit, voor scripts en hooks. Je kunt je Mac ook wakker houden terwijl agents werken. <a href="#mcp">Instellen</a></p></div>
 <div class="card"><h3>Kostenschattingen</h3><p>Tokens per model geprijsd op basis van openbare API-prijzen, met het totaal van vandaag en een uitsplitsing per model.</p></div>
 <div class="card"><h3>17 talen, elke valuta</h3><p>English, 日本語, 简体中文, 繁體中文, 한국어, Deutsch, Français, Español, Português, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, Tiếng Việt en Bahasa Indonesia. Tijden volgen je regio (12- of 24-uurs). Kosten staan standaard in Amerikaanse dollars; kies een andere valuta (EUR, GBP, INR, BRL en meer) en stel je eigen koers in — er wordt niets online opgehaald.</p></div>
 </div>
@@ -74,6 +76,9 @@ brew install --cask agentmeter</code></pre>
 <p>Installeert vanuit onze eigen tap, inclusief het commando <code>agentmeter</code>.</p>
 <h3>Download de zip</h3>
 <p>Open <a href="https://github.com/A-nkt/agentmeter/releases/latest">AgentMeter.zip (GitHub Releases)</a> en verplaats AgentMeter naar je map Programma's. Als je het met een browser hebt gedownload, kan macOS de eerste keer om bevestiging vragen; sta het toe in Systeeminstellingen › Privacy en beveiliging.</p>
+<h3 id="mcp">Laat je agents hun limieten controleren</h3>
+<pre><code>claude mcp add agentmeter -- /Applications/AgentMeter.app/Contents/MacOS/AgentMeter --mcp</code></pre>
+<p>Registreert de ingebouwde MCP-server van AgentMeter bij Claude Code, zodat die <code>check_limit</code> kan aanroepen voordat hij aan een lange taak begint. Voor Codex toont <code>agentmeter --install-mcp codex</code> wat je aan ~/.codex/config.toml moet toevoegen. In scripts en hooks stopt <code>agentmeter --guard 90</code> met een exitcode die niet nul is zodra een tool op 90% of meer zit. Dit alles draait op je Mac.</p>
 <h3>Verwijderen</h3>
 <pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/uninstall.sh | sh</code></pre>
 <p>Zet de statusregel van Claude Code terug zoals die was, en verwijdert daarna de app en het commando. Geschiedenis en instellingen blijven bewaard (voeg <code>AGENTMETER_PURGE=1</code> toe om ook die te verwijderen).</p>
@@ -81,28 +86,30 @@ brew install --cask agentmeter</code></pre>
 
 <section id="compare">
 <h2>Hoe het verschilt van gratis meters</h2>
-<p>Als je alleen het resterende percentage nodig hebt, is het gratis CodexBar of ccusage misschien genoeg. Dit zijn de eerlijke verschillen.</p>
+<p>Als je alleen het resterende percentage nodig hebt, is het gratis CodexBar of ccusage misschien genoeg. AgentMeter is voor wie Claude Code en Codex intensief gebruikt en wil dat alles op de eigen Mac blijft. Dit zijn de eerlijke verschillen.</p>
 <div class="compare">
 <table>
 <thead><tr><th></th><th>AgentMeter</th><th>CodexBar</th><th>ccusage</th></tr></thead>
 <tbody>
 <tr><th>Wat het is</th><td>Mac-menubalkapp</td><td>Mac-menubalkapp</td><td>Terminalcommando</td></tr>
-<tr><th>Prijs</th><td>Meter gratis, Pro eenmalig</td><td>Gratis (open source)</td><td>Gratis (open source)</td></tr>
+<tr><th>Prijs</th><td>Meter gratis, Pro eenmalig $3.99</td><td>Gratis (open source)</td><td>Gratis (open source)</td></tr>
 <tr><th>Ondersteunde tools</th><td>5</td><td>100+</td><td>Claude Code en andere</td></tr>
 <tr><th>Waar de cijfers vandaan komen</th><td>Lokale logs op je Mac (officiële cijfers van Claude Code kunnen worden geïmporteerd)</td><td>Inclusief het bevragen van de aanbieders</td><td>Lokale logs op je Mac</td></tr>
 <tr><th>Sleutelhangerprompts</th><td>Geen (geen toegang tot de sleutelhanger)</td><td>Soms (gemeld door gebruikers)</td><td>Geen</td></tr>
 <tr><th>Meerdere accounts</th><td>Allemaal tegelijk naast elkaar</td><td>Wisselen tussen accounts</td><td>Totalen over de mappen die je opgeeft</td></tr>
-<tr><th>Waaraan je limiet opging</th><td>Per sessienaam en map, afgezet tegen het 5-uursvenster, rapporten over 7/30/90 dagen (Pro)</td><td>Geschiedenisgrafieken</td><td>Dag-, week-, maand-, sessie- en projectrapporten</td></tr>
-<tr><th>Meldingen op je telefoon</th><td>ntfy, Slack, Discord (Pro, standaard uit)</td><td>Niet gevonden</td><td>Niet gevonden</td></tr>
+<tr><th>Waaraan je limiet opging</th><td>Per sessienaam en map, afgezet tegen het 5-uursvenster; rapporten over 7/30/90 dagen met heatmap, tabel per model en export naar CSV/JSON (Pro)</td><td>Geschiedenisgrafieken</td><td>Dag-, week-, maand-, sessie- en projectrapporten</td></tr>
+<tr><th>Meldingen op je telefoon</th><td>ntfy, Slack, Discord (Pro, standaard uit)</td><td>—</td><td>—</td></tr>
+<tr><th>Directe meldingen bij toestemming/invoer</th><td>Claude Code, op je Mac en telefoon (Pro)</td><td>—</td><td>—</td></tr>
+<tr><th>MCP-server voor agents</th><td>Ja (<code>check_limit</code>), plus <code>--guard</code> voor scripts</td><td>—</td><td>Ja</td></tr>
 </tbody>
 </table>
 </div>
-<p class="note">Stand van december 2026, op basis van de openbare informatie van elke tool. “Niet gevonden” betekent dat we het daar niet konden vinden. Klopt er iets niet, laat het ons weten en we passen het aan. Wil je veel diensten op één plek, dan past CodexBar beter; voor uitgebreide rapporten in de terminal ccusage.</p>
+<p class="note">Stand van december 2026, op basis van de openbare informatie van elke tool. “—” betekent dat we het daar niet konden vinden. Klopt er iets niet, laat het ons weten en we passen het aan. Wil je veel diensten op één plek, dan past CodexBar beter; voor uitgebreide rapporten in de terminal ccusage.</p>
 </section>
 
 <section id="privacy">
 <h2>Standaard offline. Geen aanmelding.</h2>
-<p>AgentMeter leest alleen de logs van Claude Code (~/.claude), Codex (~/.codex), Gemini CLI (~/.gemini), Copilot CLI (~/.copilot) en OpenCode (~/.local/share/opencode) op je Mac. Je logs worden nooit ergens naartoe gestuurd. Geen accountkoppeling, geen API-sleutels, geen toegang tot de sleutelhanger.</p>
+<p>AgentMeter leest alleen de logs van Claude Code (~/.claude), Codex (~/.codex), Gemini CLI (~/.gemini), Copilot CLI (~/.copilot) en OpenCode (~/.local/share/opencode) op je Mac. Je logs worden nooit ergens naartoe gestuurd. Geen accountkoppeling, geen API-sleutels, geen toegang tot de sleutelhanger. Ook de MCP-server en de hooks van Claude Code draaien op je Mac.</p>
 <p>Alleen wanneer je meldingen op je telefoon instelt (Pro) gaat het online. Ook dan verstuurt het alleen de titel en tekst van de melding, naar de dienst die je hebt gekozen (ntfy, Slack of Discord). Standaard uit. Zie het <a href="../privacy.html#en">privacybeleid</a>.</p>
 </section>
 
@@ -128,7 +135,7 @@ brew install --cask agentmeter</code></pre>
 <dt>Wat als het logformaat verandert?</dt>
 <dd>Als veel regels onleesbaar worden, waarschuwt AgentMeter je in plaats van stilletjes nul te tonen.</dd>
 <dt>Is het gratis?</dt>
-<dd>Ja. De meter zelf (gebruik en resettijden voor alle vijf de tools, basismeldingen, weergaveopties, het terminalcommando) is voor altijd gratis. Pro voegt limietvoorspellingen toe, een uitsplitsing van waaraan je venster opging, rapporten over 7/30/90 dagen, sessiestatus en meldingen op je telefoon. De eerste 14 dagen heb je Pro. Licentiesleutels worden op je Mac gecontroleerd, offline.</dd>
+<dd>Ja. De meter zelf (gebruik en resettijden voor alle vijf de tools, basismeldingen, weergaveopties, het terminalcommando) is voor altijd gratis. Pro voegt limietvoorspellingen en verbruik per uur toe, een uitsplitsing van waaraan je venster opging, rapporten over 7/30/90 dagen met export, sessiestatus, directe meldingen bij toestemmingsvragen, extra waarschuwingen en meldingen op je telefoon. De eerste 14 dagen heb je Pro. Licentiesleutels worden op je Mac gecontroleerd, offline.</dd>
 <dt>Vereisten?</dt>
 <dd>macOS 13 of nieuwer, met minstens één van de ondersteunde tools in gebruik op dezelfde Mac.</dd>
 </dl>
@@ -139,6 +146,7 @@ brew install --cask agentmeter</code></pre>
 <h2>Prijs</h2>
 <p><strong>De meter is gratis. Pro kost eenmalig $3.99</strong></p>
 <p>Probeer Pro 14 dagen. Eén licentie dekt alle Macs die je persoonlijk gebruikt. macOS 13 of nieuwer.</p>
+<p class="note">Ter vergelijking: andere betaalde gebruiksmeters voor de Mac kosten $6.99 tot $19.99 (SessionWatcher, AIStats, CUStats, Vibe Island; stand van december 2026).</p>
 <!-- buy --><p><a class="buy" href="https://buy.stripe.com/5kQcN41BW90UaM742L6c001">Pro kopen</a></p>
 <p class="note">De betaling loopt via Stripe; op je afschrift staat „Link”. Je licentiesleutel verschijnt direct na de betaling; bewaar hem goed. Hij wordt offline op je Mac gecontroleerd.</p>
 <p class="note">Pro kan niet worden gekocht vanuit China, Rusland, Cuba, Iran, Noord-Korea, Syrië, Kosovo, Ascension of Tristan da Cunha (beperking van de betaalprovider). De gratis meter werkt overal.</p><!-- /buy -->

@@ -27,7 +27,7 @@
 <main>
 <section>
 <h1>Ne kadar kaldı?<br>Doğrudan menü çubuğunuzda.</h1>
-<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. AgentMeter, her birinden ne kadar kaldığını ve ne zaman sıfırlanacağını menü çubuğunuzda yan yana gösterir — böylece kesilmeden önce başka birine geçebilirsiniz. Pro bir adım daha ileri gider ve limitinizi neyin tükettiğini oturum oturum gösterir.</p>
+<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. AgentMeter, her birinden ne kadar kaldığını ve ne zaman sıfırlanacağını menü çubuğunuzda yan yana gösterir — böylece kesilmeden önce başka birine geçebilirsiniz. Pro bir adım daha ileri gider ve limitinizi neyin tükettiğini oturum oturum gösterir. Claude Code ve Codex'i gün boyu çalıştıranlar için yapıldı: yalnızca Mac'inizdeki günlükleri okur — oturum açma yok, anahtar zinciri erişimi yok.</p>
 <div class="bar" aria-label="Menü çubuğu örnekleri">
 <div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code, Codex, Gemini CLI ve Copilot CLI yan yana</small></div>
 <div class="chip">C limit・0:30&nbsp;&nbsp;X 64%<small>Limitte · 30 dk içinde sıfırlanır</small></div>
@@ -38,19 +38,21 @@
 <section id="features">
 <h2>Özellikler</h2>
 <div class="cards">
-<div class="card"><h3>Limite ne kadar yakın olduğunuzu bilin</h3><p>AgentMeter, limite en son ulaştığınızda ne kadar harcadığınızı hatırlar ve mevcut pencerede bunun ne kadarını kullandığınızı gösterir.</p></div>
+<div class="card"><h3>Limite ne kadar yakın olduğunuzu bilin</h3><p>AgentMeter, limite en son ulaştığınızda ne kadar harcadığınızı hatırlar ve mevcut pencerede bunun ne kadarını kullandığınızı gösterir. Claude Code'un resmî değerleri açıkken temponuzu da görürsünüz — “pencerenin %40'ı geçti, %52'si kullanıldı (tempodan 12 puan önde)” — ve haftalık pencere için günlük bir bütçe (isterseniz yalnızca hafta içi).</p></div>
 <div class="card"><h3>Kesin sıfırlanma zamanları</h3><p>Bir limite ulaştığınızda Claude Code resmî sıfırlanma zamanını günlüğüne yazar. AgentMeter bunu okur ve o ana kadar geri sayar.</p></div>
 <div class="card"><h3>Birden çok hesap aynı anda</h3><p>Birden fazla hesap kullanıyorsanız yan yana gösterilir (C1, C2) — geçiş yapmaya gerek yok. Hangisinin hâlâ payı olduğunu bir bakışta görürsünüz.</p></div>
 <div class="card"><h3>Codex de</h3><p>Codex'in 5 saatlik ve haftalık kullanımı sıfırlanma zamanlarıyla birlikte, ayrıca workspace'inizin kredisi bittiğinde bir uyarı.</p></div>
 <div class="card"><h3>Gemini CLI, Copilot CLI, OpenCode</h3><p>Gemini CLI: bugünkü istekler, seçtiğiniz günlük limite karşı. Copilot CLI: bu ayki GitHub AI kredileri, planınızın aylık hakkına karşı. OpenCode: bugünkü token ve maliyet.</p></div>
-<div class="card"><h3>Kendi tarzınızda gösterin</h3><p>Beş menü çubuğu stili: ayrıntılı, kompakt, yalnızca kullanım, yalnızca sıfırlanmaya kalan süre veya yalnızca simgeli bir gösterge. Her araç kendi renkli harf rozetini alır. Ya da çubuklu, her zaman üstte duran küçük bir pencere kullanın.</p></div>
-<div class="card"><h3>Terminalden</h3><p><code>agentmeter --line</code> tek satır, <code>agentmeter --json</code> JSON yazdırır. tmux, SketchyBar, Raycast veya kendi betikleriniz için. Çalışan uygulamanın en son değerlerini kullandığından anında yanıt verir.</p></div>
-<div class="card"><h3>Bildirimler</h3><p>Son limitinizin %70 ve %90'ında, Codex için %80 ve %100'ünde bildirim alın — limit sıfırlandığında da yeniden.</p></div>
-<div class="card"><h3>Pencerenizi neyin tükettiği <small>Pro</small></h3><p>Oturum adına ve klasöre göre kullanımı görün; ayrıca mevcut hızla limite ne zaman ulaşacağınıza dair bir tahmin.</p></div>
-<div class="card"><h3>Raporlar <small>Pro</small></h3><p>Tek sayfada 7, 30 ve 90 gün: plan fiyatınızın API fiyatlarıyla kaç katını kullandığınız ve nereden kısabileceğiniz. Günlükler silindikten sonra da geçmiş korunur.</p></div>
-<div class="card"><h3>Oturum durumu <small>Pro</small></h3><p>Paralel oturumlarınızdan hangilerinin çalıştığını, hangilerinin sizi beklediğini görün; uzun bir yanıt bittiğinde bildirim alın ve önbelleği dolmuş bir oturuma geri dönmenin maliyetini görün.</p></div>
+<div class="card"><h3>Kendi tarzınızda gösterin</h3><p>Beş menü çubuğu stili: ayrıntılı, kompakt, yalnızca kullanım, yalnızca sıfırlanmaya kalan süre veya yalnızca simgeli bir gösterge — kullanılanı ya da kalanı gösterir. Her araç kendi renkli harf rozetini alır. Ya da çubuklu, her zaman üstte duran küçük bir pencere kullanın. Gizlilik modu, ekranınızı paylaşırken oturum başlıklarını ve klasörleri gizler; ⌥⌘U ayrıntıları açar; kullanımınızı görüntü olarak kopyalayabilirsiniz. Ajanlar çalışırken yenileme hızlanır.</p></div>
+<div class="card"><h3>Terminalden</h3><p><code>agentmeter --line</code> tek satır, <code>agentmeter --json</code> JSON yazdırır. tmux, SketchyBar, Raycast veya kendi betikleriniz için. Çalışan uygulamanın en son değerlerini kullandığından anında yanıt verir. Kendi durum satırınız yoksa Claude Code'un durum satırı AgentMeter'ın satırını gösterebilir.</p></div>
+<div class="card"><h3>Bildirimler</h3><p>İstediğiniz eşikleri seçin (%70/90, %50/75/90 vb.) ve bir limit ya da haftalık pencere sıfırlandığında yeniden bildirim alın. Pro ayrıca haftalık kotanızın bir kısmını kullanmadan bırakmak üzereyken ve bugünkü harcamanız her zamankinin 3 katına çıktığında sizi uyarır.</p></div>
+<div class="card"><h3>Pencerenizi neyin tükettiği <small>Pro</small></h3><p>Oturum adına ve klasöre göre kullanımı görün; ayrıca saatlik harcama hızınız ($/saat) ve mevcut hızla limite ne zaman ulaşacağınıza dair bir tahmin.</p></div>
+<div class="card"><h3>Raporlar <small>Pro</small></h3><p>Tek sayfada 7, 30 ve 90 gün: plan fiyatınızın API fiyatlarıyla kaç katını kullandığınız (ay sonu tahminiyle), nereden kısabileceğiniz, bir ısı haritası, haftanın günlerine göre ortalamalar, model başına bir tablo, önbellek isabet oranı ve önceki döneme göre değişim. CSV veya JSON olarak dışa aktarın. Günlükler silindikten sonra da geçmiş korunur.</p></div>
+<div class="card"><h3>Oturum durumu <small>Pro</small></h3><p>Paralel oturumlarınızdan hangilerinin çalıştığını, hangilerinin sizi beklediğini görün; birine tıklayarak terminaline geçin. Uzun bir yanıt bittiğinde bildirim alın ve önbelleği dolmuş bir oturuma geri dönmenin maliyetini görün.</p></div>
+<div class="card"><h3>Size ihtiyaç duyduğu anı bilin <small>Pro</small></h3><p>Claude Code izin istediğinde veya girdinizi beklediğinde hemen bildirim alırsınız — Mac'inizde ve isterseniz telefonunuzda. Claude Code'un kendi hook'larını kullanır ve diğer hook'larınıza dokunmaz.</p></div>
 <div class="card"><h3>Nereye geçmeli <small>Pro</small></h3><p>Bir limit yaklaştığında tek bir satır, hangi hesabın veya aracın en çok payı olduğunu söyler; böylece sırada neyi kullanacağınızı bilirsiniz.</p></div>
-<div class="card"><h3>Telefon bildirimleri <small>Pro</small></h3><p>“Limite ulaşıldı”, “sıfırlandı”, “sıra sizde”, haftalık özet ve diğer uyarılar telefonunuza da gelir; ntfy (ücretsiz uygulama, kayıt gerekmez) veya bir Slack ya da Discord webhook'u üzerinden. Yalnızca bildirimin başlığı ve metni gönderilir, günlükleriniz asla. Varsayılan olarak kapalıdır.</p></div>
+<div class="card"><h3>Telefon bildirimleri <small>Pro</small></h3><p>“Limite ulaşıldı”, “sıfırlandı”, “izniniz gerekiyor”, “sıra sizde”, haftalık özet ve diğer uyarılar telefonunuza da gelir; ntfy (ücretsiz uygulama, kayıt gerekmez) veya bir Slack ya da Discord webhook'u üzerinden. Yalnızca bildirimin başlığı ve metni gönderilir, günlükleriniz asla. Varsayılan olarak kapalıdır.</p></div>
+<div class="card"><h3>Ajanlar için yapıldı</h3><p>Claude Code ve Codex, yerleşik MCP sunucusu üzerinden kendi limitlerini kontrol edebilir (<code>agentmeter --mcp</code>, araç: <code>check_limit</code>). <code>agentmeter --guard 90</code>, bir limite yaklaştığınızda sıfır olmayan bir kodla çıkar; betikler ve hook'lar için. Ajanlar çalışırken Mac'inizi uyanık da tutabilirsiniz. <a href="#mcp">Kurulum</a></p></div>
 <div class="card"><h3>Maliyet tahminleri</h3><p>Token'lar, herkese açık API fiyatlarına göre model başına fiyatlandırılır; bugünün toplamı ve model bazında döküm ile.</p></div>
 <div class="card"><h3>17 dil, her para birimi</h3><p>English, 日本語, 简体中文, 繁體中文, 한국어, Deutsch, Français, Español, Português, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, Tiếng Việt ve Bahasa Indonesia. Saatler bölgenizi izler (12 veya 24 saat). Maliyetler varsayılan olarak ABD dolarıdır; başka bir para birimi seçin (EUR, GBP, INR, BRL ve daha fazlası) ve kendi kurunuzu girin — çevrimiçi hiçbir şey çekilmez.</p></div>
 </div>
@@ -74,6 +76,9 @@ brew install --cask agentmeter</code></pre>
 <p>Kendi tap'imizden, <code>agentmeter</code> komutu dahil olarak kurulur.</p>
 <h3>Zip'i indirin</h3>
 <p><a href="https://github.com/A-nkt/agentmeter/releases/latest">AgentMeter.zip (GitHub Releases)</a> dosyasını açın ve AgentMeter'ı Uygulamalar klasörünüze taşıyın. Tarayıcıyla indirdiyseniz macOS ilk seferde onay isteyebilir; Sistem Ayarları › Gizlilik ve Güvenlik bölümünden izin verin.</p>
+<h3 id="mcp">Ajanlarınız limitlerini kendisi kontrol etsin</h3>
+<pre><code>claude mcp add agentmeter -- /Applications/AgentMeter.app/Contents/MacOS/AgentMeter --mcp</code></pre>
+<p>AgentMeter'ın yerleşik MCP sunucusunu Claude Code'a kaydeder; böylece Claude Code uzun bir işe başlamadan önce <code>check_limit</code> çağırabilir. Codex için <code>agentmeter --install-mcp codex</code>, ~/.codex/config.toml dosyasına ne eklemeniz gerektiğini yazdırır. Betiklerde ve hook'larda <code>agentmeter --guard 90</code>, herhangi bir araç %90 veya üzerindeyse sıfır olmayan bir kodla çıkar. Bunların hepsi Mac'inizde çalışır.</p>
 <h3>Kaldırma</h3>
 <pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/uninstall.sh | sh</code></pre>
 <p>Claude Code'un durum satırını önceki haline getirir, ardından uygulamayı ve komutu kaldırır. Geçmiş ve ayarlar korunur (onları da kaldırmak için <code>AGENTMETER_PURGE=1</code> ekleyin).</p>
@@ -81,28 +86,30 @@ brew install --cask agentmeter</code></pre>
 
 <section id="compare">
 <h2>Ücretsiz ölçerlerden farkı</h2>
-<p>Yalnızca kalan yüzdeye ihtiyacınız varsa ücretsiz CodexBar veya ccusage yeterli olabilir. İşte dürüst farklar.</p>
+<p>Yalnızca kalan yüzdeye ihtiyacınız varsa ücretsiz CodexBar veya ccusage yeterli olabilir. AgentMeter, Claude Code ve Codex'i yoğun kullanan ve her şeyin kendi Mac'inde kalmasını isteyenler içindir. İşte dürüst farklar.</p>
 <div class="compare">
 <table>
 <thead><tr><th></th><th>AgentMeter</th><th>CodexBar</th><th>ccusage</th></tr></thead>
 <tbody>
 <tr><th>Nedir</th><td>Mac menü çubuğu uygulaması</td><td>Mac menü çubuğu uygulaması</td><td>Terminal komutu</td></tr>
-<tr><th>Fiyat</th><td>Ölçer ücretsiz, Pro tek seferlik</td><td>Ücretsiz (açık kaynak)</td><td>Ücretsiz (açık kaynak)</td></tr>
+<tr><th>Fiyat</th><td>Ölçer ücretsiz, Pro tek seferlik $3.99</td><td>Ücretsiz (açık kaynak)</td><td>Ücretsiz (açık kaynak)</td></tr>
 <tr><th>Desteklenen araçlar</th><td>5</td><td>100+</td><td>Claude Code ve diğerleri</td></tr>
 <tr><th>Sayılar nereden geliyor</th><td>Mac'inizdeki yerel günlükler (Claude Code'un resmî değerleri içe aktarılabilir)</td><td>Sağlayıcılara sormayı da içerir</td><td>Mac'inizdeki yerel günlükler</td></tr>
 <tr><th>Anahtar zinciri istemleri</th><td>Yok (anahtar zincirine erişmez)</td><td>Bazen (kullanıcılar bildirmiş)</td><td>Yok</td></tr>
 <tr><th>Birden çok hesap</th><td>Aynı anda yan yana</td><td>Aralarında geçiş yapılır</td><td>Verdiğiniz klasörlerin toplamları</td></tr>
-<tr><th>Limitinizi neyin tükettiği</th><td>Oturum adı ve klasöre göre, 5 saatlik pencereye karşı, 7/30/90 günlük raporlar (Pro)</td><td>Geçmiş grafikleri</td><td>Günlük, haftalık, aylık, oturum ve proje raporları</td></tr>
-<tr><th>Telefon bildirimleri</th><td>ntfy, Slack, Discord (Pro, varsayılan olarak kapalı)</td><td>Bulunamadı</td><td>Bulunamadı</td></tr>
+<tr><th>Limitinizi neyin tükettiği</th><td>Oturum adı ve klasöre göre, 5 saatlik pencereye karşı; ısı haritası, model başına tablo ve CSV/JSON dışa aktarma içeren 7/30/90 günlük raporlar (Pro)</td><td>Geçmiş grafikleri</td><td>Günlük, haftalık, aylık, oturum ve proje raporları</td></tr>
+<tr><th>Telefon bildirimleri</th><td>ntfy, Slack, Discord (Pro, varsayılan olarak kapalı)</td><td>—</td><td>—</td></tr>
+<tr><th>Anında izin/girdi uyarıları</th><td>Claude Code, Mac'inizde ve telefonunuzda (Pro)</td><td>—</td><td>—</td></tr>
+<tr><th>Ajanlar için MCP sunucusu</th><td>Evet (<code>check_limit</code>), ayrıca betikler için <code>--guard</code></td><td>—</td><td>Evet</td></tr>
 </tbody>
 </table>
 </div>
-<p class="note">Aralık 2026 itibarıyla, her aracın herkese açık bilgilerine dayanır. “Bulunamadı”, orada bulamadığımız anlamına gelir. Bir yanlışlık varsa bize söyleyin, düzeltelim. Birçok hizmeti tek yerde istiyorsanız CodexBar daha uygundur; terminalde ayrıntılı raporlar için ccusage.</p>
+<p class="note">Aralık 2026 itibarıyla, her aracın herkese açık bilgilerine dayanır. “—”, orada bulamadığımız anlamına gelir. Bir yanlışlık varsa bize söyleyin, düzeltelim. Birçok hizmeti tek yerde istiyorsanız CodexBar daha uygundur; terminalde ayrıntılı raporlar için ccusage.</p>
 </section>
 
 <section id="privacy">
 <h2>Varsayılan olarak çevrimdışı. Oturum açma yok.</h2>
-<p>AgentMeter yalnızca Mac'inizdeki Claude Code (~/.claude), Codex (~/.codex), Gemini CLI (~/.gemini), Copilot CLI (~/.copilot) ve OpenCode (~/.local/share/opencode) günlüklerini okur. Günlüklerinizi hiçbir yere göndermez. Hesap bağlama yok, API anahtarı yok, anahtar zinciri erişimi yok.</p>
+<p>AgentMeter yalnızca Mac'inizdeki Claude Code (~/.claude), Codex (~/.codex), Gemini CLI (~/.gemini), Copilot CLI (~/.copilot) ve OpenCode (~/.local/share/opencode) günlüklerini okur. Günlüklerinizi hiçbir yere göndermez. Hesap bağlama yok, API anahtarı yok, anahtar zinciri erişimi yok. MCP sunucusu ve Claude Code hook'ları da Mac'inizde çalışır.</p>
 <p>Yalnızca telefon bildirimlerini kurduğunuzda (Pro) çevrimiçi olur. O zaman bile yalnızca bildirimin başlığını ve metnini, seçtiğiniz hizmete (ntfy, Slack veya Discord) gönderir. Varsayılan olarak kapalıdır. <a href="../privacy.html#en">Gizlilik politikasına</a> bakın.</p>
 </section>
 
@@ -128,7 +135,7 @@ brew install --cask agentmeter</code></pre>
 <dt>Günlük biçimi değişirse ne olur?</dt>
 <dd>Çok sayıda satır okunamaz hale gelirse AgentMeter sessizce sıfır göstermek yerine sizi uyarır.</dd>
 <dt>Ücretsiz mi?</dt>
-<dd>Evet. Ölçerin kendisi (beş aracın tümü için kullanım ve sıfırlanma zamanları, temel bildirimler, görüntüleme seçenekleri, terminal komutu) sonsuza dek ücretsizdir. Pro; limit tahminleri, pencerenizi neyin tükettiğinin dökümü, 7/30/90 günlük raporlar, oturum durumu ve telefon bildirimleri ekler. İlk 14 gün Pro'yu kullanırsınız. Lisans anahtarları Mac'inizde, çevrimdışı olarak doğrulanır.</dd>
+<dd>Evet. Ölçerin kendisi (beş aracın tümü için kullanım ve sıfırlanma zamanları, temel bildirimler, görüntüleme seçenekleri, terminal komutu) sonsuza dek ücretsizdir. Pro; limit tahminleri ve saatlik harcama hızı, pencerenizi neyin tükettiğinin dökümü, dışa aktarılabilen 7/30/90 günlük raporlar, oturum durumu, anında izin uyarıları, ek uyarılar ve telefon bildirimleri ekler. İlk 14 gün Pro'yu kullanırsınız. Lisans anahtarları Mac'inizde, çevrimdışı olarak doğrulanır.</dd>
 <dt>Gereksinimler?</dt>
 <dd>macOS 13 veya üzeri ve aynı Mac'te kullanılan desteklenen araçlardan en az biri.</dd>
 </dl>
@@ -139,6 +146,7 @@ brew install --cask agentmeter</code></pre>
 <h2>Fiyat</h2>
 <p><strong>Ölçer ücretsiz. Pro tek seferlik $3.99</strong></p>
 <p>Pro'yu 14 gün deneyin. Bir lisans, kişisel olarak kullandığınız tüm Mac'leri kapsar. macOS 13 veya üzeri.</p>
+<p class="note">Karşılaştırma için: Mac için diğer ücretli kullanım ölçerler $6.99 ile $19.99 arasındadır (SessionWatcher, AIStats, CUStats, Vibe Island; Aralık 2026 itibarıyla).</p>
 <!-- buy --><p><a class="buy" href="https://buy.stripe.com/5kQcN41BW90UaM742L6c001">Pro satın al</a></p>
 <p class="note">Ödemeyi Stripe yönetir; ekstrenizde “Link” görünür. Lisans anahtarınız ödemeden hemen sonra gösterilir; saklamayı unutmayın. Mac’inizde çevrimdışı doğrulanır.</p>
 <p class="note">Ödeme sağlayıcısının kısıtlaması nedeniyle Pro; Çin, Rusya, Küba, İran, Kuzey Kore, Suriye, Kosova, Ascension Adası ve Tristan da Cunha’dan satın alınamaz. Ücretsiz sayaç her yerde çalışır.</p><!-- /buy -->

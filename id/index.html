@@ -27,7 +27,7 @@
 <main>
 <section>
 <h1>Sisa berapa?<br>Langsung di menu bar Anda.</h1>
-<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. AgentMeter menampilkan sisa masing-masing dan kapan direset, berdampingan di menu bar — sehingga Anda bisa berpindah sebelum terputus. Pro melangkah lebih jauh dan menunjukkan apa yang menghabiskan batas Anda, sesi demi sesi.</p>
+<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. AgentMeter menampilkan sisa masing-masing dan kapan direset, berdampingan di menu bar — sehingga Anda bisa berpindah sebelum terputus. Pro melangkah lebih jauh dan menunjukkan apa yang menghabiskan batas Anda, sesi demi sesi. Dibuat untuk orang yang menjalankan Claude Code dan Codex seharian: hanya membaca log di Mac Anda — tanpa masuk akun, tanpa akses keychain.</p>
 <div class="bar" aria-label="Contoh menu bar">
 <div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code, Codex, Gemini CLI, dan Copilot CLI berdampingan</small></div>
 <div class="chip">C batas・0:30&nbsp;&nbsp;X 64%<small>Mencapai batas · reset dalam 30 menit</small></div>
@@ -38,19 +38,21 @@
 <section id="features">
 <h2>Fitur</h2>
 <div class="cards">
-<div class="card"><h3>Tahu seberapa dekat Anda dengan batas</h3><p>AgentMeter mengingat berapa yang sudah Anda pakai saat terakhir mencapai batas dan menunjukkan seberapa banyak dari jumlah itu yang sudah terpakai di jendela saat ini.</p></div>
+<div class="card"><h3>Tahu seberapa dekat Anda dengan batas</h3><p>AgentMeter mengingat berapa yang sudah Anda pakai saat terakhir mencapai batas dan menunjukkan seberapa banyak dari jumlah itu yang sudah terpakai di jendela saat ini. Dengan angka resmi Claude Code diaktifkan, Anda juga melihat laju Anda — “40% jendela berlalu, 52% terpakai (12 poin di depan laju)” — dan anggaran harian untuk jendela mingguan (hanya hari kerja, jika mau).</p></div>
 <div class="card"><h3>Waktu reset yang tepat</h3><p>Saat Anda mencapai batas, Claude Code menulis waktu reset resmi ke lognya. AgentMeter membacanya dan menghitung mundur ke waktu itu.</p></div>
 <div class="card"><h3>Beberapa akun sekaligus</h3><p>Jika Anda memakai lebih dari satu akun, semuanya ditampilkan berdampingan (C1, C2) — tanpa berpindah. Sekali lihat, Anda tahu akun mana yang masih punya ruang.</p></div>
 <div class="card"><h3>Codex juga</h3><p>Penggunaan Codex per 5 jam dan per minggu beserta waktu reset, ditambah peringatan saat workspace Anda kehabisan kredit.</p></div>
 <div class="card"><h3>Gemini CLI, Copilot CLI, OpenCode</h3><p>Gemini CLI: permintaan hari ini terhadap batas harian yang Anda pilih. Copilot CLI: kredit GitHub AI bulan ini terhadap jatah bulanan paket Anda. OpenCode: token dan biaya hari ini.</p></div>
-<div class="card"><h3>Tampilkan sesuai selera</h3><p>Lima gaya menu bar: lengkap, ringkas, hanya penggunaan, hanya waktu hingga reset, atau pengukur berupa ikon saja. Setiap alat mendapat lencana huruf berwarna sendiri. Atau pakai jendela kecil yang selalu di atas dengan batang.</p></div>
-<div class="card"><h3>Dari terminal</h3><p><code>agentmeter --line</code> mencetak satu baris, <code>agentmeter --json</code> mencetak JSON. Untuk tmux, SketchyBar, Raycast, atau skrip Anda sendiri. Perintah ini memakai ulang nilai terbaru dari aplikasi yang sedang berjalan, jadi jawabannya instan.</p></div>
-<div class="card"><h3>Notifikasi</h3><p>Dapatkan notifikasi di 70% dan 90% dari batas terakhir Anda, di 80% dan 100% untuk Codex — dan lagi saat batas direset.</p></div>
-<div class="card"><h3>Apa yang menghabiskan jendela Anda <small>Pro</small></h3><p>Lihat penggunaan menurut nama sesi dan folder, plus prakiraan kapan Anda akan mencapai batas pada laju saat ini.</p></div>
-<div class="card"><h3>Laporan <small>Pro</small></h3><p>7, 30, dan 90 hari dalam satu halaman: berapa kali lipat harga paket Anda yang terpakai menurut harga API, dan di mana Anda bisa berhemat. Riwayat tetap ada setelah log dihapus.</p></div>
-<div class="card"><h3>Status sesi <small>Pro</small></h3><p>Lihat sesi paralel mana yang sedang bekerja dan mana yang menunggu Anda, dapatkan notifikasi saat respons panjang selesai, dan lihat berapa biaya untuk kembali ke sesi yang cache-nya sudah kedaluwarsa.</p></div>
+<div class="card"><h3>Tampilkan sesuai selera</h3><p>Lima gaya menu bar: lengkap, ringkas, hanya penggunaan, hanya waktu hingga reset, atau pengukur berupa ikon saja — menampilkan yang terpakai atau yang tersisa. Setiap alat mendapat lencana huruf berwarna sendiri. Atau pakai jendela kecil yang selalu di atas dengan batang. Mode privasi menyembunyikan judul sesi dan folder saat Anda berbagi layar; ⌥⌘U membuka detail; salin penggunaan Anda sebagai gambar. Penyegaran dipercepat saat agen sedang bekerja.</p></div>
+<div class="card"><h3>Dari terminal</h3><p><code>agentmeter --line</code> mencetak satu baris, <code>agentmeter --json</code> mencetak JSON. Untuk tmux, SketchyBar, Raycast, atau skrip Anda sendiri. Perintah ini memakai ulang nilai terbaru dari aplikasi yang sedang berjalan, jadi jawabannya instan. Jika Anda belum punya status line sendiri, status line Claude Code bisa menampilkan baris AgentMeter.</p></div>
+<div class="card"><h3>Notifikasi</h3><p>Pilih tahapan yang Anda mau (70/90%, 50/75/90%, dan seterusnya) dan dapatkan notifikasi lagi saat batas atau jendela mingguan direset. Pro menambahkan peringatan dini saat sebagian kuota mingguan Anda akan tersisa tak terpakai, dan saat pengeluaran hari ini 3× dari biasanya.</p></div>
+<div class="card"><h3>Apa yang menghabiskan jendela Anda <small>Pro</small></h3><p>Lihat penggunaan menurut nama sesi dan folder, laju pengeluaran ($/jam), plus prakiraan kapan Anda akan mencapai batas pada laju saat ini.</p></div>
+<div class="card"><h3>Laporan <small>Pro</small></h3><p>7, 30, dan 90 hari dalam satu halaman: berapa kali lipat harga paket Anda yang terpakai menurut harga API (dengan proyeksi akhir bulan), di mana Anda bisa berhemat, heatmap, rata-rata per hari dalam seminggu, tabel per model, rasio cache hit, dan perubahan dari periode sebelumnya. Ekspor ke CSV atau JSON. Riwayat tetap ada setelah log dihapus.</p></div>
+<div class="card"><h3>Status sesi <small>Pro</small></h3><p>Lihat sesi paralel mana yang sedang bekerja dan mana yang menunggu Anda, lalu klik salah satunya untuk langsung ke terminalnya. Dapatkan notifikasi saat respons panjang selesai, dan lihat berapa biaya untuk kembali ke sesi yang cache-nya sudah kedaluwarsa.</p></div>
+<div class="card"><h3>Tahu saat ia membutuhkan Anda <small>Pro</small></h3><p>Saat Claude Code meminta izin atau menunggu input Anda, notifikasi langsung datang — di Mac dan, jika mau, di ponsel. Fitur ini memakai hook bawaan Claude Code dan tidak mengubah hook Anda yang lain.</p></div>
 <div class="card"><h3>Ke mana harus beralih <small>Pro</small></h3><p>Saat batas sudah dekat, satu baris memberi tahu akun atau alat mana yang paling longgar, sehingga Anda tahu apa yang dipakai berikutnya.</p></div>
-<div class="card"><h3>Notifikasi ke ponsel <small>Pro</small></h3><p>Terima “batas tercapai”, “reset”, “giliran Anda”, ringkasan mingguan, dan peringatan lain juga di ponsel, lewat ntfy (aplikasi gratis, tanpa daftar) atau webhook Slack atau Discord. Hanya judul dan teks notifikasi yang dikirim, tidak pernah log Anda. Nonaktif secara default.</p></div>
+<div class="card"><h3>Notifikasi ke ponsel <small>Pro</small></h3><p>Terima “batas tercapai”, “reset”, “butuh izin Anda”, “giliran Anda”, ringkasan mingguan, dan peringatan lain juga di ponsel, lewat ntfy (aplikasi gratis, tanpa daftar) atau webhook Slack atau Discord. Hanya judul dan teks notifikasi yang dikirim, tidak pernah log Anda. Nonaktif secara default.</p></div>
+<div class="card"><h3>Dibuat untuk agen</h3><p>Claude Code dan Codex bisa memeriksa batasnya sendiri lewat server MCP bawaan (<code>agentmeter --mcp</code>, alat <code>check_limit</code>). <code>agentmeter --guard 90</code> keluar dengan kode bukan nol saat Anda mendekati batas, untuk skrip dan hook. Anda juga bisa menjaga Mac tetap terjaga selama agen bekerja. <a href="#mcp">Penyiapan</a></p></div>
 <div class="card"><h3>Perkiraan biaya</h3><p>Token dihargai per model berdasarkan harga API publik, dengan total hari ini dan rincian per model.</p></div>
 <div class="card"><h3>17 bahasa, mata uang apa pun</h3><p>English, 日本語, 简体中文, 繁體中文, 한국어, Deutsch, Français, Español, Português, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, Tiếng Việt, dan Bahasa Indonesia. Waktu mengikuti wilayah Anda (format 12 atau 24 jam). Biaya secara default dalam dolar AS; pilih mata uang lain (EUR, GBP, INR, BRL, dan lainnya) dan atur kurs Anda sendiri — tidak ada yang diambil dari internet.</p></div>
 </div>
@@ -74,6 +76,9 @@ brew install --cask agentmeter</code></pre>
 <p>Dipasang dari tap kami sendiri, termasuk perintah <code>agentmeter</code>.</p>
 <h3>Unduh zip</h3>
 <p>Buka <a href="https://github.com/A-nkt/agentmeter/releases/latest">AgentMeter.zip (GitHub Releases)</a> dan pindahkan AgentMeter ke folder Applications Anda. Jika diunduh lewat browser, macOS mungkin meminta konfirmasi saat pertama kali; izinkan di Pengaturan Sistem › Privasi & Keamanan.</p>
+<h3 id="mcp">Biarkan agen memeriksa batasnya sendiri</h3>
+<pre><code>claude mcp add agentmeter -- /Applications/AgentMeter.app/Contents/MacOS/AgentMeter --mcp</code></pre>
+<p>Mendaftarkan server MCP bawaan AgentMeter ke Claude Code, sehingga ia bisa memanggil <code>check_limit</code> sebelum tugas panjang. Untuk Codex, <code>agentmeter --install-mcp codex</code> mencetak apa yang perlu ditambahkan ke ~/.codex/config.toml. Di skrip dan hook, <code>agentmeter --guard 90</code> keluar dengan kode bukan nol saat ada alat yang mencapai 90% atau lebih. Semua ini berjalan di Mac Anda.</p>
 <h3>Hapus instalasi</h3>
 <pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/uninstall.sh | sh</code></pre>
 <p>Mengembalikan status line Claude Code seperti sebelumnya, lalu menghapus aplikasi dan perintahnya. Riwayat dan pengaturan dipertahankan (tambahkan <code>AGENTMETER_PURGE=1</code> untuk menghapusnya juga).</p>
@@ -81,28 +86,30 @@ brew install --cask agentmeter</code></pre>
 
 <section id="compare">
 <h2>Apa bedanya dengan meter gratis</h2>
-<p>Jika Anda hanya butuh persentase sisa, CodexBar atau ccusage yang gratis mungkin sudah cukup. Berikut perbedaannya, apa adanya.</p>
+<p>Jika Anda hanya butuh persentase sisa, CodexBar atau ccusage yang gratis mungkin sudah cukup. AgentMeter dibuat untuk orang yang banyak memakai Claude Code dan Codex dan ingin semuanya tetap di Mac mereka. Berikut perbedaannya, apa adanya.</p>
 <div class="compare">
 <table>
 <thead><tr><th></th><th>AgentMeter</th><th>CodexBar</th><th>ccusage</th></tr></thead>
 <tbody>
 <tr><th>Apa itu</th><td>Aplikasi menu bar Mac</td><td>Aplikasi menu bar Mac</td><td>Perintah terminal</td></tr>
-<tr><th>Harga</th><td>Meter gratis, Pro sekali bayar</td><td>Gratis (open source)</td><td>Gratis (open source)</td></tr>
+<tr><th>Harga</th><td>Meter gratis, Pro $3.99 sekali bayar</td><td>Gratis (open source)</td><td>Gratis (open source)</td></tr>
 <tr><th>Alat yang didukung</th><td>5</td><td>100+</td><td>Claude Code dan lainnya</td></tr>
 <tr><th>Asal angka</th><td>Log lokal di Mac Anda (angka resmi Claude Code bisa diimpor)</td><td>Termasuk bertanya ke penyedia</td><td>Log lokal di Mac Anda</td></tr>
 <tr><th>Permintaan keychain</th><td>Tidak ada (tanpa akses keychain)</td><td>Kadang (dilaporkan pengguna)</td><td>Tidak ada</td></tr>
 <tr><th>Beberapa akun</th><td>Berdampingan sekaligus</td><td>Berpindah di antaranya</td><td>Total dari folder yang Anda berikan</td></tr>
-<tr><th>Apa yang menghabiskan batas</th><td>Menurut nama sesi dan folder, terhadap jendela 5 jam, laporan 7/30/90 hari (Pro)</td><td>Grafik riwayat</td><td>Laporan harian, mingguan, bulanan, sesi, dan proyek</td></tr>
-<tr><th>Notifikasi ke ponsel</th><td>ntfy, Slack, Discord (Pro, nonaktif secara default)</td><td>Tidak ditemukan</td><td>Tidak ditemukan</td></tr>
+<tr><th>Apa yang menghabiskan batas</th><td>Menurut nama sesi dan folder, terhadap jendela 5 jam; laporan 7/30/90 hari dengan heatmap, tabel per model, dan ekspor CSV/JSON (Pro)</td><td>Grafik riwayat</td><td>Laporan harian, mingguan, bulanan, sesi, dan proyek</td></tr>
+<tr><th>Notifikasi ke ponsel</th><td>ntfy, Slack, Discord (Pro, nonaktif secara default)</td><td>—</td><td>—</td></tr>
+<tr><th>Peringatan instan izin/input</th><td>Claude Code, di Mac dan ponsel (Pro)</td><td>—</td><td>—</td></tr>
+<tr><th>Server MCP untuk agen</th><td>Ya (<code>check_limit</code>), plus <code>--guard</code> untuk skrip</td><td>—</td><td>Ya</td></tr>
 </tbody>
 </table>
 </div>
-<p class="note">Per Desember 2026, berdasarkan informasi publik tiap alat. “Tidak ditemukan” berarti kami tidak menemukannya di sana. Jika ada yang keliru, beri tahu kami dan akan kami perbaiki. Jika Anda ingin banyak layanan di satu tempat, CodexBar lebih cocok; untuk laporan terperinci di terminal, ccusage.</p>
+<p class="note">Per Desember 2026, berdasarkan informasi publik tiap alat. “—” berarti kami tidak menemukannya di sana. Jika ada yang keliru, beri tahu kami dan akan kami perbaiki. Jika Anda ingin banyak layanan di satu tempat, CodexBar lebih cocok; untuk laporan terperinci di terminal, ccusage.</p>
 </section>
 
 <section id="privacy">
 <h2>Offline secara default. Tanpa login.</h2>
-<p>AgentMeter hanya membaca log Claude Code (~/.claude), Codex (~/.codex), Gemini CLI (~/.gemini), Copilot CLI (~/.copilot), dan OpenCode (~/.local/share/opencode) di Mac Anda. Log Anda tidak pernah dikirim ke mana pun. Tanpa penautan akun, tanpa kunci API, tanpa akses keychain.</p>
+<p>AgentMeter hanya membaca log Claude Code (~/.claude), Codex (~/.codex), Gemini CLI (~/.gemini), Copilot CLI (~/.copilot), dan OpenCode (~/.local/share/opencode) di Mac Anda. Log Anda tidak pernah dikirim ke mana pun. Tanpa penautan akun, tanpa kunci API, tanpa akses keychain. Server MCP dan hook Claude Code juga berjalan di Mac Anda.</p>
 <p>Satu-satunya saat ia online adalah ketika Anda menyiapkan notifikasi ke ponsel (Pro). Bahkan saat itu, ia hanya mengirim judul dan teks notifikasi ke layanan yang Anda pilih (ntfy, Slack, atau Discord). Nonaktif secara default. Lihat <a href="../privacy.html#en">kebijakan privasi</a>.</p>
 </section>
 
@@ -128,7 +135,7 @@ brew install --cask agentmeter</code></pre>
 <dt>Bagaimana jika format log berubah?</dt>
 <dd>Jika banyak baris menjadi tidak terbaca, AgentMeter memperingatkan Anda alih-alih diam-diam menampilkan nol.</dd>
 <dt>Apakah gratis?</dt>
-<dd>Ya. Meter itu sendiri (penggunaan dan waktu reset untuk kelima alat, notifikasi dasar, opsi tampilan, perintah terminal) gratis selamanya. Pro menambahkan prakiraan batas, rincian apa yang menghabiskan jendela Anda, laporan 7/30/90 hari, status sesi, dan notifikasi ke ponsel. Anda mendapat Pro selama 14 hari pertama. Kunci lisensi diperiksa di Mac Anda, offline.</dd>
+<dd>Ya. Meter itu sendiri (penggunaan dan waktu reset untuk kelima alat, notifikasi dasar, opsi tampilan, perintah terminal) gratis selamanya. Pro menambahkan prakiraan batas dan laju pengeluaran, rincian apa yang menghabiskan jendela Anda, laporan 7/30/90 hari dengan ekspor, status sesi, peringatan izin instan, peringatan tambahan, dan notifikasi ke ponsel. Anda mendapat Pro selama 14 hari pertama. Kunci lisensi diperiksa di Mac Anda, offline.</dd>
 <dt>Persyaratan?</dt>
 <dd>macOS 13 atau lebih baru, dengan setidaknya satu alat yang didukung digunakan di Mac yang sama.</dd>
 </dl>
@@ -139,6 +146,7 @@ brew install --cask agentmeter</code></pre>
 <h2>Harga</h2>
 <p><strong>Meter gratis. Pro $3.99 sekali bayar</strong></p>
 <p>Coba Pro selama 14 hari. Satu lisensi mencakup semua Mac yang Anda gunakan secara pribadi. macOS 13 atau lebih baru.</p>
+<p class="note">Sebagai perbandingan, meter penggunaan berbayar lain untuk Mac berharga $6.99 hingga $19.99 (SessionWatcher, AIStats, CUStats, Vibe Island; per Desember 2026).</p>
 <!-- buy --><p><a class="buy" href="https://buy.stripe.com/5kQcN41BW90UaM742L6c001">Beli Pro</a></p>
 <p class="note">Pembayaran diproses oleh Stripe; di rekening Anda akan tertulis “Link”. Kunci lisensi muncul segera setelah pembayaran; simpan baik-baik. Kunci diperiksa secara offline di Mac Anda.</p>
 <p class="note">Pro tidak dapat dibeli dari Tiongkok, Rusia, Kuba, Iran, Korea Utara, Suriah, Kosovo, Pulau Ascension, dan Tristan da Cunha (pembatasan penyedia pembayaran). Meter gratis bisa dipakai di mana saja.</p><!-- /buy -->
