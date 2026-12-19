@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentMeter — Small Lamp Software</title>
+<meta name="description" content="在 Mac 菜单栏查看 Claude Code、Codex、Gemini CLI、GitHub Copilot CLI 和 OpenCode 的额度。离上限还有多远、何时重置、是什么用掉了额度，一目了然。只读取本地日志——除非开启手机通知，否则完全离线。">
+<!-- hreflang -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="ja" href="../">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-Hant/">
+<link rel="alternate" hreflang="ko" href="../ko/">
+<link rel="alternate" hreflang="de" href="../de/">
+<link rel="alternate" hreflang="fr" href="../fr/">
+<link rel="alternate" hreflang="es" href="../es/">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/">
+<link rel="alternate" hreflang="it" href="../it/">
+<link rel="alternate" hreflang="nl" href="../nl/">
+<link rel="alternate" hreflang="pl" href="../pl/">
+<link rel="alternate" hreflang="ru" href="../ru/">
+<link rel="alternate" hreflang="uk" href="../uk/">
+<link rel="alternate" hreflang="tr" href="../tr/">
+<link rel="alternate" hreflang="vi" href="../vi/">
+<link rel="alternate" hreflang="id" href="../id/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<!-- /hreflang -->
+<link rel="stylesheet" href="../style.css">
+<header><strong>AgentMeter</strong><nav><a href="#features">功能</a><a href="#install">安装</a><a href="#compare">对比</a><a href="#privacy">隐私</a><a href="#faq">常见问题</a><a href="#price">价格</a><!-- langs --><details class="langs"><summary aria-label="Language">🌐</summary><ul><li><a href="../en/" lang="en">English</a></li><li><a href="../" lang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans" aria-current="page">简体中文</a></li><li><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></li><li><a href="../ko/" lang="ko">한국어</a></li><li><a href="../de/" lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr">Français</a></li><li><a href="../es/" lang="es">Español</a></li><li><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a></li><li><a href="../it/" lang="it">Italiano</a></li><li><a href="../nl/" lang="nl">Nederlands</a></li><li><a href="../pl/" lang="pl">Polski</a></li><li><a href="../ru/" lang="ru">Русский</a></li><li><a href="../uk/" lang="uk">Українська</a></li><li><a href="../tr/" lang="tr">Türkçe</a></li><li><a href="../vi/" lang="vi">Tiếng Việt</a></li><li><a href="../id/" lang="id">Bahasa Indonesia</a></li></ul></details><!-- /langs --></nav></header>
+<main>
+<section>
+<h1>还剩多少？<br>菜单栏里一眼就知道。</h1>
+<p class="lead">Claude Code、Codex、Gemini CLI、GitHub Copilot CLI、OpenCode。AgentMeter 把它们各自的剩余额度和重置时间并排放在菜单栏里——在被限流之前就能及时切换。Pro 版更进一步，按会话显示是什么用掉了你的额度。</p>
+<div class="bar" aria-label="菜单栏示例">
+<div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code、Codex、Gemini CLI 和 Copilot CLI 并排显示</small></div>
+<div class="chip">C 上限・0:30&nbsp;&nbsp;X 64%<small>已达上限 · 30 分钟后重置</small></div>
+</div>
+<figure><img src="../img/detail-benchmark-en.png" alt="详情窗口：5 小时窗口、距上限 65%、今日总计和 Codex 用量"><figcaption>详情窗口 · 示例日志（数字为虚构）</figcaption></figure>
+</section>
+
+<section id="features">
+<h2>功能</h2>
+<div class="cards">
+<div class="card"><h3>知道离上限有多近</h3><p>AgentMeter 会记住你上一次触达上限时已经用掉的量，并显示当前窗口已用了其中的多少。</p></div>
+<div class="card"><h3>精确的重置时间</h3><p>触达上限时，Claude Code 会把官方重置时间写入日志。AgentMeter 读取后开始倒计时。</p></div>
+<div class="card"><h3>多个账号同时显示</h3><p>如果你使用多个账号，它们会并排显示（C1、C2），无需切换。一眼就能看出哪个还有余量。</p></div>
+<div class="card"><h3>也支持 Codex</h3><p>显示 Codex 的 5 小时和每周用量及重置时间，当工作区的额度（credits）用完时还会提前提醒。</p></div>
+<div class="card"><h3>Gemini CLI、Copilot CLI、OpenCode</h3><p>Gemini CLI：今日请求数对比你选择的每日上限。Copilot CLI：本月 GitHub AI credits 对比所在套餐的每月额度。OpenCode：今日 token 数和费用。</p></div>
+<div class="card"><h3>按你的喜好显示</h3><p>五种菜单栏样式：详细、紧凑、仅用量、仅距重置时间，或仅图标仪表。每个工具都有自己的彩色字母徽章。也可以保留一个带进度条的置顶小窗口。</p></div>
+<div class="card"><h3>在终端中使用</h3><p><code>agentmeter --line</code> 输出一行文字，<code>agentmeter --json</code> 输出 JSON。适用于 tmux、SketchyBar、Raycast 或你自己的脚本。它复用正在运行的应用的最新数值，因此能立即返回。</p></div>
+<div class="card"><h3>通知</h3><p>在达到上次上限的 70% 和 90% 时通知；Codex 则在 80% 和 100% 时通知——额度重置时也会再次通知。</p></div>
+<div class="card"><h3>是什么用掉了你的窗口 <small>Pro</small></h3><p>按会话名称和文件夹查看用量，并按当前速度预测何时会触达上限。</p></div>
+<div class="card"><h3>报告 <small>Pro</small></h3><p>一页展示 7、30、90 天：按 API 价格计算，你用掉了套餐价格的多少倍，以及哪些地方可以节省。即使日志被删除，历史记录依然保留。</p></div>
+<div class="card"><h3>会话状态 <small>Pro</small></h3><p>查看并行的会话中哪些正在工作、哪些在等你，较长的回复完成时收到通知，还能看到回到缓存已过期的会话需要多少成本。</p></div>
+<div class="card"><h3>该切换到哪里 <small>Pro</small></h3><p>额度快用完时，一行提示告诉你哪个账号或工具余量最多，下一步该用哪个就清楚了。</p></div>
+<div class="card"><h3>手机通知 <small>Pro</small></h3><p>“已达上限”“已重置”“轮到你了”、每周摘要等提醒也能发到手机，通过 ntfy（免费应用，无需注册）或 Slack、Discord 的 webhook。只发送通知的标题和正文，绝不发送你的日志。默认关闭。</p></div>
+<div class="card"><h3>费用估算</h3><p>按公开的 API 价格对各模型的 token 计价，显示今日总计和按模型的明细。</p></div>
+<div class="card"><h3>17 种语言，任意货币</h3><p>English、日本語、简体中文、繁體中文、한국어、Deutsch、Français、Español、Português、Italiano、Nederlands、Polski、Русский、Українська、Türkçe、Tiếng Việt 和 Bahasa Indonesia。时间格式跟随你所在的地区（12 或 24 小时制）。费用默认以美元显示；可选择其他货币（EUR、GBP、INR、BRL 等）并自行设定汇率——不会联网获取任何数据。</p></div>
+</div>
+<figure><img src="../img/display.png" alt="菜单栏中 Claude Code、Codex、Gemini CLI 和 Copilot CLI 的彩色字母徽章，以及一个以进度条显示各工具的置顶小窗口"><figcaption>彩色徽章和置顶迷你窗口 · 示例日志（数字为虚构）</figcaption></figure>
+<div class="pair" style="margin-top:28px">
+<figure><img src="../img/detail-limit-en.png" alt="已达上限时，详情窗口向官方重置时间倒计时"><figcaption>已达上限：官方重置时间和倒计时</figcaption></figure>
+<figure><img src="../img/settings-en.png" alt="设置窗口：语言、菜单栏文字、工具、刷新间隔、通知和登录时打开"><figcaption>设置 · 语言、菜单栏文字、工具、刷新间隔、通知、登录时打开</figcaption></figure>
+</div>
+</section>
+
+<section id="install">
+<h2>安装</h2>
+<p>以下方式都不需要管理员权限。需要 macOS 13 或更高版本。</p>
+<h3>在终端中一行命令</h3>
+<pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code></pre>
+<p>校验下载的 zip 的 SHA-256，把应用放入“应用程序”文件夹并打开。同时会把 <code>agentmeter</code> 命令安装到 ~/.local/bin（设置 <code>AGENTMETER_NO_CLI=1</code> 可跳过）。</p>
+<h3>Homebrew</h3>
+<pre><code>brew install --cask A-nkt/tap/agentmeter</code></pre>
+<p>从我们自己的 tap 安装，包含 <code>agentmeter</code> 命令。</p>
+<h3>下载 zip</h3>
+<p>打开 <a href="https://github.com/A-nkt/agentmeter/releases/latest">AgentMeter.zip (GitHub Releases)</a>，把 AgentMeter 移到“应用程序”文件夹。如果是用浏览器下载的，首次打开时 macOS 可能会要求确认；请在“系统设置 › 隐私与安全性”中允许。</p>
+<h3>卸载</h3>
+<pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/uninstall.sh | sh</code></pre>
+<p>把 Claude Code 的状态栏恢复成之前的样子，然后移除应用和命令。历史记录和设置会保留（加上 <code>AGENTMETER_PURGE=1</code> 可一并删除）。</p>
+</section>
+
+<section id="compare">
+<h2>与免费工具有何不同</h2>
+<p>如果你只需要剩余百分比，免费的 CodexBar 或 ccusage 可能就足够了。下面如实列出差异。</p>
+<div class="compare">
+<table>
+<thead><tr><th></th><th>AgentMeter</th><th>CodexBar</th><th>ccusage</th></tr></thead>
+<tbody>
+<tr><th>是什么</th><td>Mac 菜单栏应用</td><td>Mac 菜单栏应用</td><td>终端命令</td></tr>
+<tr><th>价格</th><td>计量器免费，Pro 一次性付费</td><td>免费（开源）</td><td>免费（开源）</td></tr>
+<tr><th>支持的工具</th><td>5 个</td><td>100+</td><td>Claude Code 等</td></tr>
+<tr><th>数据来源</th><td>Mac 上的本地日志（可导入 Claude Code 的官方数值）</td><td>包括向服务商查询</td><td>Mac 上的本地日志</td></tr>
+<tr><th>钥匙串提示</th><td>无（不访问钥匙串）</td><td>有时会出现（用户反馈）</td><td>无</td></tr>
+<tr><th>多个账号</th><td>同时并排显示</td><td>在账号之间切换</td><td>汇总你所传入的各文件夹</td></tr>
+<tr><th>是什么用掉了额度</th><td>按会话名称和文件夹，对比 5 小时窗口，7/30/90 天报告（Pro）</td><td>历史图表</td><td>日、周、月、会话和项目报告</td></tr>
+<tr><th>手机通知</th><td>ntfy、Slack、Discord（Pro，默认关闭）</td><td>未找到</td><td>未找到</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">截至 2026 年 12 月，依据各工具的公开信息。“未找到”表示我们在那里没有找到相关功能。如有错误，请告诉我们，我们会修正。如果你想把许多服务集中在一处，CodexBar 更合适；如果想在终端中查看详细报告，则选 ccusage。</p>
+</section>
+
+<section id="privacy">
+<h2>默认离线，无需登录。</h2>
+<p>AgentMeter 只读取你 Mac 上的 Claude Code (~/.claude)、Codex (~/.codex)、Gemini CLI (~/.gemini)、Copilot CLI (~/.copilot) 和 OpenCode (~/.local/share/opencode) 的日志。绝不会把你的日志发送到任何地方。无需关联账号，无需 API 密钥，不访问钥匙串。</p>
+<p>只有在你设置手机通知（Pro）时才会联网。即便如此，也只会把通知的标题和正文发送到你选择的服务（ntfy、Slack 或 Discord）。默认关闭。请参阅<a href="../privacy.html#en">隐私政策</a>。</p>
+</section>
+
+<section id="faq">
+<h2>常见问题</h2>
+<dl>
+<dt>支持哪些工具？</dt>
+<dd>Claude Code、Codex、Gemini CLI、GitHub Copilot CLI 和 OpenCode——只要是在同一台 Mac 上使用的都可以。你可以在设置中选择要显示哪些。</dd>
+<dt>Claude Code 的“%”是官方数据吗？</dt>
+<dd>不是，它是估算值。Claude Code 的日志不记录剩余额度，所以 AgentMeter 是与你上次触达上限时的估算费用做比较。这个量在不同窗口之间会有变化，请仅作参考。重置时间则是官方的：来自 Claude Code 记录的限额提示信息。</dd>
+<dt>Claude Code 的百分比能用官方数值吗？</dt>
+<dd>可以。在设置中打开“使用 Claude Code 的官方用量数值”，AgentMeter 就会在你的 Mac 上获取 Claude Code 传给自己状态栏的数值。你现有的状态栏仍然正常工作。</dd>
+<dt>Codex 的数字从哪里来？</dt>
+<dd>Codex 会把自己的用量百分比和重置时间写入日志，AgentMeter 原样显示。数据截至你最后一次使用 Codex 的时刻（会显示最后一条记录的时间）。</dd>
+<dt>Gemini CLI 和 Copilot CLI 的百分比是怎么算的？</dt>
+<dd>这两个工具都不会把剩余额度写入日志，所以 AgentMeter 根据日志统计用量，再除以你在设置中选择的上限。Gemini CLI：今日请求数对比每日上限 250、1,000、1,500 或 2,000；在太平洋时间午夜重置。Copilot CLI：本月 GitHub AI credits 对比所在套餐的每月额度（Pro 1,000、Pro+ 3,900、Max 10,000、Business 1,900、Enterprise 3,900）；在每月 1 日（UTC）重置。只统计这台 Mac 上通过 CLI 的使用——不包括编辑器、网页或其他设备。</dd>
+<dt>OpenCode 呢？</dt>
+<dd>AgentMeter 从 OpenCode 保存在你 Mac 上的数据库中读取今日的 token 数和费用。通过 Claude Code 的使用（claude-agent provider）会在这里被跳过，以免重复计算。</dd>
+<dt>费用会和我的账单一致吗？</dt>
+<dd>不会。它是基于公开 API 价格的估算。如果你使用的是订阅，请把它当作用量多少的参考。</dd>
+<dt>会发送任何数据吗？</dt>
+<dd>不会——不发送你的日志、用量数据，也没有任何分析统计。唯一的例外是手机通知（Pro），如果你设置了它：通知的标题和正文会发送到你选择的服务（ntfy、Slack 或 Discord）。默认关闭。</dd>
+<dt>如果日志格式变了怎么办？</dt>
+<dd>如果大量行无法解析，AgentMeter 会向你发出警告，而不是悄悄地显示为零。</dd>
+<dt>免费吗？</dt>
+<dd>是的。计量器本身（五个工具的用量和重置时间、基础通知、显示选项、终端命令）永久免费。Pro 增加了额度预测、是什么用掉了窗口的明细、7/30/90 天报告、会话状态和手机通知。前 14 天可以使用 Pro。许可证密钥在你的 Mac 上离线验证。</dd>
+<dt>系统要求？</dt>
+<dd>macOS 13 或更高版本，且在同一台 Mac 上至少使用一个受支持的工具。</dd>
+</dl>
+</section>
+
+<section id="price">
+<div class="price">
+<h2>价格</h2>
+<p><strong>计量器免费。Pro 一次性 $12.99</strong></p>
+<p>可免费试用 Pro 14 天。一个许可证适用于你本人使用的所有 Mac。需要 macOS 13 或更高版本。</p>
+<!-- buy --><p><a class="buy" href="https://buy.stripe.com/REPLACE_ME">购买 Pro</a></p>
+<p class="note">付款由 Stripe 处理，账单上显示为“Link”。付款后会立即显示许可证密钥，并发送到你的邮箱。密钥只在你的 Mac 上离线验证。</p>
+<p class="note">受支付服务商限制，中国大陆、俄罗斯、古巴、伊朗、朝鲜、叙利亚、科索沃、阿森松岛和特里斯坦-达库尼亚无法购买 Pro。免费的计量器在任何地区都可使用。</p><!-- /buy -->
+</div>
+</section>
+</main>
+<footer>
+<p>Small Lamp Software · <a href="../privacy.html#en">隐私</a></p>
+<p>Claude 和 Claude Code（Anthropic）、Codex（OpenAI）、Gemini（Google）、GitHub Copilot（GitHub / Microsoft）和 OpenCode 均为其各自所有者的商标。AgentMeter 是独立开发者开发的非官方应用，与上述任何公司或项目均无关联。工具徽章是我们自己设计的字母，不是它们的标志。截图使用的是虚构的示例日志。</p>
+</footer>
+</html>

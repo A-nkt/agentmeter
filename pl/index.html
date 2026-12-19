@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentMeter — Small Lamp Software</title>
+<meta name="description" content="Limity Claude Code, Codex, Gemini CLI, GitHub Copilot CLI i OpenCode na pasku menu Maca. Zobacz, jak blisko jesteś limitu, kiedy się zresetuje i co go zużyło. Czyta tylko lokalne logi — działa offline, dopóki sam nie włączysz powiadomień na telefon.">
+<!-- hreflang -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="ja" href="../">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-Hant/">
+<link rel="alternate" hreflang="ko" href="../ko/">
+<link rel="alternate" hreflang="de" href="../de/">
+<link rel="alternate" hreflang="fr" href="../fr/">
+<link rel="alternate" hreflang="es" href="../es/">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/">
+<link rel="alternate" hreflang="it" href="../it/">
+<link rel="alternate" hreflang="nl" href="../nl/">
+<link rel="alternate" hreflang="pl" href="../pl/">
+<link rel="alternate" hreflang="ru" href="../ru/">
+<link rel="alternate" hreflang="uk" href="../uk/">
+<link rel="alternate" hreflang="tr" href="../tr/">
+<link rel="alternate" hreflang="vi" href="../vi/">
+<link rel="alternate" hreflang="id" href="../id/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<!-- /hreflang -->
+<link rel="stylesheet" href="../style.css">
+<header><strong>AgentMeter</strong><nav><a href="#features">Funkcje</a><a href="#install">Instalacja</a><a href="#compare">Porównanie</a><a href="#privacy">Prywatność</a><a href="#faq">FAQ</a><a href="#price">Cena</a><!-- langs --><details class="langs"><summary aria-label="Language">🌐</summary><ul><li><a href="../en/" lang="en">English</a></li><li><a href="../" lang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans">简体中文</a></li><li><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></li><li><a href="../ko/" lang="ko">한국어</a></li><li><a href="../de/" lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr">Français</a></li><li><a href="../es/" lang="es">Español</a></li><li><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a></li><li><a href="../it/" lang="it">Italiano</a></li><li><a href="../nl/" lang="nl">Nederlands</a></li><li><a href="../pl/" lang="pl" aria-current="page">Polski</a></li><li><a href="../ru/" lang="ru">Русский</a></li><li><a href="../uk/" lang="uk">Українська</a></li><li><a href="../tr/" lang="tr">Türkçe</a></li><li><a href="../vi/" lang="vi">Tiếng Việt</a></li><li><a href="../id/" lang="id">Bahasa Indonesia</a></li></ul></details><!-- /langs --></nav></header>
+<main>
+<section>
+<h1>Ile jeszcze zostało?<br>Od razu na pasku menu.</h1>
+<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. AgentMeter pokazuje na pasku menu, ile zostało z każdego z nich i kiedy się zresetuje — obok siebie, żebyś mógł się przełączyć, zanim zostaniesz odcięty. Pro idzie krok dalej i pokazuje, co zużyło twój limit, sesja po sesji.</p>
+<div class="bar" aria-label="Przykłady paska menu">
+<div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code, Codex, Gemini CLI i Copilot CLI obok siebie</small></div>
+<div class="chip">C limit・0:30&nbsp;&nbsp;X 64%<small>Limit wyczerpany · reset za 30 min</small></div>
+</div>
+<figure><img src="../img/detail-benchmark-en.png" alt="Okno szczegółów z oknem 5-godzinnym, 65% do limitu, dzisiejszą sumą i użyciem Codex"><figcaption>Okno szczegółów · przykładowe logi (liczby są zmyślone)</figcaption></figure>
+</section>
+
+<section id="features">
+<h2>Funkcje</h2>
+<div class="cards">
+<div class="card"><h3>Wiesz, jak blisko jesteś limitu</h3><p>AgentMeter zapamiętuje, ile zużyłeś, gdy ostatnio trafiłeś na limit, i pokazuje, jaką część tej wartości wykorzystałeś w bieżącym oknie.</p></div>
+<div class="card"><h3>Dokładne czasy resetu</h3><p>Gdy trafisz na limit, Claude Code zapisuje w logu oficjalny czas resetu. AgentMeter go odczytuje i odlicza do niego czas.</p></div>
+<div class="card"><h3>Kilka kont naraz</h3><p>Jeśli używasz więcej niż jednego konta, są pokazane obok siebie (C1, C2) — bez przełączania. Jednym spojrzeniem widzisz, które jeszcze ma zapas.</p></div>
+<div class="card"><h3>Codex też</h3><p>5-godzinne i tygodniowe użycie Codex z czasami resetu oraz ostrzeżenie, gdy w twoim workspace kończą się kredyty.</p></div>
+<div class="card"><h3>Gemini CLI, Copilot CLI, OpenCode</h3><p>Gemini CLI: dzisiejsze zapytania względem wybranego przez ciebie limitu dziennego. Copilot CLI: kredyty GitHub AI z tego miesiąca względem miesięcznej puli twojego planu. OpenCode: dzisiejsze tokeny i koszt.</p></div>
+<div class="card"><h3>Pokaż to po swojemu</h3><p>Pięć stylów paska menu: szczegółowy, kompaktowy, tylko użycie, tylko czas do resetu lub wskaźnik w samej ikonie. Każde narzędzie ma własną kolorową literową plakietkę. Albo zostaw małe okno zawsze na wierzchu z paskami.</p></div>
+<div class="card"><h3>Z terminala</h3><p><code>agentmeter --line</code> wypisuje jedną linię, <code>agentmeter --json</code> wypisuje JSON. Dla tmux, SketchyBar, Raycast lub własnych skryptów. Korzysta z najnowszych wartości działającej aplikacji, więc odpowiada natychmiast.</p></div>
+<div class="card"><h3>Powiadomienia</h3><p>Powiadomienie przy 70% i 90% twojego ostatniego limitu, przy 80% i 100% dla Codex — oraz ponownie, gdy limit się zresetuje.</p></div>
+<div class="card"><h3>Co zużyło twoje okno <small>Pro</small></h3><p>Użycie według nazw sesji i według folderów oraz prognoza, kiedy trafisz na limit przy obecnym tempie.</p></div>
+<div class="card"><h3>Raporty <small>Pro</small></h3><p>7, 30 i 90 dni na jednej stronie: ile razy cenę swojego planu zużyłeś według cen API i gdzie można ciąć. Historia przetrwa usunięcie logów.</p></div>
+<div class="card"><h3>Stan sesji <small>Pro</small></h3><p>Zobacz, które z twoich równoległych sesji pracują, a które czekają na ciebie, dostań powiadomienie, gdy skończy się długa odpowiedź, i sprawdź, ile kosztuje powrót do sesji, której cache wygasł.</p></div>
+<div class="card"><h3>Na co się przełączyć <small>Pro</small></h3><p>Gdy limit jest blisko, jedna linia mówi, które konto lub narzędzie ma najwięcej zapasu, więc wiesz, czego użyć dalej.</p></div>
+<div class="card"><h3>Powiadomienia na telefon <small>Pro</small></h3><p>„Limit osiągnięty”, „reset”, „twoja kolej”, tygodniowe podsumowanie i inne alerty także na telefonie — przez ntfy (darmowa aplikacja, bez rejestracji) lub webhook Slacka albo Discorda. Wysyłany jest tylko tytuł i treść powiadomienia, nigdy twoje logi. Domyślnie wyłączone.</p></div>
+<div class="card"><h3>Szacunki kosztów</h3><p>Tokeny wyceniane dla każdego modelu według publicznych cen API, z dzisiejszą sumą i podziałem na modele.</p></div>
+<div class="card"><h3>17 języków, dowolna waluta</h3><p>English, 日本語, 简体中文, 繁體中文, 한국어, Deutsch, Français, Español, Português, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, Tiếng Việt i Bahasa Indonesia. Godziny dostosowują się do twojego regionu (format 12- lub 24-godzinny). Koszty są domyślnie w dolarach amerykańskich; wybierz inną walutę (EUR, GBP, INR, BRL i więcej) i ustaw własny kurs — nic nie jest pobierane z sieci.</p></div>
+</div>
+<figure><img src="../img/display.png" alt="Pasek menu z kolorowymi literowymi plakietkami Claude Code, Codex, Gemini CLI i Copilot CLI oraz małe okno zawsze na wierzchu, pokazujące każde z nich jako pasek"><figcaption>Kolorowe plakietki i mini okno zawsze na wierzchu · przykładowe logi (liczby są zmyślone)</figcaption></figure>
+<div class="pair" style="margin-top:28px">
+<figure><img src="../img/detail-limit-en.png" alt="Okno szczegółów odliczające do oficjalnego czasu resetu przy wyczerpanym limicie"><figcaption>Przy limicie: oficjalny czas resetu i odliczanie</figcaption></figure>
+<figure><img src="../img/settings-en.png" alt="Ustawienia z językiem, tekstem na pasku menu, narzędziami, interwałem odświeżania, powiadomieniami i uruchamianiem przy logowaniu"><figcaption>Ustawienia · język, tekst na pasku menu, narzędzia, interwał odświeżania, powiadomienia, uruchamianie przy logowaniu</figcaption></figure>
+</div>
+</section>
+
+<section id="install">
+<h2>Instalacja</h2>
+<p>Żadna z tych metod nie wymaga uprawnień administratora. macOS 13 lub nowszy.</p>
+<h3>Jedna linia w Terminalu</h3>
+<pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code></pre>
+<p>Sprawdza SHA-256 pobranego pliku zip, umieszcza aplikację w folderze Programy i ją otwiera. Instaluje też polecenie <code>agentmeter</code> w ~/.local/bin (ustaw <code>AGENTMETER_NO_CLI=1</code>, aby to pominąć).</p>
+<h3>Homebrew</h3>
+<pre><code>brew install --cask A-nkt/tap/agentmeter</code></pre>
+<p>Instaluje z naszego własnego tapu, razem z poleceniem <code>agentmeter</code>.</p>
+<h3>Pobierz plik zip</h3>
+<p>Otwórz <a href="https://github.com/A-nkt/agentmeter/releases/latest">AgentMeter.zip (GitHub Releases)</a> i przenieś AgentMeter do folderu Programy. Jeśli pobrałeś go przeglądarką, macOS może przy pierwszym uruchomieniu poprosić o potwierdzenie; zezwól na to w Ustawieniach systemowych › Prywatność i ochrona.</p>
+<h3>Odinstalowanie</h3>
+<pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/uninstall.sh | sh</code></pre>
+<p>Przywraca linię statusu Claude Code do stanu sprzed instalacji, potem usuwa aplikację i polecenie. Historia i ustawienia zostają (dodaj <code>AGENTMETER_PURGE=1</code>, aby usunąć także je).</p>
+</section>
+
+<section id="compare">
+<h2>Czym różni się od darmowych mierników</h2>
+<p>Jeśli potrzebujesz tylko procentu pozostałego limitu, darmowy CodexBar lub ccusage mogą ci wystarczyć. Oto uczciwe różnice.</p>
+<div class="compare">
+<table>
+<thead><tr><th></th><th>AgentMeter</th><th>CodexBar</th><th>ccusage</th></tr></thead>
+<tbody>
+<tr><th>Czym jest</th><td>Aplikacja na pasek menu Maca</td><td>Aplikacja na pasek menu Maca</td><td>Polecenie terminala</td></tr>
+<tr><th>Cena</th><td>Miernik za darmo, Pro jednorazowo</td><td>Za darmo (open source)</td><td>Za darmo (open source)</td></tr>
+<tr><th>Obsługiwane narzędzia</th><td>5</td><td>100+</td><td>Claude Code i inne</td></tr>
+<tr><th>Skąd biorą się liczby</th><td>Lokalne logi na twoim Macu (można zaimportować oficjalne wartości Claude Code)</td><td>Także pytanie dostawców</td><td>Lokalne logi na twoim Macu</td></tr>
+<tr><th>Monity o pęku kluczy</th><td>Brak (bez dostępu do pęku kluczy)</td><td>Czasem (zgłaszane przez użytkowników)</td><td>Brak</td></tr>
+<tr><th>Kilka kont</th><td>Wszystkie naraz, obok siebie</td><td>Przełączanie między nimi</td><td>Sumy dla przekazanych folderów</td></tr>
+<tr><th>Co zużyło limit</th><td>Według nazwy sesji i folderu, względem okna 5-godzinnego, raporty z 7/30/90 dni (Pro)</td><td>Wykresy historii</td><td>Raporty dzienne, tygodniowe, miesięczne, sesji i projektów</td></tr>
+<tr><th>Powiadomienia na telefon</th><td>ntfy, Slack, Discord (Pro, domyślnie wyłączone)</td><td>Nie znaleziono</td><td>Nie znaleziono</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Stan na grudzień 2026, na podstawie publicznych informacji o każdym narzędziu. „Nie znaleziono” oznacza, że nie udało nam się tego znaleźć. Jeśli coś jest nieprawdą, daj nam znać, a poprawimy. Jeśli chcesz mieć wiele usług w jednym miejscu, lepiej pasuje CodexBar; do szczegółowych raportów w terminalu — ccusage.</p>
+</section>
+
+<section id="privacy">
+<h2>Domyślnie offline. Bez logowania.</h2>
+<p>AgentMeter czyta tylko logi Claude Code (~/.claude), Codex (~/.codex), Gemini CLI (~/.gemini), Copilot CLI (~/.copilot) i OpenCode (~/.local/share/opencode) na twoim Macu. Nigdy nie wysyła twoich logów nigdzie. Bez łączenia kont, bez kluczy API, bez dostępu do pęku kluczy.</p>
+<p>Łączy się z siecią tylko wtedy, gdy skonfigurujesz powiadomienia na telefon (Pro). Nawet wtedy wysyła tylko tytuł i treść powiadomienia do wybranej przez ciebie usługi (ntfy, Slack lub Discord). Domyślnie wyłączone. Zobacz <a href="../privacy.html#en">politykę prywatności</a>.</p>
+</section>
+
+<section id="faq">
+<h2>FAQ</h2>
+<dl>
+<dt>Jakie narzędzia są obsługiwane?</dt>
+<dd>Claude Code, Codex, Gemini CLI, GitHub Copilot CLI i OpenCode — te, których używasz na tym samym Macu. W Ustawieniach możesz wybrać, które pokazywać.</dd>
+<dt>Czy „%” dla Claude Code jest oficjalny?</dt>
+<dd>Nie, to szacunek. Logi Claude Code nie zapisują, ile limitu zostało, więc AgentMeter porównuje z szacowanym kosztem z chwili, gdy ostatnio trafiłeś na limit. Ta kwota różni się między oknami, więc traktuj ją orientacyjnie. Czasy resetu są oficjalne: pochodzą z komunikatu o limicie, który Claude Code zapisuje w logu.</dd>
+<dt>Czy procent dla Claude Code może być oficjalny?</dt>
+<dd>Tak. Włącz w Ustawieniach „Use Claude Code's official usage figures”, a AgentMeter przejmie wartości, które Claude Code przekazuje własnej linii statusu, na twoim Macu. Twoja dotychczasowa linia statusu nadal działa.</dd>
+<dt>Skąd biorą się liczby Codex?</dt>
+<dd>Codex zapisuje w swoich logach własny procent użycia i czasy resetu; AgentMeter pokazuje je bez zmian. Są aktualne na moment ostatniego użycia Codex (pokazywany jest czas ostatniego wpisu).</dd>
+<dt>Jak liczone są procenty dla Gemini CLI i Copilot CLI?</dt>
+<dd>Żadne z tych narzędzi nie zapisuje w logach, ile zostało, więc AgentMeter liczy użycie z logów i dzieli przez limit wybrany w Ustawieniach. Gemini CLI: dzisiejsze zapytania względem limitu dziennego 250, 1 000, 1 500 lub 2 000; reset o północy czasu pacyficznego. Copilot CLI: kredyty GitHub AI z tego miesiąca względem miesięcznej puli twojego planu (Pro 1 000, Pro+ 3 900, Max 10 000, Business 1 900, Enterprise 3 900); reset 1. dnia każdego miesiąca (UTC). Liczone jest tylko użycie z CLI na tym Macu — nie z edytora, przeglądarki ani innych komputerów.</dd>
+<dt>A OpenCode?</dt>
+<dd>AgentMeter odczytuje dzisiejsze tokeny i koszt z bazy danych, którą OpenCode trzyma na twoim Macu. Użycie przez Claude Code (dostawca claude-agent) jest tam pomijane, żeby nie liczyć go dwa razy.</dd>
+<dt>Czy koszt zgodzi się z moim rachunkiem?</dt>
+<dd>Nie. To szacunek oparty na publicznych cenach API. Jeśli masz subskrypcję, traktuj go jako miarę tego, ile zużyłeś.</dd>
+<dt>Czy wysyła jakieś dane?</dt>
+<dd>Nie — ani twoich logów, ani danych o użyciu, ani analityki. Jedynym wyjątkiem są powiadomienia na telefon (Pro), jeśli je skonfigurujesz: tytuł i treść powiadomienia trafiają do wybranej przez ciebie usługi (ntfy, Slack lub Discord). Domyślnie wyłączone.</dd>
+<dt>Co, jeśli format logów się zmieni?</dt>
+<dd>Jeśli wiele linii stanie się nieczytelnych, AgentMeter ostrzeże cię, zamiast po cichu pokazywać zero.</dd>
+<dt>Czy jest darmowy?</dt>
+<dd>Tak. Sam miernik (użycie i czasy resetu dla wszystkich pięciu narzędzi, podstawowe powiadomienia, opcje wyświetlania, polecenie terminala) jest darmowy na zawsze. Pro dodaje prognozy limitu, podział na to, co zużyło twoje okno, raporty z 7/30/90 dni, stan sesji i powiadomienia na telefon. Pro masz przez pierwsze 14 dni. Klucze licencyjne są sprawdzane na twoim Macu, offline.</dd>
+<dt>Wymagania?</dt>
+<dd>macOS 13 lub nowszy oraz co najmniej jedno z obsługiwanych narzędzi używane na tym samym Macu.</dd>
+</dl>
+</section>
+
+<section id="price">
+<div class="price">
+<h2>Cena</h2>
+<p><strong>Miernik jest darmowy. Pro kosztuje $12.99 jednorazowo</strong></p>
+<p>Wypróbuj Pro przez 14 dni. Jedna licencja obejmuje wszystkie Maki, których używasz osobiście. macOS 13 lub nowszy.</p>
+<!-- buy --><p><a class="buy" href="https://buy.stripe.com/REPLACE_ME">Kup Pro</a></p>
+<p class="note">Płatność obsługuje Stripe; na wyciągu pojawi się „Link”. Klucz licencyjny wyświetli się zaraz po płatności i przyjdzie też e-mailem. Jest sprawdzany na Twoim Macu, offline.</p>
+<p class="note">Pro nie można kupić z Chin, Rosji, Kuby, Iranu, Korei Północnej, Syrii, Kosowa, Wyspy Wniebowstąpienia ani Tristan da Cunha (ograniczenie operatora płatności). Darmowy licznik działa wszędzie.</p><!-- /buy -->
+</div>
+</section>
+</main>
+<footer>
+<p>Small Lamp Software · <a href="../privacy.html#en">Prywatność</a></p>
+<p>Claude i Claude Code (Anthropic), Codex (OpenAI), Gemini (Google), GitHub Copilot (GitHub / Microsoft) oraz OpenCode są znakami towarowymi ich właścicieli. AgentMeter to nieoficjalna aplikacja niezależnego twórcy i nie jest powiązana z żadną z tych firm ani żadnym z tych projektów. Plakietki narzędzi to nasze własne litery, a nie ich logotypy. Zrzuty ekranu używają zmyślonych przykładowych logów.</p>
+</footer>
+</html>

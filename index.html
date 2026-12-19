@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentMeter — Small Lamp Software</title>
+<meta name="description" content="Claude Code、Codex、Gemini CLI、GitHub Copilot CLI、OpenCode の利用枠を Mac のメニューバーに。上限が近いか、いつ回復するか、何が枠を食ったかがわかります。ローカルのログだけを読み、ふだんは通信しません。">
+<!-- hreflang -->
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="alternate" hreflang="ja" href="./">
+<link rel="alternate" hreflang="zh-Hans" href="zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="zh-Hant/">
+<link rel="alternate" hreflang="ko" href="ko/">
+<link rel="alternate" hreflang="de" href="de/">
+<link rel="alternate" hreflang="fr" href="fr/">
+<link rel="alternate" hreflang="es" href="es/">
+<link rel="alternate" hreflang="pt-BR" href="pt-BR/">
+<link rel="alternate" hreflang="it" href="it/">
+<link rel="alternate" hreflang="nl" href="nl/">
+<link rel="alternate" hreflang="pl" href="pl/">
+<link rel="alternate" hreflang="ru" href="ru/">
+<link rel="alternate" hreflang="uk" href="uk/">
+<link rel="alternate" hreflang="tr" href="tr/">
+<link rel="alternate" hreflang="vi" href="vi/">
+<link rel="alternate" hreflang="id" href="id/">
+<link rel="alternate" hreflang="x-default" href="en/">
+<!-- /hreflang -->
+<link rel="stylesheet" href="style.css">
+<header><strong>AgentMeter</strong><nav><a href="#features">できること</a><a href="#install">インストール</a><a href="#compare">比較</a><a href="#privacy">プライバシー</a><a href="#faq">よくある質問</a><a href="#price">価格</a><!-- langs --><details class="langs"><summary aria-label="Language">🌐</summary><ul><li><a href="en/" lang="en">English</a></li><li><a href="./" lang="ja" aria-current="page">日本語</a></li><li><a href="zh-Hans/" lang="zh-Hans">简体中文</a></li><li><a href="zh-Hant/" lang="zh-Hant">繁體中文</a></li><li><a href="ko/" lang="ko">한국어</a></li><li><a href="de/" lang="de">Deutsch</a></li><li><a href="fr/" lang="fr">Français</a></li><li><a href="es/" lang="es">Español</a></li><li><a href="pt-BR/" lang="pt-BR">Português (Brasil)</a></li><li><a href="it/" lang="it">Italiano</a></li><li><a href="nl/" lang="nl">Nederlands</a></li><li><a href="pl/" lang="pl">Polski</a></li><li><a href="ru/" lang="ru">Русский</a></li><li><a href="uk/" lang="uk">Українська</a></li><li><a href="tr/" lang="tr">Türkçe</a></li><li><a href="vi/" lang="vi">Tiếng Việt</a></li><li><a href="id/" lang="id">Bahasa Indonesia</a></li></ul></details><!-- /langs --></nav></header>
+<main>
+<section>
+<h1>AIの利用枠、あとどれだけ？<br>Macのメニューバーで。</h1>
+<p class="lead">Claude Code、Codex、Gemini CLI、GitHub Copilot CLI、OpenCode。使っているコーディングエージェントの残りと回復の時刻を、メニューバーに並べて表示します。止まる前に作業を切り替えられます。Pro では、何が枠を食ったかを作業ごとにレポートにします。</p>
+<div class="bar" aria-label="メニューバーの表示例">
+<div class="chip">C 65%・3:15&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code・Codex・Gemini CLI・Copilot CLI を並べて</small></div>
+<div class="chip">C 上限・0:33&nbsp;&nbsp;X 64%<small>上限中・回復まで33分</small></div>
+</div>
+<figure><img src="img/detail-benchmark.png" alt="5時間枠、上限の目安65%、今日の合計、Codex の使用率を並べた詳細画面"><figcaption>詳細画面 · 見本のログによる表示例（数値は架空です）</figcaption></figure>
+</section>
+
+<section id="features">
+<h2>できること</h2>
+<div class="cards">
+<div class="card"><h3>上限の近さがわかる</h3><p>上限に達したときの概算額を覚えておき、いまの枠でその何%を使ったかを表示します。「あと少しで止まりそう」が数字でわかります。</p></div>
+<div class="card"><h3>回復の時刻を正確に</h3><p>上限に達すると、Claude Code がログに残す公式の回復時刻を読み取ります。上限中は回復までの残り時間を表示します。</p></div>
+<div class="card"><h3>複数アカウントを同時に</h3><p>アカウントを使い分けていても、切り替えずに並べて表示します（C1・C2）。どのアカウントに余裕があるかが、ひと目でわかります。</p></div>
+<div class="card"><h3>Codex もまとめて</h3><p>Codex の5時間枠と週の枠の使用率、回復までの時間を表示します。クレジットを使い切ったという通知も表示します。</p></div>
+<div class="card"><h3>Gemini CLI・Copilot CLI・OpenCode も</h3><p>Gemini CLI は今日のリクエスト数を、選んだ1日の上限と比べます。Copilot CLI は今月の GitHub の AI クレジットを、プランの月の付与と比べます。OpenCode は今日のトークンと金額を表示します。</p></div>
+<div class="card"><h3>見せ方を選べる</h3><p>メニューバーは、詳しく・短く・使用率だけ・回復までの時間だけ・アイコンのゲージだけ、の5通り。ツールごとに色のついた文字のバッジで見分けられます。常に手前に出る小さなウィンドウに、バーで並べることもできます。</p></div>
+<div class="card"><h3>ターミナルからも</h3><p><code>agentmeter --line</code> で1行、<code>agentmeter --json</code> で JSON を出します。tmux、SketchyBar、Raycast、自作のスクリプトに。動いているアプリの最新の値を使うので、すぐ返ります。</p></div>
+<div class="card"><h3>近づいたら通知</h3><p>前回の上限の70%・90%、Codex の80%・上限で通知します。回復したときも知らせるので、待っている間は別の作業に集中できます。</p></div>
+<div class="card"><h3>何が枠を使ったか <small>Pro</small></h3><p>作業（セッション）の名前ごと、フォルダごとに、どれがどれだけ使ったかを表示します。「このペースだと何時に上限」も予測します。</p></div>
+<div class="card"><h3>レポート <small>Pro</small></h3><p>直近7・30・90日を1枚にまとめます。API 換算でプラン料金の何倍ぶん使ったか、どこを減らせるかがわかります。ログが消えた後も履歴は残ります。</p></div>
+<div class="card"><h3>セッションの状態 <small>Pro</small></h3><p>並べて走らせているセッションの、どれが動いていて、どれがあなたの返事を待っているかを一覧にします。長い作業が終わったら通知します。キャッシュが切れたセッションには、戻るといくらかかるかも出します。</p></div>
+<div class="card"><h3>切り替え先の案内 <small>Pro</small></h3><p>上限が近づくと、いちばん余裕のあるアカウントやツールを1行で示します。「次はどれを使うか」で迷いません。</p></div>
+<div class="card"><h3>スマホに通知 <small>Pro</small></h3><p>「上限に達した」「回復した」「返事を待っています」「週のまとめ」などの通知を、スマホにも送れます。送り先は ntfy（無料のアプリ、登録不要）か、Slack・Discord の Webhook。送るのは通知の題と本文だけで、ログは送りません。初期設定ではオフです。</p></div>
+<div class="card"><h3>金額の目安</h3><p>トークン数をモデルごとの公開価格で円に換算します。今日の合計、モデル別の内訳も確認できます。</p></div>
+<div class="card"><h3>17の言語、好きな通貨</h3><p>日本語、English、简体中文、繁體中文、한국어、Deutsch、Français、Español、Português、Italiano、Nederlands、Polski、Русский、Українська、Türkçe、Tiếng Việt、Bahasa Indonesia。時刻は地域の書き方（12時間制・24時間制）に合わせます。金額は日本語なら円、ほかはドルが既定で、ユーロ・ポンド・ルピーなどにも切り替えられます（レートは自分で入れます。通信はしません）。</p></div>
+</div>
+<figure><img src="img/display.png" alt="Claude Code・Codex・Gemini CLI・Copilot CLI を色のついた文字のバッジで並べたメニューバーと、常に手前に出る小さなウィンドウにバーで並べた使用率"><figcaption>色つきのバッジと、手前に出る小さなウィンドウ · 見本のログによる表示例（数値は架空です）</figcaption></figure>
+<div class="pair" style="margin-top:28px">
+<figure><img src="img/detail-limit.png" alt="上限に達し、公式の回復時刻までの残り時間を出している詳細画面"><figcaption>上限中は、公式の回復時刻と残り時間を表示します</figcaption></figure>
+<figure><img src="img/settings.png" alt="表示の長さ、表示するツール、更新間隔、為替レート、ログイン時の起動を選べる設定画面"><figcaption>設定 · 言語、表示の長さ、表示するツール、更新間隔、通知、ログイン時の起動を選べます</figcaption></figure>
+</div>
+</section>
+
+<section id="install">
+<h2>インストール</h2>
+<p>どれも管理者権限は使いません。macOS 13 以降向けです。</p>
+<h3>ターミナルの1行で</h3>
+<pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code></pre>
+<p>ダウンロードした zip の SHA-256 を確かめてから、アプリをアプリケーションフォルダに置いて起動します。ターミナル用の <code>agentmeter</code> コマンドも ~/.local/bin に置きます（置かないときは <code>AGENTMETER_NO_CLI=1</code> を付けます）。</p>
+<h3>Homebrew で</h3>
+<pre><code>brew install --cask A-nkt/tap/agentmeter</code></pre>
+<p>自前の tap から入れます。<code>agentmeter</code> コマンドも一緒に入ります。</p>
+<h3>zip をダウンロード</h3>
+<p><a href="https://github.com/A-nkt/agentmeter/releases/latest">AgentMeter.zip (GitHub Releases)</a> を開いて、AgentMeter をアプリケーションフォルダに移します。ブラウザで落とした場合は、初回に macOS の確認が出ることがあります。そのときは、システム設定の「プライバシーとセキュリティ」から開くことを許可してください。</p>
+<h3>取り除く</h3>
+<pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/uninstall.sh | sh</code></pre>
+<p>Claude Code のステータスラインを連携の前の状態に戻してから、アプリとコマンドを消します。履歴と設定は残します（消すときは <code>AGENTMETER_PURGE=1</code> を付けます）。</p>
+</section>
+
+<section id="compare">
+<h2>無料のメーターとの違い</h2>
+<p>残量を出すだけなら、無料の CodexBar や ccusage で十分なことも多いです。違いを正直に並べます。</p>
+<div class="compare">
+<table>
+<thead><tr><th></th><th>AgentMeter</th><th>CodexBar</th><th>ccusage</th></tr></thead>
+<tbody>
+<tr><th>形</th><td>Mac のメニューバー</td><td>Mac のメニューバー</td><td>ターミナルのコマンド</td></tr>
+<tr><th>価格</th><td>メーターは無料、Pro は買い切り</td><td>無料（オープンソース）</td><td>無料（オープンソース）</td></tr>
+<tr><th>対応ツールの数</th><td>5つ</td><td>100以上</td><td>Claude Code ほか</td></tr>
+<tr><th>数字の出どころ</th><td>この Mac のログ（Claude Code は公式の使用率の取り込みも可）</td><td>提供元への問い合わせを含む</td><td>この Mac のログ</td></tr>
+<tr><th>キーチェーンの確認</th><td>出ない（キーチェーンを使わない）</td><td>出ることがある（利用者の報告あり）</td><td>出ない</td></tr>
+<tr><th>複数アカウント</th><td>同時に並べて表示</td><td>切り替えて表示</td><td>フォルダを指定して集計</td></tr>
+<tr><th>何が枠を食ったか</th><td>作業名・フォルダ別、5時間枠に対する内訳、7・30・90日のレポート（Pro）</td><td>履歴のグラフ</td><td>日・週・月・セッション・プロジェクト別の集計</td></tr>
+<tr><th>スマホへの通知</th><td>ntfy・Slack・Discord（Pro、初期設定ではオフ）</td><td>確認できず</td><td>確認できず</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">2026年12月時点の公開情報をもとにした比較です。「確認できず」は、公開情報で見つけられなかったという意味です。間違いがあれば直します。たくさんのサービスを1か所で見たいなら CodexBar、ターミナルで細かく集計したいなら ccusage が向いています。</p>
+</section>
+
+<section id="privacy">
+<h2>ふだんは通信しない、ログインもいらない</h2>
+<p>AgentMeter が読むのは、この Mac にある Claude Code（~/.claude）、Codex（~/.codex）、Gemini CLI（~/.gemini）、Copilot CLI（~/.copilot）、OpenCode（~/.local/share/opencode）のログだけです。ログの内容を外部に送りません。アカウントの連携や API キーも、キーチェーンへのアクセスも必要ありません。</p>
+<p>インターネットに接続するのは、スマホへの通知（Pro）を自分で設定したときだけです。そのときも、送るのは通知の題と本文だけで、送り先は選んだサービス（ntfy、Slack、Discord）です。初期設定ではオフです。くわしくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+</section>
+
+<section id="faq">
+<h2>よくある質問</h2>
+<dl>
+<dt>どのツールに対応していますか？</dt>
+<dd>Claude Code、Codex、Gemini CLI、GitHub Copilot CLI、OpenCode です。同じ Mac で使っているものを見つけて表示します。表示するツールは設定で選べます。</dd>
+<dt>Claude Code の残り「何%」は公式の値ですか？</dt>
+<dd>いいえ、目安です。Claude Code のログには残量の%が記録されないため、前回上限に達したときの概算額との比を表示しています。上限に達したときの金額は回によってばらつくので、参考としてお使いください。回復の時刻は、上限に達したときにログに記録される公式の時刻を使います。</dd>
+<dt>Claude Code の%を公式の値にできますか？</dt>
+<dd>できます。設定で「公式の使用率を取り込む」を入れると、Claude Code が自分のステータスラインに渡す公式の使用率を、この Mac の中で受け取って表示します。いまのステータスラインの表示はそのまま残ります。</dd>
+<dt>Codex の数字はどこから来ていますか？</dt>
+<dd>Codex が自分のログに記録する使用率と回復時刻をそのまま使います。最後に Codex を使った時点の値なので、しばらく使っていなければ古いことがあります（最後の記録の時刻を表示します）。</dd>
+<dt>Gemini CLI と Copilot CLI の%はどうやって出していますか？</dt>
+<dd>どちらもログに残量が書かれないため、ログから数えた量を、設定で選んだ上限で割った目安です。Gemini CLI は、今日のリクエスト数を1日の上限（250・1,000・1,500・2,000 から選択）と比べ、太平洋時間の0時（日本時間の16時か17時）に戻ります。Copilot CLI は、今月の GitHub の AI クレジットを、プランの月の付与（Pro 1,000、Pro+ 3,900、Max 10,000、Business 1,900、Enterprise 3,900）と比べ、毎月1日（UTC）に戻ります。この Mac の CLI で使った分だけを数えるので、エディタやブラウザ、ほかの端末で使った分は入りません。</dd>
+<dt>OpenCode の数字は？</dt>
+<dd>OpenCode がこの Mac に保存するデータベースから、今日のトークンと金額を読みます。OpenCode から Claude Code を通して使った分（claude-agent）は、二重に数えないよう OpenCode 側では数えません。</dd>
+<dt>表示される金額は、請求額と一致しますか？</dt>
+<dd>一致しません。トークン数を API の公開価格で換算した概算です。サブスクリプションで使っている場合は、使った量の目安としてご覧ください。</dd>
+<dt>データを外部に送りますか？</dt>
+<dd>送りません。ログの内容も、集計結果も、利用状況も送りません。例外は、スマホへの通知（Pro）を自分で設定したときだけで、通知の題と本文を、選んだサービス（ntfy、Slack、Discord）に送ります。初期設定ではオフです。</dd>
+<dt>ログの形式が変わったら？</dt>
+<dd>読めない行が増えると、0 を表示せずに「ログの形式が変わった可能性があります」と警告します。</dd>
+<dt>無料で使えますか？</dt>
+<dd>はい。メーター本体（5つのツールの使用量・回復時刻・基本の通知・表示の切り替え・ターミナルのコマンド）はずっと無料です。Pro では、上限に達する時刻の予測、何が枠を使ったかの内訳、直近7・30・90日のレポート、セッションの状態、スマホへの通知が加わります。最初の14日間は Pro を試せます。ライセンスキーの確認もこの Mac の中だけで行い、通信はしません。</dd>
+<dt>対応環境は？</dt>
+<dd>macOS 13 以降です。対応しているツールのどれかを、同じ Mac で使っている必要があります。</dd>
+</dl>
+</section>
+
+<section id="price">
+<div class="price">
+<h2>価格</h2>
+<p><strong>メーターは無料。Pro は買い切り 1,980円</strong></p>
+<p>Pro は14日間試せます。1つのライセンスで、ご自身が使う Mac すべてに入れられます。macOS 13 以降向け。</p>
+<!-- buy --><p><a class="buy" href="https://buy.stripe.com/REPLACE_ME">Pro を購入する</a></p>
+<p class="note">お支払いは Stripe が扱い、明細には「Link」と表示されます。ライセンスキーは支払いの直後に画面に表示され、メールでも届きます。確認はお使いの Mac の中だけで行います。</p>
+<p class="note">中国、ロシア、キューバ、イラン、北朝鮮、シリア、コソボ、アセンション島、トリスタンダクーニャからは Pro を購入できません（決済サービスの制限）。無料のメーターはどこでも使えます。</p><!-- /buy -->
+</div>
+</section>
+</main>
+<footer>
+<p>Small Lamp Software ・ <a href="privacy.html">プライバシーポリシー</a> ・ <a href="legal.html">特定商取引法に基づく表記</a></p>
+<p>Claude・Claude Code（Anthropic）、Codex（OpenAI）、Gemini（Google）、GitHub Copilot（GitHub / Microsoft）、OpenCode は、それぞれの所有者の商標です。AgentMeter は個人の開発者による非公式のアプリで、これらの会社やプロジェクトとは提携していません。ツールのバッジは独自の文字で、各社のロゴではありません。画面の数値は見本のログによる架空のものです。</p>
+</footer>
+</html>

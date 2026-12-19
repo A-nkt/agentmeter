@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentMeter — Small Lamp Software</title>
+<meta name="description" content="Hạn mức của Claude Code, Codex, Gemini CLI, GitHub Copilot CLI và OpenCode ngay trên thanh menu Mac. Xem bạn còn cách hạn mức bao xa, khi nào nó được đặt lại và cái gì đã dùng hết hạn mức. Chỉ đọc log cục bộ — hoạt động ngoại tuyến trừ khi bạn bật thông báo qua điện thoại.">
+<!-- hreflang -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="ja" href="../">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-Hant/">
+<link rel="alternate" hreflang="ko" href="../ko/">
+<link rel="alternate" hreflang="de" href="../de/">
+<link rel="alternate" hreflang="fr" href="../fr/">
+<link rel="alternate" hreflang="es" href="../es/">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/">
+<link rel="alternate" hreflang="it" href="../it/">
+<link rel="alternate" hreflang="nl" href="../nl/">
+<link rel="alternate" hreflang="pl" href="../pl/">
+<link rel="alternate" hreflang="ru" href="../ru/">
+<link rel="alternate" hreflang="uk" href="../uk/">
+<link rel="alternate" hreflang="tr" href="../tr/">
+<link rel="alternate" hreflang="vi" href="../vi/">
+<link rel="alternate" hreflang="id" href="../id/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<!-- /hreflang -->
+<link rel="stylesheet" href="../style.css">
+<header><strong>AgentMeter</strong><nav><a href="#features">Tính năng</a><a href="#install">Cài đặt</a><a href="#compare">So sánh</a><a href="#privacy">Quyền riêng tư</a><a href="#faq">FAQ</a><a href="#price">Giá</a><!-- langs --><details class="langs"><summary aria-label="Language">🌐</summary><ul><li><a href="../en/" lang="en">English</a></li><li><a href="../" lang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans">简体中文</a></li><li><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></li><li><a href="../ko/" lang="ko">한국어</a></li><li><a href="../de/" lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr">Français</a></li><li><a href="../es/" lang="es">Español</a></li><li><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a></li><li><a href="../it/" lang="it">Italiano</a></li><li><a href="../nl/" lang="nl">Nederlands</a></li><li><a href="../pl/" lang="pl">Polski</a></li><li><a href="../ru/" lang="ru">Русский</a></li><li><a href="../uk/" lang="uk">Українська</a></li><li><a href="../tr/" lang="tr">Türkçe</a></li><li><a href="../vi/" lang="vi" aria-current="page">Tiếng Việt</a></li><li><a href="../id/" lang="id">Bahasa Indonesia</a></li></ul></details><!-- /langs --></nav></header>
+<main>
+<section>
+<h1>Còn lại bao nhiêu?<br>Ngay trên thanh menu.</h1>
+<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. AgentMeter đặt phần còn lại của từng công cụ và thời điểm được đặt lại cạnh nhau trên thanh menu — để bạn kịp chuyển sang công cụ khác trước khi bị cắt. Pro đi xa hơn một bước và cho thấy cái gì đã dùng hết hạn mức của bạn, theo từng phiên.</p>
+<div class="bar" aria-label="Ví dụ thanh menu">
+<div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code, Codex, Gemini CLI và Copilot CLI cạnh nhau</small></div>
+<div class="chip">C giới hạn・0:30&nbsp;&nbsp;X 64%<small>Đã chạm hạn mức · đặt lại sau 30 phút</small></div>
+</div>
+<figure><img src="../img/detail-benchmark-en.png" alt="Cửa sổ chi tiết với khung 5 giờ, 65% tới hạn mức, tổng của hôm nay và mức dùng Codex"><figcaption>Cửa sổ chi tiết · log mẫu (số liệu là bịa)</figcaption></figure>
+</section>
+
+<section id="features">
+<h2>Tính năng</h2>
+<div class="cards">
+<div class="card"><h3>Biết mình còn cách hạn mức bao xa</h3><p>AgentMeter nhớ bạn đã tiêu bao nhiêu vào lần gần nhất chạm hạn mức và cho thấy bạn đã dùng bao nhiêu phần trong số đó ở khung hiện tại.</p></div>
+<div class="card"><h3>Giờ đặt lại chính xác</h3><p>Khi bạn chạm hạn mức, Claude Code ghi giờ đặt lại chính thức vào log của nó. AgentMeter đọc giờ đó và đếm ngược đến đó.</p></div>
+<div class="card"><h3>Nhiều tài khoản cùng lúc</h3><p>Nếu bạn dùng nhiều hơn một tài khoản, chúng được hiển thị cạnh nhau (C1, C2) — không cần chuyển qua lại. Nhìn một cái là biết tài khoản nào còn dư địa.</p></div>
+<div class="card"><h3>Cả Codex nữa</h3><p>Mức dùng Codex theo khung 5 giờ và theo tuần cùng giờ đặt lại, kèm cảnh báo khi workspace của bạn hết credit.</p></div>
+<div class="card"><h3>Gemini CLI, Copilot CLI, OpenCode</h3><p>Gemini CLI: số yêu cầu hôm nay so với hạn mức hằng ngày bạn chọn. Copilot CLI: credit GitHub AI của tháng này so với phần cấp hằng tháng của gói bạn. OpenCode: token và chi phí hôm nay.</p></div>
+<div class="card"><h3>Hiển thị theo cách của bạn</h3><p>Năm kiểu thanh menu: chi tiết, gọn, chỉ mức dùng, chỉ thời gian đến lúc đặt lại, hoặc đồng hồ chỉ có biểu tượng. Mỗi công cụ có huy hiệu chữ cái với màu riêng. Hoặc giữ một cửa sổ nhỏ luôn nằm trên cùng với các thanh.</p></div>
+<div class="card"><h3>Từ terminal</h3><p><code>agentmeter --line</code> in ra một dòng, <code>agentmeter --json</code> in ra JSON. Dành cho tmux, SketchyBar, Raycast hoặc script của bạn. Nó dùng lại giá trị mới nhất của ứng dụng đang chạy nên trả lời ngay lập tức.</p></div>
+<div class="card"><h3>Thông báo</h3><p>Nhận thông báo ở mức 70% và 90% của hạn mức lần trước, ở 80% và 100% với Codex — và một lần nữa khi hạn mức được đặt lại.</p></div>
+<div class="card"><h3>Cái gì đã dùng hết khung của bạn <small>Pro</small></h3><p>Xem mức dùng theo tên phiên và theo thư mục, cùng dự báo khi nào bạn sẽ chạm hạn mức với tốc độ hiện tại.</p></div>
+<div class="card"><h3>Báo cáo <small>Pro</small></h3><p>7, 30 và 90 ngày trên một trang: bạn đã dùng gấp bao nhiêu lần giá gói của mình theo giá API, và có thể cắt giảm ở đâu. Lịch sử vẫn còn sau khi log bị xóa.</p></div>
+<div class="card"><h3>Trạng thái phiên <small>Pro</small></h3><p>Xem phiên song song nào đang chạy và phiên nào đang chờ bạn, nhận thông báo khi một phản hồi dài hoàn tất, và xem chi phí để quay lại một phiên đã hết hạn cache.</p></div>
+<div class="card"><h3>Nên chuyển sang đâu <small>Pro</small></h3><p>Khi hạn mức sắp tới, một dòng cho bạn biết tài khoản hoặc công cụ nào còn nhiều dư địa nhất, để bạn biết nên dùng cái nào tiếp theo.</p></div>
+<div class="card"><h3>Thông báo qua điện thoại <small>Pro</small></h3><p>Nhận “đã chạm hạn mức”, “đã đặt lại”, “đến lượt bạn”, bản tóm tắt hằng tuần và các cảnh báo khác cả trên điện thoại, qua ntfy (ứng dụng miễn phí, không cần đăng ký) hoặc webhook Slack hay Discord. Chỉ tiêu đề và nội dung thông báo được gửi đi, không bao giờ là log của bạn. Mặc định tắt.</p></div>
+<div class="card"><h3>Ước tính chi phí</h3><p>Token được tính giá theo từng model dựa trên giá API công khai, kèm tổng của hôm nay và bảng chia theo model.</p></div>
+<div class="card"><h3>17 ngôn ngữ, mọi loại tiền tệ</h3><p>English, 日本語, 简体中文, 繁體中文, 한국어, Deutsch, Français, Español, Português, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, Tiếng Việt và Bahasa Indonesia. Giờ theo khu vực của bạn (định dạng 12 hoặc 24 giờ). Chi phí mặc định tính bằng đô la Mỹ; chọn tiền tệ khác (EUR, GBP, INR, BRL và nhiều loại khác) và đặt tỷ giá của riêng bạn — không có gì được tải về từ mạng.</p></div>
+</div>
+<figure><img src="../img/display.png" alt="Thanh menu với huy hiệu chữ cái có màu cho Claude Code, Codex, Gemini CLI và Copilot CLI, cùng một cửa sổ nhỏ luôn nằm trên cùng hiển thị từng công cụ dưới dạng một thanh"><figcaption>Huy hiệu có màu và cửa sổ mini luôn nằm trên cùng · log mẫu (số liệu là bịa)</figcaption></figure>
+<div class="pair" style="margin-top:28px">
+<figure><img src="../img/detail-limit-en.png" alt="Cửa sổ chi tiết đếm ngược đến giờ đặt lại chính thức khi đang ở hạn mức"><figcaption>Khi chạm hạn mức: giờ đặt lại chính thức và đếm ngược</figcaption></figure>
+<figure><img src="../img/settings-en.png" alt="Cài đặt với ngôn ngữ, văn bản thanh menu, công cụ, chu kỳ làm mới, thông báo và mở khi đăng nhập"><figcaption>Cài đặt · ngôn ngữ, văn bản thanh menu, công cụ, chu kỳ làm mới, thông báo, mở khi đăng nhập</figcaption></figure>
+</div>
+</section>
+
+<section id="install">
+<h2>Cài đặt</h2>
+<p>Không cách nào dưới đây cần quyền quản trị. macOS 13 trở lên.</p>
+<h3>Một dòng trong Terminal</h3>
+<pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code></pre>
+<p>Kiểm tra SHA-256 của tệp zip đã tải, đặt ứng dụng vào thư mục Applications và mở nó. Cũng cài lệnh <code>agentmeter</code> vào ~/.local/bin (đặt <code>AGENTMETER_NO_CLI=1</code> để bỏ qua bước này).</p>
+<h3>Homebrew</h3>
+<pre><code>brew install --cask A-nkt/tap/agentmeter</code></pre>
+<p>Cài từ tap riêng của chúng tôi, bao gồm cả lệnh <code>agentmeter</code>.</p>
+<h3>Tải tệp zip</h3>
+<p>Mở <a href="https://github.com/A-nkt/agentmeter/releases/latest">AgentMeter.zip (GitHub Releases)</a> và chuyển AgentMeter vào thư mục Applications. Nếu bạn tải bằng trình duyệt, macOS có thể yêu cầu xác nhận lần đầu; hãy cho phép trong Cài đặt Hệ thống › Quyền riêng tư & Bảo mật.</p>
+<h3>Gỡ cài đặt</h3>
+<pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/uninstall.sh | sh</code></pre>
+<p>Khôi phục status line của Claude Code về như trước, rồi gỡ ứng dụng và lệnh. Lịch sử và cài đặt được giữ lại (thêm <code>AGENTMETER_PURGE=1</code> để xóa luôn cả chúng).</p>
+</section>
+
+<section id="compare">
+<h2>Khác gì so với các công cụ đo miễn phí</h2>
+<p>Nếu bạn chỉ cần phần trăm còn lại, CodexBar hoặc ccusage miễn phí có thể là đủ. Đây là những điểm khác biệt, nói thẳng.</p>
+<div class="compare">
+<table>
+<thead><tr><th></th><th>AgentMeter</th><th>CodexBar</th><th>ccusage</th></tr></thead>
+<tbody>
+<tr><th>Là gì</th><td>Ứng dụng thanh menu Mac</td><td>Ứng dụng thanh menu Mac</td><td>Lệnh terminal</td></tr>
+<tr><th>Giá</th><td>Công cụ đo miễn phí, Pro mua một lần</td><td>Miễn phí (mã nguồn mở)</td><td>Miễn phí (mã nguồn mở)</td></tr>
+<tr><th>Công cụ được hỗ trợ</th><td>5</td><td>100+</td><td>Claude Code và các công cụ khác</td></tr>
+<tr><th>Số liệu đến từ đâu</th><td>Log cục bộ trên Mac của bạn (có thể nhập số liệu chính thức của Claude Code)</td><td>Bao gồm cả việc hỏi nhà cung cấp</td><td>Log cục bộ trên Mac của bạn</td></tr>
+<tr><th>Hỏi quyền chuỗi khóa</th><td>Không (không truy cập chuỗi khóa)</td><td>Đôi khi (người dùng báo cáo)</td><td>Không</td></tr>
+<tr><th>Nhiều tài khoản</th><td>Cạnh nhau cùng lúc</td><td>Chuyển qua lại giữa chúng</td><td>Tổng theo các thư mục bạn truyền vào</td></tr>
+<tr><th>Cái gì đã dùng hết hạn mức</th><td>Theo tên phiên và thư mục, so với khung 5 giờ, báo cáo 7/30/90 ngày (Pro)</td><td>Biểu đồ lịch sử</td><td>Báo cáo theo ngày, tuần, tháng, phiên và dự án</td></tr>
+<tr><th>Thông báo qua điện thoại</th><td>ntfy, Slack, Discord (Pro, mặc định tắt)</td><td>Không thấy</td><td>Không thấy</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Tính đến tháng 12 năm 2026, dựa trên thông tin công khai của từng công cụ. “Không thấy” nghĩa là chúng tôi không tìm thấy ở đó. Nếu có gì sai, hãy báo cho chúng tôi và chúng tôi sẽ sửa. Nếu bạn muốn nhiều dịch vụ ở một nơi, CodexBar phù hợp hơn; còn với báo cáo chi tiết trong terminal thì là ccusage.</p>
+</section>
+
+<section id="privacy">
+<h2>Mặc định ngoại tuyến. Không cần đăng nhập.</h2>
+<p>AgentMeter chỉ đọc log của Claude Code (~/.claude), Codex (~/.codex), Gemini CLI (~/.gemini), Copilot CLI (~/.copilot) và OpenCode (~/.local/share/opencode) trên Mac của bạn. Nó không bao giờ gửi log của bạn đi đâu cả. Không liên kết tài khoản, không khóa API, không truy cập chuỗi khóa.</p>
+<p>Chỉ khi bạn thiết lập thông báo qua điện thoại (Pro) thì nó mới kết nối mạng. Ngay cả khi đó, nó chỉ gửi tiêu đề và nội dung thông báo đến dịch vụ bạn đã chọn (ntfy, Slack hoặc Discord). Mặc định tắt. Xem <a href="../privacy.html#en">chính sách quyền riêng tư</a>.</p>
+</section>
+
+<section id="faq">
+<h2>FAQ</h2>
+<dl>
+<dt>Những công cụ nào được hỗ trợ?</dt>
+<dd>Claude Code, Codex, Gemini CLI, GitHub Copilot CLI và OpenCode — công cụ nào bạn dùng trên cùng một Mac. Bạn có thể chọn hiển thị công cụ nào trong Cài đặt.</dd>
+<dt>“%” của Claude Code có phải số chính thức không?</dt>
+<dd>Không, đó là ước tính. Log của Claude Code không ghi lại còn bao nhiêu hạn mức, nên AgentMeter so sánh với chi phí ước tính tại thời điểm bạn chạm hạn mức lần gần nhất. Số tiền đó khác nhau giữa các khung, vì vậy hãy coi nó là mốc tham khảo. Giờ đặt lại là chính thức: lấy từ thông báo hạn mức mà Claude Code ghi vào log.</dd>
+<dt>Phần trăm của Claude Code có thể là số chính thức không?</dt>
+<dd>Có. Bật “Use Claude Code's official usage figures” trong Cài đặt và AgentMeter sẽ lấy các số liệu mà Claude Code chuyển cho status line của chính nó, ngay trên Mac của bạn. Status line hiện có của bạn vẫn hoạt động bình thường.</dd>
+<dt>Số liệu Codex đến từ đâu?</dt>
+<dd>Codex tự ghi phần trăm sử dụng và giờ đặt lại vào log của nó; AgentMeter hiển thị nguyên như vậy. Chúng đúng tại lần gần nhất bạn dùng Codex (thời điểm của bản ghi cuối được hiển thị).</dd>
+<dt>Phần trăm của Gemini CLI và Copilot CLI được tính thế nào?</dt>
+<dd>Cả hai công cụ đều không ghi phần còn lại vào log, nên AgentMeter đếm mức dùng từ log rồi chia cho hạn mức bạn chọn trong Cài đặt. Gemini CLI: số yêu cầu hôm nay so với hạn mức hằng ngày 250, 1.000, 1.500 hoặc 2.000; đặt lại vào nửa đêm theo giờ Thái Bình Dương. Copilot CLI: credit GitHub AI của tháng này so với phần cấp hằng tháng của gói bạn (Pro 1.000, Pro+ 3.900, Max 10.000, Business 1.900, Enterprise 3.900); đặt lại vào ngày 1 hằng tháng (UTC). Chỉ tính mức dùng từ CLI trên Mac này — không tính từ trình soạn thảo, web hay các máy khác.</dd>
+<dt>Còn OpenCode?</dt>
+<dd>AgentMeter đọc token và chi phí hôm nay từ cơ sở dữ liệu mà OpenCode lưu trên Mac của bạn. Mức dùng qua Claude Code (provider claude-agent) bị bỏ qua ở đó để không bị tính hai lần.</dd>
+<dt>Chi phí có khớp với hóa đơn của tôi không?</dt>
+<dd>Không. Đó là ước tính dựa trên giá API công khai. Nếu bạn dùng gói đăng ký, hãy xem nó như thước đo mức bạn đã dùng.</dd>
+<dt>Nó có gửi dữ liệu nào không?</dt>
+<dd>Không — không log, không số liệu sử dụng, không phân tích. Ngoại lệ duy nhất là thông báo qua điện thoại (Pro), nếu bạn thiết lập: tiêu đề và nội dung thông báo được gửi đến dịch vụ bạn đã chọn (ntfy, Slack hoặc Discord). Mặc định tắt.</dd>
+<dt>Nếu định dạng log thay đổi thì sao?</dt>
+<dd>Nếu nhiều dòng trở nên không đọc được, AgentMeter sẽ cảnh báo bạn thay vì lặng lẽ hiển thị số không.</dd>
+<dt>Có miễn phí không?</dt>
+<dd>Có. Bản thân công cụ đo (mức dùng và giờ đặt lại cho cả năm công cụ, thông báo cơ bản, tùy chọn hiển thị, lệnh terminal) miễn phí mãi mãi. Pro bổ sung dự báo hạn mức, bảng phân tích cái gì đã dùng hết khung của bạn, báo cáo 7/30/90 ngày, trạng thái phiên và thông báo qua điện thoại. Bạn có Pro trong 14 ngày đầu. Khóa giấy phép được kiểm tra ngay trên Mac của bạn, ngoại tuyến.</dd>
+<dt>Yêu cầu?</dt>
+<dd>macOS 13 trở lên, với ít nhất một trong các công cụ được hỗ trợ được dùng trên cùng một Mac.</dd>
+</dl>
+</section>
+
+<section id="price">
+<div class="price">
+<h2>Giá</h2>
+<p><strong>Công cụ đo miễn phí. Pro giá $12.99 mua một lần</strong></p>
+<p>Dùng thử Pro 14 ngày. Một giấy phép bao gồm mọi Mac bạn dùng cá nhân. macOS 13 trở lên.</p>
+<!-- buy --><p><a class="buy" href="https://buy.stripe.com/REPLACE_ME">Mua Pro</a></p>
+<p class="note">Thanh toán do Stripe xử lý; sao kê của bạn sẽ hiển thị “Link”. Khóa bản quyền hiện ngay sau khi thanh toán và được gửi qua email. Khóa được kiểm tra ngoại tuyến trên máy Mac của bạn.</p>
+<p class="note">Do giới hạn của nhà cung cấp thanh toán, không thể mua Pro từ Trung Quốc, Nga, Cuba, Iran, Triều Tiên, Syria, Kosovo, đảo Ascension và Tristan da Cunha. Đồng hồ đo miễn phí dùng được ở mọi nơi.</p><!-- /buy -->
+</div>
+</section>
+</main>
+<footer>
+<p>Small Lamp Software · <a href="../privacy.html#en">Quyền riêng tư</a></p>
+<p>Claude và Claude Code (Anthropic), Codex (OpenAI), Gemini (Google), GitHub Copilot (GitHub / Microsoft) và OpenCode là nhãn hiệu của chủ sở hữu tương ứng. AgentMeter là ứng dụng không chính thức của một nhà phát triển độc lập và không liên kết với bất kỳ công ty hay dự án nào trong số này. Các huy hiệu công cụ là chữ cái của riêng chúng tôi, không phải logo của họ. Ảnh chụp màn hình dùng log mẫu bịa ra.</p>
+</footer>
+</html>

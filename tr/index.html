@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentMeter — Small Lamp Software</title>
+<meta name="description" content="Claude Code, Codex, Gemini CLI, GitHub Copilot CLI ve OpenCode limitleri Mac menü çubuğunuzda. Limite ne kadar yaklaştığınızı, ne zaman sıfırlanacağını ve limitinizi neyin tükettiğini görün. Yalnızca yerel günlükleri okur — telefon bildirimlerini açmadıkça çevrimdışıdır.">
+<!-- hreflang -->
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="ja" href="../">
+<link rel="alternate" hreflang="zh-Hans" href="../zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-Hant/">
+<link rel="alternate" hreflang="ko" href="../ko/">
+<link rel="alternate" hreflang="de" href="../de/">
+<link rel="alternate" hreflang="fr" href="../fr/">
+<link rel="alternate" hreflang="es" href="../es/">
+<link rel="alternate" hreflang="pt-BR" href="../pt-BR/">
+<link rel="alternate" hreflang="it" href="../it/">
+<link rel="alternate" hreflang="nl" href="../nl/">
+<link rel="alternate" hreflang="pl" href="../pl/">
+<link rel="alternate" hreflang="ru" href="../ru/">
+<link rel="alternate" hreflang="uk" href="../uk/">
+<link rel="alternate" hreflang="tr" href="../tr/">
+<link rel="alternate" hreflang="vi" href="../vi/">
+<link rel="alternate" hreflang="id" href="../id/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<!-- /hreflang -->
+<link rel="stylesheet" href="../style.css">
+<header><strong>AgentMeter</strong><nav><a href="#features">Özellikler</a><a href="#install">Kurulum</a><a href="#compare">Karşılaştırma</a><a href="#privacy">Gizlilik</a><a href="#faq">SSS</a><a href="#price">Fiyat</a><!-- langs --><details class="langs"><summary aria-label="Language">🌐</summary><ul><li><a href="../en/" lang="en">English</a></li><li><a href="../" lang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans">简体中文</a></li><li><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></li><li><a href="../ko/" lang="ko">한국어</a></li><li><a href="../de/" lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr">Français</a></li><li><a href="../es/" lang="es">Español</a></li><li><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a></li><li><a href="../it/" lang="it">Italiano</a></li><li><a href="../nl/" lang="nl">Nederlands</a></li><li><a href="../pl/" lang="pl">Polski</a></li><li><a href="../ru/" lang="ru">Русский</a></li><li><a href="../uk/" lang="uk">Українська</a></li><li><a href="../tr/" lang="tr" aria-current="page">Türkçe</a></li><li><a href="../vi/" lang="vi">Tiếng Việt</a></li><li><a href="../id/" lang="id">Bahasa Indonesia</a></li></ul></details><!-- /langs --></nav></header>
+<main>
+<section>
+<h1>Ne kadar kaldı?<br>Doğrudan menü çubuğunuzda.</h1>
+<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. AgentMeter, her birinden ne kadar kaldığını ve ne zaman sıfırlanacağını menü çubuğunuzda yan yana gösterir — böylece kesilmeden önce başka birine geçebilirsiniz. Pro bir adım daha ileri gider ve limitinizi neyin tükettiğini oturum oturum gösterir.</p>
+<div class="bar" aria-label="Menü çubuğu örnekleri">
+<div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code, Codex, Gemini CLI ve Copilot CLI yan yana</small></div>
+<div class="chip">C limit・0:30&nbsp;&nbsp;X 64%<small>Limitte · 30 dk içinde sıfırlanır</small></div>
+</div>
+<figure><img src="../img/detail-benchmark-en.png" alt="5 saatlik pencere, limite doğru %65, bugünün toplamı ve Codex kullanımı gösteren ayrıntılar penceresi"><figcaption>Ayrıntılar penceresi · örnek günlükler (sayılar uydurmadır)</figcaption></figure>
+</section>
+
+<section id="features">
+<h2>Özellikler</h2>
+<div class="cards">
+<div class="card"><h3>Limite ne kadar yakın olduğunuzu bilin</h3><p>AgentMeter, limite en son ulaştığınızda ne kadar harcadığınızı hatırlar ve mevcut pencerede bunun ne kadarını kullandığınızı gösterir.</p></div>
+<div class="card"><h3>Kesin sıfırlanma zamanları</h3><p>Bir limite ulaştığınızda Claude Code resmî sıfırlanma zamanını günlüğüne yazar. AgentMeter bunu okur ve o ana kadar geri sayar.</p></div>
+<div class="card"><h3>Birden çok hesap aynı anda</h3><p>Birden fazla hesap kullanıyorsanız yan yana gösterilir (C1, C2) — geçiş yapmaya gerek yok. Hangisinin hâlâ payı olduğunu bir bakışta görürsünüz.</p></div>
+<div class="card"><h3>Codex de</h3><p>Codex'in 5 saatlik ve haftalık kullanımı sıfırlanma zamanlarıyla birlikte, ayrıca workspace'inizin kredisi bittiğinde bir uyarı.</p></div>
+<div class="card"><h3>Gemini CLI, Copilot CLI, OpenCode</h3><p>Gemini CLI: bugünkü istekler, seçtiğiniz günlük limite karşı. Copilot CLI: bu ayki GitHub AI kredileri, planınızın aylık hakkına karşı. OpenCode: bugünkü token ve maliyet.</p></div>
+<div class="card"><h3>Kendi tarzınızda gösterin</h3><p>Beş menü çubuğu stili: ayrıntılı, kompakt, yalnızca kullanım, yalnızca sıfırlanmaya kalan süre veya yalnızca simgeli bir gösterge. Her araç kendi renkli harf rozetini alır. Ya da çubuklu, her zaman üstte duran küçük bir pencere kullanın.</p></div>
+<div class="card"><h3>Terminalden</h3><p><code>agentmeter --line</code> tek satır, <code>agentmeter --json</code> JSON yazdırır. tmux, SketchyBar, Raycast veya kendi betikleriniz için. Çalışan uygulamanın en son değerlerini kullandığından anında yanıt verir.</p></div>
+<div class="card"><h3>Bildirimler</h3><p>Son limitinizin %70 ve %90'ında, Codex için %80 ve %100'ünde bildirim alın — limit sıfırlandığında da yeniden.</p></div>
+<div class="card"><h3>Pencerenizi neyin tükettiği <small>Pro</small></h3><p>Oturum adına ve klasöre göre kullanımı görün; ayrıca mevcut hızla limite ne zaman ulaşacağınıza dair bir tahmin.</p></div>
+<div class="card"><h3>Raporlar <small>Pro</small></h3><p>Tek sayfada 7, 30 ve 90 gün: plan fiyatınızın API fiyatlarıyla kaç katını kullandığınız ve nereden kısabileceğiniz. Günlükler silindikten sonra da geçmiş korunur.</p></div>
+<div class="card"><h3>Oturum durumu <small>Pro</small></h3><p>Paralel oturumlarınızdan hangilerinin çalıştığını, hangilerinin sizi beklediğini görün; uzun bir yanıt bittiğinde bildirim alın ve önbelleği dolmuş bir oturuma geri dönmenin maliyetini görün.</p></div>
+<div class="card"><h3>Nereye geçmeli <small>Pro</small></h3><p>Bir limit yaklaştığında tek bir satır, hangi hesabın veya aracın en çok payı olduğunu söyler; böylece sırada neyi kullanacağınızı bilirsiniz.</p></div>
+<div class="card"><h3>Telefon bildirimleri <small>Pro</small></h3><p>“Limite ulaşıldı”, “sıfırlandı”, “sıra sizde”, haftalık özet ve diğer uyarılar telefonunuza da gelir; ntfy (ücretsiz uygulama, kayıt gerekmez) veya bir Slack ya da Discord webhook'u üzerinden. Yalnızca bildirimin başlığı ve metni gönderilir, günlükleriniz asla. Varsayılan olarak kapalıdır.</p></div>
+<div class="card"><h3>Maliyet tahminleri</h3><p>Token'lar, herkese açık API fiyatlarına göre model başına fiyatlandırılır; bugünün toplamı ve model bazında döküm ile.</p></div>
+<div class="card"><h3>17 dil, her para birimi</h3><p>English, 日本語, 简体中文, 繁體中文, 한국어, Deutsch, Français, Español, Português, Italiano, Nederlands, Polski, Русский, Українська, Türkçe, Tiếng Việt ve Bahasa Indonesia. Saatler bölgenizi izler (12 veya 24 saat). Maliyetler varsayılan olarak ABD dolarıdır; başka bir para birimi seçin (EUR, GBP, INR, BRL ve daha fazlası) ve kendi kurunuzu girin — çevrimiçi hiçbir şey çekilmez.</p></div>
+</div>
+<figure><img src="../img/display.png" alt="Claude Code, Codex, Gemini CLI ve Copilot CLI için renkli harf rozetleri olan menü çubuğu ve her birini çubuk olarak gösteren, her zaman üstte duran küçük bir pencere"><figcaption>Renkli rozetler ve her zaman üstte duran mini pencere · örnek günlükler (sayılar uydurmadır)</figcaption></figure>
+<div class="pair" style="margin-top:28px">
+<figure><img src="../img/detail-limit-en.png" alt="Limitteyken resmî sıfırlanma zamanına geri sayan ayrıntılar penceresi"><figcaption>Limitte: resmî sıfırlanma zamanı ve geri sayım</figcaption></figure>
+<figure><img src="../img/settings-en.png" alt="Dil, menü çubuğu metni, araçlar, yenileme aralığı, bildirimler ve oturum açılışında başlatma içeren ayarlar"><figcaption>Ayarlar · dil, menü çubuğu metni, araçlar, yenileme aralığı, bildirimler, oturum açılışında başlatma</figcaption></figure>
+</div>
+</section>
+
+<section id="install">
+<h2>Kurulum</h2>
+<p>Bunların hiçbiri yönetici hakkı gerektirmez. macOS 13 veya üzeri.</p>
+<h3>Terminal'de tek satır</h3>
+<pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code></pre>
+<p>İndirilen zip'in SHA-256'sını doğrular, uygulamayı Uygulamalar klasörünüze koyar ve açar. Ayrıca <code>agentmeter</code> komutunu ~/.local/bin içine kurar (bunu atlamak için <code>AGENTMETER_NO_CLI=1</code> ayarlayın).</p>
+<h3>Homebrew</h3>
+<pre><code>brew install --cask A-nkt/tap/agentmeter</code></pre>
+<p>Kendi tap'imizden, <code>agentmeter</code> komutu dahil olarak kurulur.</p>
+<h3>Zip'i indirin</h3>
+<p><a href="https://github.com/A-nkt/agentmeter/releases/latest">AgentMeter.zip (GitHub Releases)</a> dosyasını açın ve AgentMeter'ı Uygulamalar klasörünüze taşıyın. Tarayıcıyla indirdiyseniz macOS ilk seferde onay isteyebilir; Sistem Ayarları › Gizlilik ve Güvenlik bölümünden izin verin.</p>
+<h3>Kaldırma</h3>
+<pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/uninstall.sh | sh</code></pre>
+<p>Claude Code'un durum satırını önceki haline getirir, ardından uygulamayı ve komutu kaldırır. Geçmiş ve ayarlar korunur (onları da kaldırmak için <code>AGENTMETER_PURGE=1</code> ekleyin).</p>
+</section>
+
+<section id="compare">
+<h2>Ücretsiz ölçerlerden farkı</h2>
+<p>Yalnızca kalan yüzdeye ihtiyacınız varsa ücretsiz CodexBar veya ccusage yeterli olabilir. İşte dürüst farklar.</p>
+<div class="compare">
+<table>
+<thead><tr><th></th><th>AgentMeter</th><th>CodexBar</th><th>ccusage</th></tr></thead>
+<tbody>
+<tr><th>Nedir</th><td>Mac menü çubuğu uygulaması</td><td>Mac menü çubuğu uygulaması</td><td>Terminal komutu</td></tr>
+<tr><th>Fiyat</th><td>Ölçer ücretsiz, Pro tek seferlik</td><td>Ücretsiz (açık kaynak)</td><td>Ücretsiz (açık kaynak)</td></tr>
+<tr><th>Desteklenen araçlar</th><td>5</td><td>100+</td><td>Claude Code ve diğerleri</td></tr>
+<tr><th>Sayılar nereden geliyor</th><td>Mac'inizdeki yerel günlükler (Claude Code'un resmî değerleri içe aktarılabilir)</td><td>Sağlayıcılara sormayı da içerir</td><td>Mac'inizdeki yerel günlükler</td></tr>
+<tr><th>Anahtar zinciri istemleri</th><td>Yok (anahtar zincirine erişmez)</td><td>Bazen (kullanıcılar bildirmiş)</td><td>Yok</td></tr>
+<tr><th>Birden çok hesap</th><td>Aynı anda yan yana</td><td>Aralarında geçiş yapılır</td><td>Verdiğiniz klasörlerin toplamları</td></tr>
+<tr><th>Limitinizi neyin tükettiği</th><td>Oturum adı ve klasöre göre, 5 saatlik pencereye karşı, 7/30/90 günlük raporlar (Pro)</td><td>Geçmiş grafikleri</td><td>Günlük, haftalık, aylık, oturum ve proje raporları</td></tr>
+<tr><th>Telefon bildirimleri</th><td>ntfy, Slack, Discord (Pro, varsayılan olarak kapalı)</td><td>Bulunamadı</td><td>Bulunamadı</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Aralık 2026 itibarıyla, her aracın herkese açık bilgilerine dayanır. “Bulunamadı”, orada bulamadığımız anlamına gelir. Bir yanlışlık varsa bize söyleyin, düzeltelim. Birçok hizmeti tek yerde istiyorsanız CodexBar daha uygundur; terminalde ayrıntılı raporlar için ccusage.</p>
+</section>
+
+<section id="privacy">
+<h2>Varsayılan olarak çevrimdışı. Oturum açma yok.</h2>
+<p>AgentMeter yalnızca Mac'inizdeki Claude Code (~/.claude), Codex (~/.codex), Gemini CLI (~/.gemini), Copilot CLI (~/.copilot) ve OpenCode (~/.local/share/opencode) günlüklerini okur. Günlüklerinizi hiçbir yere göndermez. Hesap bağlama yok, API anahtarı yok, anahtar zinciri erişimi yok.</p>
+<p>Yalnızca telefon bildirimlerini kurduğunuzda (Pro) çevrimiçi olur. O zaman bile yalnızca bildirimin başlığını ve metnini, seçtiğiniz hizmete (ntfy, Slack veya Discord) gönderir. Varsayılan olarak kapalıdır. <a href="../privacy.html#en">Gizlilik politikasına</a> bakın.</p>
+</section>
+
+<section id="faq">
+<h2>SSS</h2>
+<dl>
+<dt>Hangi araçlar destekleniyor?</dt>
+<dd>Claude Code, Codex, Gemini CLI, GitHub Copilot CLI ve OpenCode — aynı Mac'te hangisini kullanıyorsanız. Hangilerinin gösterileceğini Ayarlar'dan seçebilirsiniz.</dd>
+<dt>Claude Code'un “%” değeri resmî mi?</dt>
+<dd>Hayır, bir tahmindir. Claude Code'un günlükleri ne kadar kota kaldığını kaydetmez; bu yüzden AgentMeter, limite en son ulaştığınız andaki tahmini maliyetle karşılaştırır. Bu tutar pencereden pencereye değişir, o yüzden bir kılavuz olarak değerlendirin. Sıfırlanma zamanları resmîdir: Claude Code'un günlüğe yazdığı limit mesajından gelir.</dd>
+<dt>Claude Code yüzdesi resmî olabilir mi?</dt>
+<dd>Evet. Ayarlar'da “Use Claude Code's official usage figures” seçeneğini açın; AgentMeter, Claude Code'un kendi durum satırına ilettiği değerleri Mac'inizde alır. Mevcut durum satırınız çalışmaya devam eder.</dd>
+<dt>Codex sayıları nereden geliyor?</dt>
+<dd>Codex kendi kullanım yüzdesini ve sıfırlanma zamanlarını günlüklerine yazar; AgentMeter bunları olduğu gibi gösterir. Codex'i en son kullandığınız andaki durumu yansıtırlar (son kaydın zamanı gösterilir).</dd>
+<dt>Gemini CLI ve Copilot CLI yüzdeleri nasıl hesaplanıyor?</dt>
+<dd>Bu araçların hiçbiri ne kadar kaldığını günlüklerine yazmaz; bu yüzden AgentMeter kullanımı günlüklerden sayar ve Ayarlar'da seçtiğiniz limite böler. Gemini CLI: bugünkü istekler, 250, 1.000, 1.500 veya 2.000'lik günlük limite karşı; Pasifik saatiyle gece yarısı sıfırlanır. Copilot CLI: bu ayki GitHub AI kredileri, planınızın aylık hakkına karşı (Pro 1.000, Pro+ 3.900, Max 10.000, Business 1.900, Enterprise 3.900); her ayın 1'inde (UTC) sıfırlanır. Yalnızca bu Mac'te CLI'dan yapılan kullanım sayılır — editörünüz, web veya başka makineler değil.</dd>
+<dt>Peki ya OpenCode?</dt>
+<dd>AgentMeter, bugünkü token ve maliyeti OpenCode'un Mac'inizde tuttuğu veritabanından okur. Claude Code üzerinden kullanım (claude-agent sağlayıcısı), iki kez sayılmaması için orada atlanır.</dd>
+<dt>Maliyet faturamla eşleşir mi?</dt>
+<dd>Hayır. Herkese açık API fiyatlarına dayanan bir tahmindir. Abonelikteyseniz ne kadar kullandığınızın bir ölçüsü olarak okuyun.</dd>
+<dt>Herhangi bir veri gönderiyor mu?</dt>
+<dd>Hayır — ne günlükleriniz, ne kullanım rakamları, ne de analitik. Tek istisna, kurarsanız telefon bildirimleridir (Pro): bildirimin başlığı ve metni seçtiğiniz hizmete (ntfy, Slack veya Discord) gider. Varsayılan olarak kapalıdır.</dd>
+<dt>Günlük biçimi değişirse ne olur?</dt>
+<dd>Çok sayıda satır okunamaz hale gelirse AgentMeter sessizce sıfır göstermek yerine sizi uyarır.</dd>
+<dt>Ücretsiz mi?</dt>
+<dd>Evet. Ölçerin kendisi (beş aracın tümü için kullanım ve sıfırlanma zamanları, temel bildirimler, görüntüleme seçenekleri, terminal komutu) sonsuza dek ücretsizdir. Pro; limit tahminleri, pencerenizi neyin tükettiğinin dökümü, 7/30/90 günlük raporlar, oturum durumu ve telefon bildirimleri ekler. İlk 14 gün Pro'yu kullanırsınız. Lisans anahtarları Mac'inizde, çevrimdışı olarak doğrulanır.</dd>
+<dt>Gereksinimler?</dt>
+<dd>macOS 13 veya üzeri ve aynı Mac'te kullanılan desteklenen araçlardan en az biri.</dd>
+</dl>
+</section>
+
+<section id="price">
+<div class="price">
+<h2>Fiyat</h2>
+<p><strong>Ölçer ücretsiz. Pro tek seferlik $12.99</strong></p>
+<p>Pro'yu 14 gün deneyin. Bir lisans, kişisel olarak kullandığınız tüm Mac'leri kapsar. macOS 13 veya üzeri.</p>
+<!-- buy --><p><a class="buy" href="https://buy.stripe.com/REPLACE_ME">Pro satın al</a></p>
+<p class="note">Ödemeyi Stripe yönetir; ekstrenizde “Link” görünür. Lisans anahtarınız ödemeden hemen sonra gösterilir ve e-postayla da gönderilir. Mac’inizde çevrimdışı doğrulanır.</p>
+<p class="note">Ödeme sağlayıcısının kısıtlaması nedeniyle Pro; Çin, Rusya, Küba, İran, Kuzey Kore, Suriye, Kosova, Ascension Adası ve Tristan da Cunha’dan satın alınamaz. Ücretsiz sayaç her yerde çalışır.</p><!-- /buy -->
+</div>
+</section>
+</main>
+<footer>
+<p>Small Lamp Software · <a href="../privacy.html#en">Gizlilik</a></p>
+<p>Claude ve Claude Code (Anthropic), Codex (OpenAI), Gemini (Google), GitHub Copilot (GitHub / Microsoft) ve OpenCode, ilgili sahiplerinin ticari markalarıdır. AgentMeter, bağımsız bir geliştiricinin resmî olmayan bir uygulamasıdır ve bu şirketlerin veya projelerin hiçbiriyle bağlantılı değildir. Araç rozetleri kendi harflerimizdir, onların logoları değildir. Ekran görüntüleri uydurma örnek günlükler kullanır.</p>
+</footer>
+</html>
