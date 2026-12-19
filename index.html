@@ -68,7 +68,9 @@
 <pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code></pre>
 <p>ダウンロードした zip の SHA-256 を確かめてから、アプリをアプリケーションフォルダに置いて起動します。ターミナル用の <code>agentmeter</code> コマンドも ~/.local/bin に置きます（置かないときは <code>AGENTMETER_NO_CLI=1</code> を付けます）。</p>
 <h3>Homebrew で</h3>
-<pre><code>brew install --cask A-nkt/tap/agentmeter</code></pre>
+<pre><code>brew tap A-nkt/tap
+brew trust A-nkt/tap
+brew install --cask agentmeter</code></pre>
 <p>自前の tap から入れます。<code>agentmeter</code> コマンドも一緒に入ります。</p>
 <h3>zip をダウンロード</h3>
 <p><a href="https://github.com/A-nkt/agentmeter/releases/latest">AgentMeter.zip (GitHub Releases)</a> を開いて、AgentMeter をアプリケーションフォルダに移します。ブラウザで落とした場合は、初回に macOS の確認が出ることがあります。そのときは、システム設定の「プライバシーとセキュリティ」から開くことを許可してください。</p>

@@ -68,7 +68,9 @@
 <pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code></pre>
 <p>Prüft die SHA-256-Summe der heruntergeladenen ZIP-Datei, legt die App in Ihren Programme-Ordner und öffnet sie. Es installiert außerdem den Befehl <code>agentmeter</code> nach ~/.local/bin (mit <code>AGENTMETER_NO_CLI=1</code> wird das übersprungen).</p>
 <h3>Homebrew</h3>
-<pre><code>brew install --cask A-nkt/tap/agentmeter</code></pre>
+<pre><code>brew tap A-nkt/tap
+brew trust A-nkt/tap
+brew install --cask agentmeter</code></pre>
 <p>Installiert aus unserem eigenen Tap, einschließlich des Befehls <code>agentmeter</code>.</p>
 <h3>ZIP herunterladen</h3>
 <p>Öffnen Sie <a href="https://github.com/A-nkt/agentmeter/releases/latest">AgentMeter.zip (GitHub Releases)</a> und ziehen Sie AgentMeter in Ihren Programme-Ordner. Wenn Sie die Datei mit einem Browser geladen haben, fragt macOS beim ersten Start eventuell nach einer Bestätigung; erlauben Sie ihn unter Systemeinstellungen › Datenschutz &amp; Sicherheit.</p>

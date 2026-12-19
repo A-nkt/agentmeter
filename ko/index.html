@@ -68,7 +68,9 @@
 <pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code></pre>
 <p>내려받은 zip의 SHA-256을 확인하고, 앱을 응용 프로그램 폴더에 넣은 뒤 실행합니다. <code>agentmeter</code> 명령도 ~/.local/bin에 설치합니다(건너뛰려면 <code>AGENTMETER_NO_CLI=1</code> 설정).</p>
 <h3>Homebrew</h3>
-<pre><code>brew install --cask A-nkt/tap/agentmeter</code></pre>
+<pre><code>brew tap A-nkt/tap
+brew trust A-nkt/tap
+brew install --cask agentmeter</code></pre>
 <p>자체 tap에서 설치하며 <code>agentmeter</code> 명령도 포함됩니다.</p>
 <h3>zip 내려받기</h3>
 <p><a href="https://github.com/A-nkt/agentmeter/releases/latest">AgentMeter.zip (GitHub Releases)</a>을 열고 AgentMeter를 응용 프로그램 폴더로 옮기세요. 브라우저로 내려받았다면 처음 실행할 때 macOS가 확인을 요청할 수 있습니다. 시스템 설정 › 개인정보 보호 및 보안에서 허용해 주세요.</p>

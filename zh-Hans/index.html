@@ -68,7 +68,9 @@
 <pre><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code></pre>
 <p>校验下载的 zip 的 SHA-256，把应用放入“应用程序”文件夹并打开。同时会把 <code>agentmeter</code> 命令安装到 ~/.local/bin（设置 <code>AGENTMETER_NO_CLI=1</code> 可跳过）。</p>
 <h3>Homebrew</h3>
-<pre><code>brew install --cask A-nkt/tap/agentmeter</code></pre>
+<pre><code>brew tap A-nkt/tap
+brew trust A-nkt/tap
+brew install --cask agentmeter</code></pre>
 <p>从我们自己的 tap 安装，包含 <code>agentmeter</code> 命令。</p>
 <h3>下载 zip</h3>
 <p>打开 <a href="https://github.com/A-nkt/agentmeter/releases/latest">AgentMeter.zip (GitHub Releases)</a>，把 AgentMeter 移到“应用程序”文件夹。如果是用浏览器下载的，首次打开时 macOS 可能会要求确认；请在“系统设置 › 隐私与安全性”中允许。</p>
