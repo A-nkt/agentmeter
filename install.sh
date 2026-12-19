@@ -3,9 +3,9 @@
 # Downloads the zip, checks its SHA-256, puts the app in /Applications (or ~/Applications) and opens it.
 # No admin rights needed. Messages are in English, or Japanese when LANG starts with "ja".
 set -eu
-VERSION="1.0.0"
-SHA256="c04b470092139f3df6e2c1f2c5ad34c0b0507f78abefd304e18e2816f4b52ea6"
-BASE_URL="${AGENTMETER_BASE_URL:-https://github.com/A-nkt/agentmeter/releases/download/v1.0.0}"
+VERSION="1.1.0"
+SHA256="eb46f2deabf47c5c004cb36d4a3fe554e84a50be9f699e324497289de7966a4b"
+BASE_URL="${AGENTMETER_BASE_URL:-https://github.com/A-nkt/agentmeter/releases/download/v1.1.0}"
 ZIP="AgentMeter-${VERSION}.zip"
 
 case "${LC_ALL:-${LANG:-}}" in ja*) JA=1 ;; *) JA= ;; esac
