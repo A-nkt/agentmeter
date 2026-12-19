@@ -30,7 +30,7 @@
 <p>設定（スマホへの通知の送り先の URL を含む）、上限に達したときの概算額の記録、通知を出した記録、試用の開始日、ライセンスキーを、macOS の設定（UserDefaults）に保存します。使用量の履歴は ~/Library/Application Support/AgentMeter に、ターミナルのコマンド用の最新の表示と、公式の使用率の取り込みを入れた場合はその値を ~/.agentmeter に保存します。本アプリを削除し、これらを消せば取り除かれます（取り除くスクリプトに <code>AGENTMETER_PURGE=1</code> を付けると、まとめて消します）。</p>
 <h2>購入時の情報</h2>
 <p>ライセンスの購入は Stripe（Managed Payments）で行い、販売者は Stripe の Link として表示されます。カード番号などの決済情報は Stripe が扱い、Small Lamp Software は受け取りません。</p>
-<p>支払いの後、Small Lamp Software のキー発行サーバー（Cloudflare Workers）が Stripe に支払いを確かめ、メールアドレスを入れたライセンスキーを作って表示します。キーはメール配信サービス（Resend）でもお送りします。メールアドレスはキーの発行と問い合わせへの対応にだけ使い、キー発行サーバーには保存しません（Stripe の記録には残ります）。</p>
+<p>支払いの後、Small Lamp Software のキー発行サーバー（Cloudflare Workers）が Stripe から署名つきの支払いの知らせを受け取り、メールアドレスを入れたライセンスキーを作って画面に表示します。発行したキーとメールアドレスは、表示のためにキー発行サーバー（Cloudflare の保存領域）に最長400日置きます。メールアドレスはキーの発行と問い合わせへの対応にだけ使います（Stripe の記録にも残ります）。</p>
 <h2>お問い合わせ</h2>
 <p>販売開始時に、連絡先をこのページに記載します。</p>
 <p class="note">制定日: 2026年12月19日（下書き）</p>
@@ -48,7 +48,7 @@
 </ul>
 <p>Settings (including the phone-notification URL), the cost recorded when you hit a limit, notification history, the trial start date and your license key are stored in macOS preferences (UserDefaults) on your Mac. Usage history is kept in ~/Library/Application Support/AgentMeter, and the latest values for the terminal command (plus imported official Claude Code figures, if you turned that on) in ~/.agentmeter. Running the uninstall script with <code>AGENTMETER_PURGE=1</code> removes all of it.</p>
 <p>Purchases are processed by Stripe (Managed Payments); the seller is shown as Stripe’s Link. Stripe handles your card details; Small Lamp Software never receives them.</p>
-<p>After payment, Small Lamp Software’s license server (Cloudflare Workers) confirms the payment with Stripe and creates a license key containing your email address, which is shown on screen and also sent by email through Resend. Your email is used only to issue your key and answer support requests, and is not stored on the license server (it remains in Stripe’s records).</p>
+<p>After payment, Small Lamp Software’s license server (Cloudflare Workers) receives a signed payment notice from Stripe and creates a license key containing your email address, which is shown on screen. The issued key and your email are kept in the license server’s storage (Cloudflare) for up to 400 days so the page can show them. Your email is used only to issue your key and answer support requests (it also remains in Stripe’s records).</p>
 <p class="note">Effective December 19, 2026 (draft)</p>
 </section>
 </main>
