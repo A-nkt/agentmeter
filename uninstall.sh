@@ -1,6 +1,6 @@
 #!/bin/sh
 # Removes AgentMeter.  curl -fsSL https://a-nkt.github.io/agentmeter/uninstall.sh | sh
-# Restores Claude Code's status line if AgentMeter changed it, quits the app, removes the app and the command.
+# Restores Claude Code's status line and removes AgentMeter's Claude Code hooks, quits the app, removes the app and the command.
 # Set AGENTMETER_PURGE=1 to also delete history and settings.
 set -eu
 case "${LC_ALL:-${LANG:-}}" in ja*) JA=1 ;; *) JA= ;; esac
