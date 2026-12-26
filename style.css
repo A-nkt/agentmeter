@@ -49,7 +49,7 @@ details.langs li a[aria-current]{font-weight:700}
 a.buy{display:inline-block;margin-top:8px;padding:12px 28px;border-radius:10px;background:#2f5d46;color:#fff;font-weight:700;text-decoration:none}
 a.buy:hover{background:#244a37}
 .hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center}
-.hero h1{font-size:clamp(30px,4.2vw,46px)}
+.hero h1{font-size:clamp(30px,4.2vw,46px);text-wrap:balance}
 .get{display:flex;margin:24px 0 8px;background:#2b2b2b;border-radius:10px;overflow:hidden}
 .get code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;background:none;color:#fff;padding:14px 16px;border-radius:0;font-size:14px}
 .get button{border:0;padding:0 20px;background:#2f5d46;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
@@ -71,3 +71,4 @@ a.buy:hover{background:#244a37}
 .ntfy .row em{margin-left:auto;color:#4b6159;font-style:normal;font-size:12px}
 .ntfy .row i{width:38px;height:22px;border-radius:11px;background:radial-gradient(circle at 11px 11px,#fff 9px,#c3ccc7 9.5px)}
 @media(max-width:760px){.hero,.setup{grid-template-columns:minmax(0,1fr)}}
+.more a{margin-right:1.2em}

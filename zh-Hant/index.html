@@ -34,14 +34,31 @@
 <header><strong>AgentMeter</strong><nav><a href="#features">功能</a><a href="#install">安裝</a><a href="#compare">比較</a><a href="#privacy">隱私</a><a href="#faq">常見問題</a><a href="#price">價格</a><!-- langs --><details class="langs"><summary aria-label="Language">🌐</summary><ul><li><a href="../en/" lang="en">English</a></li><li><a href="../" lang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans">简体中文</a></li><li><a href="../zh-Hant/" lang="zh-Hant" aria-current="page">繁體中文</a></li><li><a href="../ko/" lang="ko">한국어</a></li><li><a href="../de/" lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr">Français</a></li><li><a href="../es/" lang="es">Español</a></li><li><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a></li><li><a href="../it/" lang="it">Italiano</a></li><li><a href="../nl/" lang="nl">Nederlands</a></li><li><a href="../pl/" lang="pl">Polski</a></li><li><a href="../ru/" lang="ru">Русский</a></li><li><a href="../uk/" lang="uk">Українська</a></li><li><a href="../tr/" lang="tr">Türkçe</a></li><li><a href="../vi/" lang="vi">Tiếng Việt</a></li><li><a href="../id/" lang="id">Bahasa Indonesia</a></li></ul></details><!-- /langs --></nav></header>
 <main>
 <section>
-<h1>還剩多少？<br>選單列上一眼就知道。</h1>
-<p class="lead">Claude Code、Codex、Gemini CLI、GitHub Copilot CLI、OpenCode。AgentMeter 把它們各自的剩餘額度與重置時間並排顯示在選單列——讓你在被限流之前就能及時切換。Pro 版更進一步，依工作階段顯示是什麼用掉了你的額度。專為整天執行 Claude Code 與 Codex 的人打造：只讀取你 Mac 上的記錄檔——無需登入，也不存取鑰匙圈。</p>
+<!-- hero -->
+<div class="hero"><div>
+<h1>等待許可？快到上限？<br>離開座位，手機也會通知。</h1>
+<p class="lead">Claude Code 停下來請求許可時，AgentMeter 會通知你的 Mac 和手機。Claude Code、Codex、Gemini CLI、GitHub Copilot CLI 和 OpenCode 的用量與重置時間一直顯示在選單列。只讀取這台 Mac 上的記錄，不需登入，也不會存取鑰匙圈。</p>
+<div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="已拷貝">拷貝</button></div>
+<p class="note">貼到終端機執行。需要 macOS 13 或以上版本。計量器永久免費。包含手機通知的 Pro 可免費試用 14 天，之後一次性 $3.99。</p>
+<p class="more"><a href="#phone">設定手機通知</a> <a href="#install">其他安裝方式</a></p>
+</div>
+<div class="phone"><div class="screen"><div class="push"><b>需要你的許可：修正登入畫面</b><time>現在</time><span>Claude needs your permission</span></div><div class="push"><b>Claude Code：已用 5 小時視窗的 90%</b><time>12分鐘前</time><span>本視窗持續到 18:10（還剩 42分）。繁重的工作建議留到重置之後。</span></div></div><small>手機通知範例（工作階段名稱與數字為虛構）</small></div></div>
+<!-- /hero -->
 <div class="bar" aria-label="選單列範例">
 <div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code、Codex、Gemini CLI 與 Copilot CLI 並排顯示</small></div>
 <div class="chip">C 上限・0:30&nbsp;&nbsp;X 64%<small>已達上限 · 30 分鐘後重置</small></div>
 </div>
 <figure><img src="../img/detail-benchmark-en.png" alt="詳細資訊視窗：5 小時區間、距上限 65%、今日總計與 Codex 用量"><figcaption>詳細資訊視窗 · 範例記錄檔（數字為虛構）</figcaption></figure>
+</section><!-- phone -->
+<section id="phone">
+<h2>設定手機通知</h2>
+<p>使用免費的通知 App ntfy，不需註冊 ntfy 帳號。</p>
+<div class="setup"><ol><li><h3>在手機上訂閱</h3><p>安裝 <a href="https://ntfy.sh/">ntfy</a> App 並點一下「+」。在<strong>最上面的欄位</strong>輸入自己取的主題名稱，然後點一下 Subscribe。「Use another server」保持關閉。</p></li><li><h3>在 AgentMeter 輸入相同主題</h3><p>從選單打開「設定…」，在「同時傳送到手機（ntfy）」輸入 <code>https://ntfy.sh/主題名稱</code>，再按「傳送測試」。手機收到就完成了。</p></li><li><h3>開啟許可通知</h3><p>勾選正上方的「Claude Code 需要許可或輸入時立即通知」。這會在 Claude Code 設定中加入一個 hook，其他 hook 維持不變。</p></li></ol>
+<div class="ntfy" aria-hidden="true"><div class="top"><span>Cancel</span><b>Add subscription</b><span>Subscribe</span></div>
+<p class="field">主題名稱（例如 agentmeter- 加上一長串隨機字元）</p><p class="row"><span>Use another server</span><em>保持關閉</em><i></i></p></div></div>
+<ul class="note"><li>知道主題名稱的人都能看到你的通知，請使用不易猜到的長名稱。</li><li>如果在幾秒內回應許可請求，就不會傳送通知（在 Claude Code 2.1.358 實測約 6 秒）。你在座位上時很少打擾，離開時才會送達。</li><li>許可通知僅適用於 Claude Code。只會傳送通知的標題與內文，絕不傳送記錄。</li></ul>
 </section>
+<!-- /phone -->
 
 <section id="features">
 <h2>功能</h2>
@@ -165,4 +182,5 @@ brew install --cask agentmeter</code></pre>
 <p>Small Lamp Software · <a href="../privacy.html#en">隱私</a></p>
 <p>Claude 與 Claude Code（Anthropic）、Codex（OpenAI）、Gemini（Google）、GitHub Copilot（GitHub / Microsoft）與 OpenCode 皆為其各自所有者的商標。AgentMeter 是獨立開發者開發的非官方 App，與上述任何公司或專案皆無關聯。工具徽章是我們自己設計的字母，並非它們的標誌。截圖使用的是虛構的範例記錄檔。</p>
 </footer>
+<script defer src="../site.js"></script>
 </html>

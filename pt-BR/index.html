@@ -34,14 +34,31 @@
 <header><strong>AgentMeter</strong><nav><a href="#features">Recursos</a><a href="#install">Instalação</a><a href="#compare">Comparação</a><a href="#privacy">Privacidade</a><a href="#faq">Perguntas frequentes</a><a href="#price">Preço</a><!-- langs --><details class="langs"><summary aria-label="Language">🌐</summary><ul><li><a href="../en/" lang="en">English</a></li><li><a href="../" lang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans">简体中文</a></li><li><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></li><li><a href="../ko/" lang="ko">한국어</a></li><li><a href="../de/" lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr">Français</a></li><li><a href="../es/" lang="es">Español</a></li><li><a href="../pt-BR/" lang="pt-BR" aria-current="page">Português (Brasil)</a></li><li><a href="../it/" lang="it">Italiano</a></li><li><a href="../nl/" lang="nl">Nederlands</a></li><li><a href="../pl/" lang="pl">Polski</a></li><li><a href="../ru/" lang="ru">Русский</a></li><li><a href="../uk/" lang="uk">Українська</a></li><li><a href="../tr/" lang="tr">Türkçe</a></li><li><a href="../vi/" lang="vi">Tiếng Việt</a></li><li><a href="../id/" lang="id">Bahasa Indonesia</a></li></ul></details><!-- /langs --></nav></header>
 <main>
 <section>
-<h1>Quanto ainda resta?<br>Direto na sua barra de menus.</h1>
-<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. O AgentMeter mostra o que resta de cada um, e quando reinicia, lado a lado na sua barra de menus, para você trocar antes de ser cortado. O Pro vai um passo além e mostra o que consumiu seu limite, sessão por sessão. Feito para quem roda o Claude Code e o Codex o dia todo: ele só lê os logs do seu Mac — sem login, sem acesso ao chaveiro.</p>
+<!-- hero -->
+<div class="hero"><div>
+<h1>Esperando sua permissão? Perto do limite?<br>Seu celular avisa.</h1>
+<p class="lead">Quando o Claude Code para e pede permissão, o AgentMeter avisa no Mac e no celular. O uso e o horário de redefinição do Claude Code, Codex, Gemini CLI, GitHub Copilot CLI e OpenCode ficam sempre na barra de menus. Ele lê apenas os logs do seu Mac: sem login e sem acesso às Chaves.</p>
+<div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Copiado">Copiar</button></div>
+<p class="note">Cole no Terminal. macOS 13 ou posterior. O medidor é gratuito para sempre. O Pro, que inclui as notificações no celular, é grátis por 14 dias e depois custa $3.99, pagamento único.</p>
+<p class="more"><a href="#phone">Configurar notificações no celular</a> <a href="#install">Outras formas de instalar</a></p>
+</div>
+<div class="phone"><div class="screen"><div class="push"><b>Precisa da sua permissão: Corrigir a tela de login</b><time>agora</time><span>Claude needs your permission</span></div><div class="push"><b>Claude Code: 90% da janela de 5 h usado</b><time>há 12 min</time><span>Esta janela vai até 18:10 (restam 42min). Considere deixar o trabalho pesado para depois da redefinição.</span></div></div><small>Exemplo de notificações no celular (nome da sessão e números fictícios)</small></div></div>
+<!-- /hero -->
 <div class="bar" aria-label="Exemplos da barra de menus">
 <div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code, Codex, Gemini CLI e Copilot CLI lado a lado</small></div>
 <div class="chip">C limite・0:30&nbsp;&nbsp;X 64%<small>No limite · reinicia em 30 min</small></div>
 </div>
 <figure><img src="../img/detail-benchmark-en.png" alt="Janela de detalhes com a janela de 5 horas, 65% do caminho até o limite, o total de hoje e o uso do Codex"><figcaption>Janela de detalhes · logs de exemplo (os números são inventados)</figcaption></figure>
+</section><!-- phone -->
+<section id="phone">
+<h2>Configurar notificações no celular</h2>
+<p>O AgentMeter usa o ntfy, um app de notificações gratuito. Você não precisa de uma conta no ntfy.</p>
+<div class="setup"><ol><li><h3>Assine no celular</h3><p>Instale o app <a href="https://ntfy.sh/">ntfy</a> e toque em “+”. Digite um nome de tópico seu no <strong>campo de cima</strong> e toque em Subscribe. Deixe “Use another server” desativado.</p></li><li><h3>Digite o mesmo tópico no AgentMeter</h3><p>Abra “Ajustes…” no menu, digite <code>https://ntfy.sh/seu-topico</code> em “Enviar também para o celular (ntfy)” e clique em “Enviar um teste”. Se chegar ao celular, está pronto.</p></li><li><h3>Ative os avisos de permissão</h3><p>Logo acima, marque “Avisar na hora quando o Claude Code precisar de permissão ou entrada”. Um hook é adicionado aos ajustes do Claude Code, e seus outros hooks não mudam.</p></li></ol>
+<div class="ntfy" aria-hidden="true"><div class="top"><span>Cancel</span><b>Add subscription</b><span>Subscribe</span></div>
+<p class="field">Nome do tópico (ex.: agentmeter- e uma sequência aleatória longa)</p><p class="row"><span>Use another server</span><em>desativado</em><i></i></p></div></div>
+<ul class="note"><li>Quem souber o nome do tópico pode ler suas notificações. Escolha um nome longo e difícil de adivinhar.</li><li>Se você responder em poucos segundos, nenhuma notificação é enviada (cerca de 6 segundos, medido com o Claude Code 2.1.358). Ele fica quieto enquanto você está na mesa e avisa quando você está longe.</li><li>Os avisos de permissão são para o Claude Code. Só o título e o texto da notificação são enviados, nunca seus logs.</li></ul>
 </section>
+<!-- /phone -->
 
 <section id="features">
 <h2>Recursos</h2>
@@ -165,4 +182,5 @@ brew install --cask agentmeter</code></pre>
 <p>Small Lamp Software · <a href="../privacy.html#en">Privacidade</a></p>
 <p>Claude e Claude Code (Anthropic), Codex (OpenAI), Gemini (Google), GitHub Copilot (GitHub / Microsoft) e OpenCode são marcas de seus respectivos proprietários. O AgentMeter é um app não oficial de um desenvolvedor independente e não é afiliado a nenhuma dessas empresas ou projetos. Os selos das ferramentas são letras nossas, não os logotipos delas. As capturas de tela usam logs de exemplo inventados.</p>
 </footer>
+<script defer src="../site.js"></script>
 </html>

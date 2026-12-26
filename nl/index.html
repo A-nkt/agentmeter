@@ -34,14 +34,31 @@
 <header><strong>AgentMeter</strong><nav><a href="#features">Functies</a><a href="#install">Installeren</a><a href="#compare">Vergelijking</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="#price">Prijs</a><!-- langs --><details class="langs"><summary aria-label="Language">🌐</summary><ul><li><a href="../en/" lang="en">English</a></li><li><a href="../" lang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans">简体中文</a></li><li><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></li><li><a href="../ko/" lang="ko">한국어</a></li><li><a href="../de/" lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr">Français</a></li><li><a href="../es/" lang="es">Español</a></li><li><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a></li><li><a href="../it/" lang="it">Italiano</a></li><li><a href="../nl/" lang="nl" aria-current="page">Nederlands</a></li><li><a href="../pl/" lang="pl">Polski</a></li><li><a href="../ru/" lang="ru">Русский</a></li><li><a href="../uk/" lang="uk">Українська</a></li><li><a href="../tr/" lang="tr">Türkçe</a></li><li><a href="../vi/" lang="vi">Tiếng Việt</a></li><li><a href="../id/" lang="id">Bahasa Indonesia</a></li></ul></details><!-- /langs --></nav></header>
 <main>
 <section>
-<h1>Hoeveel is er nog over?<br>Direct in je menubalk.</h1>
-<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. AgentMeter zet wat er van elk nog over is, en wanneer het reset, naast elkaar in je menubalk — zodat je kunt overstappen voordat je wordt afgekapt. Pro gaat een stap verder en laat per sessie zien waaraan je limiet opging. Gemaakt voor wie de hele dag Claude Code en Codex laat draaien: het leest alleen de logs op je Mac — geen aanmelding, geen toegang tot de sleutelhanger.</p>
+<!-- hero -->
+<div class="hero"><div>
+<h1>Toestemming nodig? Bijna aan je limiet?<br>Je telefoon laat het weten.</h1>
+<p class="lead">Als Claude Code stopt om toestemming te vragen, krijg je een melding op je Mac en je telefoon. Gebruik en resettijden van Claude Code, Codex, Gemini CLI, GitHub Copilot CLI en OpenCode staan altijd in je menubalk. AgentMeter leest alleen de logs op je Mac: niet inloggen, geen toegang tot je sleutelhanger.</p>
+<div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Gekopieerd">Kopieer</button></div>
+<p class="note">Plak dit in Terminal. macOS 13 of nieuwer. De meter blijft gratis. Pro, met meldingen op je telefoon, is 14 dagen gratis en kost daarna eenmalig $3.99.</p>
+<p class="more"><a href="#phone">Telefoonmeldingen instellen</a> <a href="#install">Andere manieren om te installeren</a></p>
+</div>
+<div class="phone"><div class="screen"><div class="push"><b>Heeft je toestemming nodig: Inlogscherm repareren</b><time>nu</time><span>Claude needs your permission</span></div><div class="push"><b>Claude Code: 90% van het 5-uursvenster gebruikt</b><time>12 min geleden</time><span>Dit venster loopt tot 18:10 (nog 42 m). Bewaar zwaar werk misschien tot na de reset.</span></div></div><small>Voorbeeld van meldingen op je telefoon (sessienaam en cijfers zijn verzonnen)</small></div></div>
+<!-- /hero -->
 <div class="bar" aria-label="Voorbeelden van de menubalk">
 <div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code, Codex, Gemini CLI en Copilot CLI naast elkaar</small></div>
 <div class="chip">C limiet・0:30&nbsp;&nbsp;X 64%<small>Op de limiet · reset over 30 min</small></div>
 </div>
 <figure><img src="../img/detail-benchmark-en.png" alt="Detailvenster met het 5-uursvenster, 65% richting de limiet, het totaal van vandaag en het gebruik van Codex"><figcaption>Detailvenster · voorbeeldlogs (de cijfers zijn verzonnen)</figcaption></figure>
+</section><!-- phone -->
+<section id="phone">
+<h2>Telefoonmeldingen instellen</h2>
+<p>AgentMeter gebruikt ntfy, een gratis app voor meldingen. Je hebt geen ntfy-account nodig.</p>
+<div class="setup"><ol><li><h3>Abonneer je op je telefoon</h3><p>Installeer de app <a href="https://ntfy.sh/">ntfy</a> en tik op ‘+’. Typ een zelfgekozen topicnaam in <strong>het bovenste veld</strong> en tik op Subscribe. Laat ‘Use another server’ uit staan.</p></li><li><h3>Vul hetzelfde topic in AgentMeter in</h3><p>Open ‘Instellingen…’ in het menu, vul bij ‘Ook naar je telefoon sturen (ntfy)’ <code>https://ntfy.sh/jouw-topic</code> in en klik op ‘Test versturen’. Komt de melding aan op je telefoon, dan is het klaar.</p></li><li><h3>Zet meldingen voor toestemming aan</h3><p>Vink er direct boven ‘Direct melden wanneer Claude Code toestemming of invoer nodig heeft’ aan. Er komt één hook bij in je Claude Code-instellingen; je andere hooks blijven zoals ze zijn.</p></li></ol>
+<div class="ntfy" aria-hidden="true"><div class="top"><span>Cancel</span><b>Add subscription</b><span>Subscribe</span></div>
+<p class="field">Topicnaam (bijv. agentmeter- plus een lange willekeurige reeks)</p><p class="row"><span>Use another server</span><em>uit laten</em><i></i></p></div></div>
+<ul class="note"><li>Iedereen die de topicnaam kent, kan je meldingen lezen. Kies een lange naam die moeilijk te raden is.</li><li>Als je binnen een paar seconden antwoordt, wordt er geen melding verstuurd (ongeveer 6 seconden, gemeten met Claude Code 2.1.358). Aan je bureau blijft het stil; ben je weg, dan bereikt het je.</li><li>Meldingen voor toestemming werken met Claude Code. Alleen de titel en tekst van de melding worden verstuurd, nooit je logs.</li></ul>
 </section>
+<!-- /phone -->
 
 <section id="features">
 <h2>Functies</h2>
@@ -165,4 +182,5 @@ brew install --cask agentmeter</code></pre>
 <p>Small Lamp Software · <a href="../privacy.html#en">Privacy</a></p>
 <p>Claude en Claude Code (Anthropic), Codex (OpenAI), Gemini (Google), GitHub Copilot (GitHub / Microsoft) en OpenCode zijn handelsmerken van hun respectieve eigenaren. AgentMeter is een onofficiële app van een onafhankelijke ontwikkelaar en is niet verbonden aan een van deze bedrijven of projecten. De toolbadges zijn onze eigen letters, niet hun logo's. Schermafbeeldingen gebruiken verzonnen voorbeeldlogs.</p>
 </footer>
+<script defer src="../site.js"></script>
 </html>

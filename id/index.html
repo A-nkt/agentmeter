@@ -34,14 +34,31 @@
 <header><strong>AgentMeter</strong><nav><a href="#features">Fitur</a><a href="#install">Instalasi</a><a href="#compare">Perbandingan</a><a href="#privacy">Privasi</a><a href="#faq">FAQ</a><a href="#price">Harga</a><!-- langs --><details class="langs"><summary aria-label="Language">🌐</summary><ul><li><a href="../en/" lang="en">English</a></li><li><a href="../" lang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans">简体中文</a></li><li><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></li><li><a href="../ko/" lang="ko">한국어</a></li><li><a href="../de/" lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr">Français</a></li><li><a href="../es/" lang="es">Español</a></li><li><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a></li><li><a href="../it/" lang="it">Italiano</a></li><li><a href="../nl/" lang="nl">Nederlands</a></li><li><a href="../pl/" lang="pl">Polski</a></li><li><a href="../ru/" lang="ru">Русский</a></li><li><a href="../uk/" lang="uk">Українська</a></li><li><a href="../tr/" lang="tr">Türkçe</a></li><li><a href="../vi/" lang="vi">Tiếng Việt</a></li><li><a href="../id/" lang="id" aria-current="page">Bahasa Indonesia</a></li></ul></details><!-- /langs --></nav></header>
 <main>
 <section>
-<h1>Sisa berapa?<br>Langsung di menu bar Anda.</h1>
-<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. AgentMeter menampilkan sisa masing-masing dan kapan direset, berdampingan di menu bar — sehingga Anda bisa berpindah sebelum terputus. Pro melangkah lebih jauh dan menunjukkan apa yang menghabiskan batas Anda, sesi demi sesi. Dibuat untuk orang yang menjalankan Claude Code dan Codex seharian: hanya membaca log di Mac Anda — tanpa masuk akun, tanpa akses keychain.</p>
+<!-- hero -->
+<div class="hero"><div>
+<h1>Menunggu izin? Hampir mencapai batas?<br>Ponsel Anda memberi tahu.</h1>
+<p class="lead">Saat Claude Code berhenti untuk meminta izin, AgentMeter memberi tahu Mac dan ponsel Anda. Pemakaian dan waktu reset Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, dan OpenCode selalu ada di bar menu. Aplikasi hanya membaca log di Mac Anda: tanpa login, tanpa akses Rantai Kunci.</p>
+<div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Tersalin">Salin</button></div>
+<p class="note">Tempel di Terminal. macOS 13 atau lebih baru. Meter gratis selamanya. Pro, termasuk notifikasi di ponsel, gratis selama 14 hari, lalu $3.99 sekali bayar.</p>
+<p class="more"><a href="#phone">Atur notifikasi ponsel</a> <a href="#install">Cara instalasi lain</a></p>
+</div>
+<div class="phone"><div class="screen"><div class="push"><b>Memerlukan izin Anda: Perbaiki layar login</b><time>sekarang</time><span>Claude needs your permission</span></div><div class="push"><b>Claude Code: 90% jendela 5 jam terpakai</b><time>12 menit lalu</time><span>Jendela ini berlangsung hingga 18.10 (sisa 42m). Pertimbangkan menunda pekerjaan berat sampai setelah reset.</span></div></div><small>Contoh notifikasi di ponsel (nama sesi dan angka hanya rekaan)</small></div></div>
+<!-- /hero -->
 <div class="bar" aria-label="Contoh menu bar">
 <div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code, Codex, Gemini CLI, dan Copilot CLI berdampingan</small></div>
 <div class="chip">C batas・0:30&nbsp;&nbsp;X 64%<small>Mencapai batas · reset dalam 30 menit</small></div>
 </div>
 <figure><img src="../img/detail-benchmark-en.png" alt="Jendela detail dengan jendela 5 jam, 65% menuju batas, total hari ini, dan penggunaan Codex"><figcaption>Jendela detail · log contoh (angkanya karangan)</figcaption></figure>
+</section><!-- phone -->
+<section id="phone">
+<h2>Atur notifikasi ponsel</h2>
+<p>AgentMeter memakai ntfy, aplikasi notifikasi gratis. Anda tidak memerlukan akun ntfy.</p>
+<div class="setup"><ol><li><h3>Berlangganan di ponsel</h3><p>Instal aplikasi <a href="https://ntfy.sh/">ntfy</a> dan ketuk “+”. Ketik nama topik buatan Anda di <strong>kolom paling atas</strong>, lalu ketuk Subscribe. Biarkan “Use another server” nonaktif.</p></li><li><h3>Masukkan topik yang sama di AgentMeter</h3><p>Buka “Pengaturan…” dari menu, masukkan <code>https://ntfy.sh/topik-anda</code> di “Kirim juga ke ponsel (ntfy)”, lalu klik “Kirim uji coba”. Jika muncul di ponsel, pengaturan selesai.</p></li><li><h3>Aktifkan notifikasi izin</h3><p>Tepat di atasnya, centang “Beri tahu segera saat Claude Code memerlukan izin atau input”. Satu hook ditambahkan ke pengaturan Claude Code; hook lain tidak berubah.</p></li></ol>
+<div class="ntfy" aria-hidden="true"><div class="top"><span>Cancel</span><b>Add subscription</b><span>Subscribe</span></div>
+<p class="field">Nama topik (mis. agentmeter- ditambah string acak yang panjang)</p><p class="row"><span>Use another server</span><em>biarkan nonaktif</em><i></i></p></div></div>
+<ul class="note"><li>Siapa pun yang tahu nama topik dapat membaca notifikasi Anda. Gunakan nama yang panjang dan sulit ditebak.</li><li>Jika Anda menjawab dalam beberapa detik, notifikasi tidak dikirim (sekitar 6 detik, diukur dengan Claude Code 2.1.358). Ponsel tetap tenang saat Anda di meja dan memberi tahu saat Anda pergi.</li><li>Notifikasi izin berlaku untuk Claude Code. Hanya judul dan teks notifikasi yang dikirim, bukan log Anda.</li></ul>
 </section>
+<!-- /phone -->
 
 <section id="features">
 <h2>Fitur</h2>
@@ -165,4 +182,5 @@ brew install --cask agentmeter</code></pre>
 <p>Small Lamp Software · <a href="../privacy.html#en">Privasi</a></p>
 <p>Claude dan Claude Code (Anthropic), Codex (OpenAI), Gemini (Google), GitHub Copilot (GitHub / Microsoft), dan OpenCode adalah merek dagang dari pemiliknya masing-masing. AgentMeter adalah aplikasi tidak resmi dari pengembang independen dan tidak berafiliasi dengan perusahaan atau proyek mana pun di atas. Lencana alat adalah huruf kami sendiri, bukan logo mereka. Tangkapan layar memakai log contoh karangan.</p>
 </footer>
+<script defer src="../site.js"></script>
 </html>

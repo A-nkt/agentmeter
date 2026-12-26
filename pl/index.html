@@ -34,14 +34,31 @@
 <header><strong>AgentMeter</strong><nav><a href="#features">Funkcje</a><a href="#install">Instalacja</a><a href="#compare">Porównanie</a><a href="#privacy">Prywatność</a><a href="#faq">FAQ</a><a href="#price">Cena</a><!-- langs --><details class="langs"><summary aria-label="Language">🌐</summary><ul><li><a href="../en/" lang="en">English</a></li><li><a href="../" lang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans">简体中文</a></li><li><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></li><li><a href="../ko/" lang="ko">한국어</a></li><li><a href="../de/" lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr">Français</a></li><li><a href="../es/" lang="es">Español</a></li><li><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a></li><li><a href="../it/" lang="it">Italiano</a></li><li><a href="../nl/" lang="nl">Nederlands</a></li><li><a href="../pl/" lang="pl" aria-current="page">Polski</a></li><li><a href="../ru/" lang="ru">Русский</a></li><li><a href="../uk/" lang="uk">Українська</a></li><li><a href="../tr/" lang="tr">Türkçe</a></li><li><a href="../vi/" lang="vi">Tiếng Việt</a></li><li><a href="../id/" lang="id">Bahasa Indonesia</a></li></ul></details><!-- /langs --></nav></header>
 <main>
 <section>
-<h1>Ile jeszcze zostało?<br>Od razu na pasku menu.</h1>
-<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. AgentMeter pokazuje na pasku menu, ile zostało z każdego z nich i kiedy się zresetuje — obok siebie, żebyś mógł się przełączyć, zanim zostaniesz odcięty. Pro idzie krok dalej i pokazuje, co zużyło twój limit, sesja po sesji. Stworzony dla tych, którzy przez cały dzień pracują z Claude Code i Codex: czyta tylko logi na twoim Macu — bez logowania, bez dostępu do pęku kluczy.</p>
+<!-- hero -->
+<div class="hero"><div>
+<h1>Czeka na zgodę? Blisko limitu?<br>Telefon da Ci znać.</h1>
+<p class="lead">Gdy Claude Code zatrzyma się, by poprosić o zgodę, AgentMeter powiadomi Cię na Macu i na telefonie. Zużycie i czas resetu Claude Code, Codex, Gemini CLI, GitHub Copilot CLI i OpenCode są zawsze na pasku menu. Aplikacja czyta tylko logi na Twoim Macu: bez logowania i bez dostępu do pęku kluczy.</p>
+<div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Skopiowano">Kopiuj</button></div>
+<p class="note">Wklej w Terminalu. macOS 13 lub nowszy. Miernik jest darmowy na zawsze. Pro, z powiadomieniami na telefonie, jest darmowe przez 14 dni, potem kosztuje $3.99 jednorazowo.</p>
+<p class="more"><a href="#phone">Skonfiguruj powiadomienia na telefonie</a> <a href="#install">Inne sposoby instalacji</a></p>
+</div>
+<div class="phone"><div class="screen"><div class="push"><b>Potrzebna Twoja zgoda: Poprawka ekranu logowania</b><time>teraz</time><span>Claude needs your permission</span></div><div class="push"><b>Claude Code: wykorzystano 90% okna 5-godzinnego</b><time>12 min temu</time><span>To okno trwa do 18:10 (zostało 42min). Rozważ odłożenie ciężkiej pracy na po resecie.</span></div></div><small>Przykład powiadomień na telefonie (nazwa sesji i liczby są zmyślone)</small></div></div>
+<!-- /hero -->
 <div class="bar" aria-label="Przykłady paska menu">
 <div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code, Codex, Gemini CLI i Copilot CLI obok siebie</small></div>
 <div class="chip">C limit・0:30&nbsp;&nbsp;X 64%<small>Limit wyczerpany · reset za 30 min</small></div>
 </div>
 <figure><img src="../img/detail-benchmark-en.png" alt="Okno szczegółów z oknem 5-godzinnym, 65% do limitu, dzisiejszą sumą i użyciem Codex"><figcaption>Okno szczegółów · przykładowe logi (liczby są zmyślone)</figcaption></figure>
+</section><!-- phone -->
+<section id="phone">
+<h2>Skonfiguruj powiadomienia na telefonie</h2>
+<p>AgentMeter korzysta z ntfy, darmowej aplikacji do powiadomień. Konto ntfy nie jest potrzebne.</p>
+<div class="setup"><ol><li><h3>Zasubskrybuj na telefonie</h3><p>Zainstaluj aplikację <a href="https://ntfy.sh/">ntfy</a> i stuknij „+”. Wpisz własną nazwę tematu w <strong>górnym polu</strong> i stuknij Subscribe. Zostaw „Use another server” wyłączone.</p></li><li><h3>Wpisz ten sam temat w AgentMeter</h3><p>Otwórz w menu „Ustawienia…”, wpisz <code>https://ntfy.sh/twoj-temat</code> w polu „Wysyłaj też na telefon (ntfy)” i kliknij „Wyślij test”. Jeśli powiadomienie dotrze na telefon, wszystko gotowe.</p></li><li><h3>Włącz powiadomienia o zgodzie</h3><p>Tuż powyżej zaznacz „Powiadom od razu, gdy Claude Code potrzebuje zgody lub danych”. Do ustawień Claude Code zostanie dodany jeden hook, a pozostałe się nie zmienią.</p></li></ol>
+<div class="ntfy" aria-hidden="true"><div class="top"><span>Cancel</span><b>Add subscription</b><span>Subscribe</span></div>
+<p class="field">Nazwa tematu (np. agentmeter- i długi losowy ciąg)</p><p class="row"><span>Use another server</span><em>wyłączone</em><i></i></p></div></div>
+<ul class="note"><li>Każdy, kto zna nazwę tematu, może czytać Twoje powiadomienia. Wybierz nazwę długą i trudną do odgadnięcia.</li><li>Jeśli odpowiesz w ciągu kilku sekund, powiadomienie nie zostanie wysłane (około 6 sekund, pomiar z Claude Code 2.1.358). Przy biurku jest cicho, a gdy odejdziesz, wiadomość do Ciebie dotrze.</li><li>Powiadomienia o zgodzie działają z Claude Code. Wysyłane są tylko tytuł i treść powiadomienia, nigdy logi.</li></ul>
 </section>
+<!-- /phone -->
 
 <section id="features">
 <h2>Funkcje</h2>
@@ -165,4 +182,5 @@ brew install --cask agentmeter</code></pre>
 <p>Small Lamp Software · <a href="../privacy.html#en">Prywatność</a></p>
 <p>Claude i Claude Code (Anthropic), Codex (OpenAI), Gemini (Google), GitHub Copilot (GitHub / Microsoft) oraz OpenCode są znakami towarowymi ich właścicieli. AgentMeter to nieoficjalna aplikacja niezależnego twórcy i nie jest powiązana z żadną z tych firm ani żadnym z tych projektów. Plakietki narzędzi to nasze własne litery, a nie ich logotypy. Zrzuty ekranu używają zmyślonych przykładowych logów.</p>
 </footer>
+<script defer src="../site.js"></script>
 </html>

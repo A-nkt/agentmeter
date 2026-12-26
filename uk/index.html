@@ -34,14 +34,31 @@
 <header><strong>AgentMeter</strong><nav><a href="#features">Можливості</a><a href="#install">Встановлення</a><a href="#compare">Порівняння</a><a href="#privacy">Приватність</a><a href="#faq">FAQ</a><a href="#price">Ціна</a><!-- langs --><details class="langs"><summary aria-label="Language">🌐</summary><ul><li><a href="../en/" lang="en">English</a></li><li><a href="../" lang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans">简体中文</a></li><li><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></li><li><a href="../ko/" lang="ko">한국어</a></li><li><a href="../de/" lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr">Français</a></li><li><a href="../es/" lang="es">Español</a></li><li><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a></li><li><a href="../it/" lang="it">Italiano</a></li><li><a href="../nl/" lang="nl">Nederlands</a></li><li><a href="../pl/" lang="pl">Polski</a></li><li><a href="../ru/" lang="ru">Русский</a></li><li><a href="../uk/" lang="uk" aria-current="page">Українська</a></li><li><a href="../tr/" lang="tr">Türkçe</a></li><li><a href="../vi/" lang="vi">Tiếng Việt</a></li><li><a href="../id/" lang="id">Bahasa Indonesia</a></li></ul></details><!-- /langs --></nav></header>
 <main>
 <section>
-<h1>Скільки ще залишилось?<br>Просто в рядку меню.</h1>
-<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. AgentMeter показує в рядку меню залишок по кожному з них і час скидання — поруч, щоб ви встигли перемкнутися, поки вас не відрізало. Pro йде далі й показує, на що пішов ваш ліміт, по сесіях. Створений для тих, хто цілими днями працює з Claude Code і Codex: читає лише логи на вашому Mac — без входу в акаунт, без доступу до в'язки ключів.</p>
+<!-- hero -->
+<div class="hero"><div>
+<h1>Потрібен дозвіл? Ліміт близько?<br>Телефон повідомить.</h1>
+<p class="lead">Коли Claude Code зупиняється й просить дозвіл, AgentMeter надсилає сповіщення на Mac і на телефон. Використання й час скидання Claude Code, Codex, Gemini CLI, GitHub Copilot CLI та OpenCode завжди видно в рядку меню. Застосунок читає лише журнали на вашому Mac: без входу в обліковий запис і без доступу до В’язки.</p>
+<div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Скопійовано">Копіювати</button></div>
+<p class="note">Вставте в Термінал. macOS 13 або новіша. Лічильник завжди безкоштовний. Pro зі сповіщеннями на телефон безкоштовний 14 днів, потім $3.99 одноразово.</p>
+<p class="more"><a href="#phone">Налаштувати сповіщення на телефон</a> <a href="#install">Інші способи встановлення</a></p>
+</div>
+<div class="phone"><div class="screen"><div class="push"><b>Потрібен ваш дозвіл: Виправити екран входу</b><time>зараз</time><span>Claude needs your permission</span></div><div class="push"><b>Claude Code: використано 90% 5-годинного вікна</b><time>12 хв тому</time><span>Це вікно триває до 18:10 (залишилось 42 хв). Важку роботу краще відкласти до скидання.</span></div></div><small>Приклад сповіщень на телефоні (назва сеансу й числа вигадані)</small></div></div>
+<!-- /hero -->
 <div class="bar" aria-label="Приклади рядка меню">
 <div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code, Codex, Gemini CLI і Copilot CLI поруч</small></div>
 <div class="chip">C ліміт・0:30&nbsp;&nbsp;X 64%<small>Ліміт вичерпано · скидання за 30 хв</small></div>
 </div>
 <figure><img src="../img/detail-benchmark-en.png" alt="Вікно з подробицями: 5-годинне вікно, 65% до ліміту, підсумок за сьогодні та використання Codex"><figcaption>Вікно з подробицями · приклади логів (числа вигадані)</figcaption></figure>
+</section><!-- phone -->
+<section id="phone">
+<h2>Налаштування сповіщень на телефон</h2>
+<p>AgentMeter використовує ntfy — безкоштовний застосунок для сповіщень. Обліковий запис ntfy не потрібен.</p>
+<div class="setup"><ol><li><h3>Підпишіться на телефоні</h3><p>Установіть застосунок <a href="https://ntfy.sh/">ntfy</a> і торкніться «+». Введіть власну назву теми у <strong>верхнє поле</strong> й торкніться Subscribe. «Use another server» залиште вимкненим.</p></li><li><h3>Вкажіть ту саму тему в AgentMeter</h3><p>Відкрийте в меню «Налаштування…», введіть <code>https://ntfy.sh/ваша-тема</code> у поле «Також надсилати на телефон (ntfy)» і натисніть «Надіслати тест». Якщо сповіщення надійшло на телефон, усе готово.</p></li><li><h3>Увімкніть сповіщення про дозволи</h3><p>Трохи вище позначте «Одразу сповіщати, коли Claude Code потрібен дозвіл або введення». До налаштувань Claude Code додасться один hook, решта не зміниться.</p></li></ol>
+<div class="ntfy" aria-hidden="true"><div class="top"><span>Cancel</span><b>Add subscription</b><span>Subscribe</span></div>
+<p class="field">Назва теми (наприклад, agentmeter- і довгий випадковий рядок)</p><p class="row"><span>Use another server</span><em>вимкнено</em><i></i></p></div></div>
+<ul class="note"><li>Кожен, хто знає назву теми, може читати ваші сповіщення. Оберіть довгу назву, яку важко вгадати.</li><li>Якщо відповісти за кілька секунд, сповіщення не надсилається (близько 6 секунд, виміряно з Claude Code 2.1.358). Поки ви за столом, телефон мовчить, а коли відійдете, сповіщення надійде.</li><li>Сповіщення про дозволи працюють із Claude Code. Надсилаються лише заголовок і текст сповіщення, але не журнали.</li></ul>
 </section>
+<!-- /phone -->
 
 <section id="features">
 <h2>Можливості</h2>
@@ -165,4 +182,5 @@ brew install --cask agentmeter</code></pre>
 <p>Small Lamp Software · <a href="../privacy.html#en">Приватність</a></p>
 <p>Claude і Claude Code (Anthropic), Codex (OpenAI), Gemini (Google), GitHub Copilot (GitHub / Microsoft) та OpenCode є торговельними марками їхніх власників. AgentMeter — неофіційний застосунок незалежного розробника і не пов'язаний з жодною з цих компаній чи проєктів. Значки інструментів — наші власні літери, а не їхні логотипи. На скриншотах використано вигадані приклади логів.</p>
 </footer>
+<script defer src="../site.js"></script>
 </html>

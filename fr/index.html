@@ -34,14 +34,31 @@
 <header><strong>AgentMeter</strong><nav><a href="#features">Fonctionnalités</a><a href="#install">Installation</a><a href="#compare">Comparaison</a><a href="#privacy">Confidentialité</a><a href="#faq">FAQ</a><a href="#price">Prix</a><!-- langs --><details class="langs"><summary aria-label="Language">🌐</summary><ul><li><a href="../en/" lang="en">English</a></li><li><a href="../" lang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans">简体中文</a></li><li><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></li><li><a href="../ko/" lang="ko">한국어</a></li><li><a href="../de/" lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr" aria-current="page">Français</a></li><li><a href="../es/" lang="es">Español</a></li><li><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a></li><li><a href="../it/" lang="it">Italiano</a></li><li><a href="../nl/" lang="nl">Nederlands</a></li><li><a href="../pl/" lang="pl">Polski</a></li><li><a href="../ru/" lang="ru">Русский</a></li><li><a href="../uk/" lang="uk">Українська</a></li><li><a href="../tr/" lang="tr">Türkçe</a></li><li><a href="../vi/" lang="vi">Tiếng Việt</a></li><li><a href="../id/" lang="id">Bahasa Indonesia</a></li></ul></details><!-- /langs --></nav></header>
 <main>
 <section>
-<h1>Combien en reste-t-il ?<br>Directement dans votre barre des menus.</h1>
-<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. AgentMeter affiche côte à côte, dans votre barre des menus, ce qu'il reste de chacun et quand la limite est réinitialisée, pour que vous puissiez changer d'outil avant d'être coupé. Pro va un cran plus loin et montre, session par session, ce qui a consommé votre limite. Conçu pour celles et ceux qui font tourner Claude Code et Codex toute la journée : il ne lit que les journaux de votre Mac, sans connexion à un compte ni accès au trousseau.</p>
+<!-- hero -->
+<div class="hero"><div>
+<h1>Une autorisation à donner ? Une limite proche ?<br>Votre téléphone vous prévient.</h1>
+<p class="lead">Quand Claude Code s’arrête pour demander une autorisation, AgentMeter prévient votre Mac et votre téléphone. L’utilisation et les heures de réinitialisation de Claude Code, Codex, Gemini CLI, GitHub Copilot CLI et OpenCode restent dans la barre des menus. Seuls les journaux de votre Mac sont lus : aucune connexion à un compte, aucun accès au trousseau.</p>
+<div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Copié">Copier</button></div>
+<p class="note">À coller dans le Terminal. macOS 13 ou version ultérieure. La jauge reste gratuite. Pro, qui inclut les notifications sur téléphone, est gratuit pendant 14 jours, puis $3.99 en paiement unique.</p>
+<p class="more"><a href="#phone">Configurer les notifications sur téléphone</a> <a href="#install">Autres façons d’installer</a></p>
+</div>
+<div class="phone"><div class="screen"><div class="push"><b>Votre autorisation est requise : Corriger l’écran de connexion</b><time>maintenant</time><span>Claude needs your permission</span></div><div class="push"><b>Claude Code : 90% de la fenêtre de 5 h utilisés</b><time>il y a 12 min</time><span>Cette fenêtre dure jusqu’à 18:10 (42min restantes). Gardez les tâches lourdes pour après la réinitialisation.</span></div></div><small>Exemple de notifications sur téléphone (nom de session et chiffres fictifs)</small></div></div>
+<!-- /hero -->
 <div class="bar" aria-label="Exemples de barre des menus">
 <div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code, Codex, Gemini CLI et Copilot CLI côte à côte</small></div>
 <div class="chip">C limite・0:30&nbsp;&nbsp;X 64%<small>Limite atteinte · réinitialisation dans 30 min</small></div>
 </div>
 <figure><img src="../img/detail-benchmark-en.png" alt="Fenêtre de détails avec la fenêtre de 5 heures, 65 % de la limite atteints, le total du jour et l'utilisation de Codex"><figcaption>Fenêtre de détails · journaux d'exemple (chiffres fictifs)</figcaption></figure>
+</section><!-- phone -->
+<section id="phone">
+<h2>Configurer les notifications sur téléphone</h2>
+<p>AgentMeter utilise ntfy, une application de notification gratuite. Aucun compte ntfy n’est nécessaire.</p>
+<div class="setup"><ol><li><h3>S’abonner sur le téléphone</h3><p>Installez l’application <a href="https://ntfy.sh/">ntfy</a> et touchez « + ». Saisissez un nom de sujet de votre choix dans <strong>le champ du haut</strong>, puis touchez Subscribe. Laissez « Use another server » désactivé.</p></li><li><h3>Saisir le même sujet dans AgentMeter</h3><p>Ouvrez « Réglages… » dans le menu, saisissez <code>https://ntfy.sh/votre-sujet</code> dans « Envoyer aussi sur le téléphone (ntfy) » et cliquez sur « Envoyer un test ». Si la notification arrive sur votre téléphone, c’est prêt.</p></li><li><h3>Activer les alertes d’autorisation</h3><p>Juste au-dessus, cochez « Notifier immédiatement quand Claude Code attend une autorisation ou une saisie ». Un hook est ajouté aux réglages de Claude Code ; vos autres hooks ne changent pas.</p></li></ol>
+<div class="ntfy" aria-hidden="true"><div class="top"><span>Cancel</span><b>Add subscription</b><span>Subscribe</span></div>
+<p class="field">Nom du sujet (par ex. agentmeter- suivi d’une longue suite aléatoire)</p><p class="row"><span>Use another server</span><em>laisser désactivé</em><i></i></p></div></div>
+<ul class="note"><li>Toute personne qui connaît le nom du sujet peut lire vos notifications : choisissez-le long et difficile à deviner.</li><li>Si vous répondez en quelques secondes, aucune notification n’est envoyée (environ 6 secondes, mesuré avec Claude Code 2.1.358). L’app reste discrète quand vous êtes à votre bureau et vous joint quand vous êtes absent.</li><li>Les alertes d’autorisation concernent Claude Code. Seuls le titre et le texte de la notification sont envoyés, jamais vos journaux.</li></ul>
 </section>
+<!-- /phone -->
 
 <section id="features">
 <h2>Fonctionnalités</h2>
@@ -165,4 +182,5 @@ brew install --cask agentmeter</code></pre>
 <p>Small Lamp Software · <a href="../privacy.html#en">Confidentialité</a></p>
 <p>Claude et Claude Code (Anthropic), Codex (OpenAI), Gemini (Google), GitHub Copilot (GitHub / Microsoft) et OpenCode sont des marques de leurs propriétaires respectifs. AgentMeter est une app non officielle d'un développeur indépendant et n'est affiliée à aucune de ces sociétés ou de ces projets. Les badges des outils sont nos propres lettres, pas leurs logos. Les captures d'écran utilisent des journaux d'exemple fictifs.</p>
 </footer>
+<script defer src="../site.js"></script>
 </html>

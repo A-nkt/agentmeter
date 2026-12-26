@@ -34,14 +34,31 @@
 <header><strong>AgentMeter</strong><nav><a href="#features">Funciones</a><a href="#install">Instalación</a><a href="#compare">Comparativa</a><a href="#privacy">Privacidad</a><a href="#faq">Preguntas frecuentes</a><a href="#price">Precio</a><!-- langs --><details class="langs"><summary aria-label="Language">🌐</summary><ul><li><a href="../en/" lang="en">English</a></li><li><a href="../" lang="ja">日本語</a></li><li><a href="../zh-Hans/" lang="zh-Hans">简体中文</a></li><li><a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></li><li><a href="../ko/" lang="ko">한국어</a></li><li><a href="../de/" lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr">Français</a></li><li><a href="../es/" lang="es" aria-current="page">Español</a></li><li><a href="../pt-BR/" lang="pt-BR">Português (Brasil)</a></li><li><a href="../it/" lang="it">Italiano</a></li><li><a href="../nl/" lang="nl">Nederlands</a></li><li><a href="../pl/" lang="pl">Polski</a></li><li><a href="../ru/" lang="ru">Русский</a></li><li><a href="../uk/" lang="uk">Українська</a></li><li><a href="../tr/" lang="tr">Türkçe</a></li><li><a href="../vi/" lang="vi">Tiếng Việt</a></li><li><a href="../id/" lang="id">Bahasa Indonesia</a></li></ul></details><!-- /langs --></nav></header>
 <main>
 <section>
-<h1>¿Cuánto queda?<br>Justo en tu barra de menús.</h1>
-<p class="lead">Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode. AgentMeter muestra lo que queda de cada uno, y cuándo se reinicia, uno junto a otro en tu barra de menús, para que cambies antes de quedarte sin acceso. Pro va un paso más allá y muestra qué consumió tu límite, sesión por sesión. Pensado para quien tiene Claude Code y Codex funcionando todo el día: solo lee los registros de tu Mac, sin iniciar sesión y sin acceso al llavero.</p>
+<!-- hero -->
+<div class="hero"><div>
+<h1>¿Espera tu permiso? ¿Cerca del límite?<br>Tu móvil te avisa.</h1>
+<p class="lead">Cuando Claude Code se detiene para pedir permiso, AgentMeter avisa a tu Mac y a tu móvil. El uso y la hora de reinicio de Claude Code, Codex, Gemini CLI, GitHub Copilot CLI y OpenCode están siempre en la barra de menús. Solo lee los registros de tu Mac: sin iniciar sesión y sin acceder al llavero.</p>
+<div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Copiado">Copiar</button></div>
+<p class="note">Pégalo en Terminal. macOS 13 o posterior. El medidor es gratis para siempre. Pro, que incluye las notificaciones en el móvil, es gratis durante 14 días y después cuesta $3.99, pago único.</p>
+<p class="more"><a href="#phone">Configurar las notificaciones en el móvil</a> <a href="#install">Otras formas de instalar</a></p>
+</div>
+<div class="phone"><div class="screen"><div class="push"><b>Necesita tu permiso: Arreglar el inicio de sesión</b><time>ahora</time><span>Claude needs your permission</span></div><div class="push"><b>Claude Code: 90% de la ventana de 5 h usado</b><time>hace 12 min</time><span>Esta ventana dura hasta las 18:10 (quedan 42 min). Considera dejar el trabajo pesado para después del reinicio.</span></div></div><small>Ejemplo de notificaciones en el móvil (nombre de sesión y cifras ficticios)</small></div></div>
+<!-- /hero -->
 <div class="bar" aria-label="Ejemplos de la barra de menús">
 <div class="chip">C 65%・3:10&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code, Codex, Gemini CLI y Copilot CLI, uno junto a otro</small></div>
 <div class="chip">C límite・0:30&nbsp;&nbsp;X 64%<small>En el límite · se reinicia en 30 min</small></div>
 </div>
 <figure><img src="../img/detail-benchmark-en.png" alt="Ventana de detalles con la ventana de 5 horas, 65 % hacia el límite, el total de hoy y el uso de Codex"><figcaption>Ventana de detalles · registros de ejemplo (las cifras son inventadas)</figcaption></figure>
+</section><!-- phone -->
+<section id="phone">
+<h2>Configurar las notificaciones en el móvil</h2>
+<p>AgentMeter usa ntfy, una app de notificaciones gratuita. No necesitas una cuenta de ntfy.</p>
+<div class="setup"><ol><li><h3>Suscríbete en el móvil</h3><p>Instala la app <a href="https://ntfy.sh/">ntfy</a> y toca «+». Escribe un nombre de tema propio en <strong>el campo de arriba</strong> y toca Subscribe. Deja «Use another server» desactivado.</p></li><li><h3>Escribe el mismo tema en AgentMeter</h3><p>Abre «Ajustes…» en el menú, escribe <code>https://ntfy.sh/tu-tema</code> en «Enviar también al móvil (ntfy)» y haz clic en «Enviar una prueba». Si llega al móvil, ya está listo.</p></li><li><h3>Activa los avisos de permiso</h3><p>Justo encima, marca «Avisar al instante cuando Claude Code necesite permiso o una respuesta». Se añade un hook a los ajustes de Claude Code y tus otros hooks no cambian.</p></li></ol>
+<div class="ntfy" aria-hidden="true"><div class="top"><span>Cancel</span><b>Add subscription</b><span>Subscribe</span></div>
+<p class="field">Nombre del tema (p. ej., agentmeter- y una cadena aleatoria larga)</p><p class="row"><span>Use another server</span><em>desactivado</em><i></i></p></div></div>
+<ul class="note"><li>Cualquiera que conozca el nombre del tema puede leer tus notificaciones. Elige uno largo y difícil de adivinar.</li><li>Si respondes en pocos segundos, no se envía ninguna notificación (unos 6 segundos, medido con Claude Code 2.1.358). No te molesta mientras estás en tu mesa y te llega cuando no estás.</li><li>Los avisos de permiso son para Claude Code. Solo se envían el título y el texto de la notificación, nunca tus registros.</li></ul>
 </section>
+<!-- /phone -->
 
 <section id="features">
 <h2>Funciones</h2>
@@ -165,4 +182,5 @@ brew install --cask agentmeter</code></pre>
 <p>Small Lamp Software · <a href="../privacy.html#en">Privacidad</a></p>
 <p>Claude y Claude Code (Anthropic), Codex (OpenAI), Gemini (Google), GitHub Copilot (GitHub / Microsoft) y OpenCode son marcas de sus respectivos propietarios. AgentMeter es una app no oficial de un desarrollador independiente y no está afiliada a ninguna de estas empresas ni proyectos. Las insignias de las herramientas son nuestras propias letras, no sus logotipos. Las capturas de pantalla usan registros de ejemplo inventados.</p>
 </footer>
+<script defer src="../site.js"></script>
 </html>
