@@ -13,6 +13,7 @@
   send('view');
   if (!inside) send('visit');
   document.addEventListener('click', function (ev) {
+    if (ev.target.closest && ev.target.closest('button[data-copy]')) return send('copy');
     var a = ev.target.closest && ev.target.closest('a');
     if (!a) return;
     if (a.hostname === 'buy.stripe.com') send('buy');

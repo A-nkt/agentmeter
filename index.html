@@ -34,14 +34,31 @@
 <header><strong>AgentMeter</strong><nav><a href="#features">できること</a><a href="#install">インストール</a><a href="#compare">比較</a><a href="#privacy">プライバシー</a><a href="#faq">よくある質問</a><a href="#price">価格</a><!-- langs --><details class="langs"><summary aria-label="Language">🌐</summary><ul><li><a href="en/" lang="en">English</a></li><li><a href="./" lang="ja" aria-current="page">日本語</a></li><li><a href="zh-Hans/" lang="zh-Hans">简体中文</a></li><li><a href="zh-Hant/" lang="zh-Hant">繁體中文</a></li><li><a href="ko/" lang="ko">한국어</a></li><li><a href="de/" lang="de">Deutsch</a></li><li><a href="fr/" lang="fr">Français</a></li><li><a href="es/" lang="es">Español</a></li><li><a href="pt-BR/" lang="pt-BR">Português (Brasil)</a></li><li><a href="it/" lang="it">Italiano</a></li><li><a href="nl/" lang="nl">Nederlands</a></li><li><a href="pl/" lang="pl">Polski</a></li><li><a href="ru/" lang="ru">Русский</a></li><li><a href="uk/" lang="uk">Українська</a></li><li><a href="tr/" lang="tr">Türkçe</a></li><li><a href="vi/" lang="vi">Tiếng Việt</a></li><li><a href="id/" lang="id">Bahasa Indonesia</a></li></ul></details><!-- /langs --></nav></header>
 <main>
 <section>
-<h1>AIの利用枠、あとどれだけ？<br>Macのメニューバーで。</h1>
-<p class="lead">Claude Code、Codex、Gemini CLI、GitHub Copilot CLI、OpenCode。使っているコーディングエージェントの残りと回復の時刻を、メニューバーに並べて表示します。止まる前に作業を切り替えられます。Pro では、何が枠を食ったかを作業ごとにレポートにします。Claude Code と Codex を一日中使う人のために。読むのはこの Mac のログだけで、ログインもキーチェーンへのアクセスもいりません。</p>
+<!-- hero -->
+<div class="hero"><div>
+<h1>許可待ちも、上限も。<br>離席中もスマホに届く。</h1>
+<p class="lead">Claude Code が許可を待って止まったら、Mac とスマホに知らせます。Claude Code・Codex・Gemini CLI・GitHub Copilot CLI・OpenCode の使用量と回復の時刻は、いつもメニューバーに。読むのはこの Mac のログだけ。ログインもキーチェーンへのアクセスもいりません。</p>
+<div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="コピーしました">コピー</button></div>
+<p class="note">ターミナルに貼って実行します。macOS 13 以降。メーターはずっと無料。スマホ通知などの Pro は14日間試せて、その後は買い切り600円です。</p>
+<p><a href="#phone">スマホ通知の設定</a>　<a href="#install">ほかの入れ方</a></p>
+</div>
+<div class="phone"><div class="screen"><div class="push"><b>許可を待っています: ログイン画面の修正</b><time>今</time><span>Claude needs your permission</span></div><div class="push"><b>Claude Code: 5時間枠の 90% を使いました</b><time>12分前</time><span>この5時間枠は 18:10 まで（あと 0:42）。</span></div></div><small>スマホに届く通知の例（作業名と数値は架空です）</small></div></div>
+<!-- /hero -->
 <div class="bar" aria-label="メニューバーの表示例">
 <div class="chip">C 65%・3:15&nbsp;&nbsp;X 42%&nbsp;&nbsp;G 31%&nbsp;&nbsp;P 18%<small>Claude Code・Codex・Gemini CLI・Copilot CLI を並べて</small></div>
 <div class="chip">C 上限・0:33&nbsp;&nbsp;X 64%<small>上限中・回復まで33分</small></div>
 </div>
 <figure><img src="img/detail-benchmark.png" alt="5時間枠、上限の目安65%、今日の合計、Codex の使用率を並べた詳細画面"><figcaption>詳細画面 · 見本のログによる表示例（数値は架空です）</figcaption></figure>
+</section><!-- phone -->
+<section id="phone">
+<h2>スマホ通知の設定</h2>
+<p>無料の通知アプリ ntfy を使います。ntfy の登録は不要です。</p>
+<div class="setup"><ol><li><h3>スマホで購読する</h3><p>スマホに <a href="https://ntfy.sh/">ntfy</a> アプリを入れ、「＋」を押します。<strong>いちばん上の欄</strong>に、自分で決めたトピック名を入れて Subscribe を押します。「Use another server」はオフのままにします。</p></li><li><h3>AgentMeter に同じトピックを入れる</h3><p>メニューの「設定…」を開き、「スマホにも送る（ntfy）」に <code>https://ntfy.sh/トピック名</code> を入れて「試しに送る」を押します。スマホに届けば成功です。</p></li><li><h3>許可待ちの通知をオンにする</h3><p>すぐ上の「許可の確認・入力待ちをすぐ知らせる」にチェックを入れます。Claude Code の設定に hook を1つ足します。ほかの hook はそのまま残ります。</p></li></ol>
+<div class="ntfy" aria-hidden="true"><div class="top"><span>Cancel</span><b>Add subscription</b><span>Subscribe</span></div>
+<p class="field">トピック名（例: agentmeter-と長いランダムな文字）</p><p class="row"><span>Use another server</span><em>オフのまま</em><i></i></p></div></div>
+<ul class="note"><li>トピック名を知っている人は、誰でも通知を読めます。推測されにくい長い名前にしてください。</li><li>許可の確認に数秒以内に答えたときは、通知は出ません（Claude Code 2.1.358 での実測は約6秒）。席にいる間は鳴りにくく、離れているときに届きます。</li><li>許可待ちの通知は Claude Code が対象です。送るのは通知の題と本文だけで、ログは送りません。</li></ul>
 </section>
+<!-- /phone -->
 
 <section id="features">
 <h2>できること</h2>
@@ -165,4 +182,5 @@ brew install --cask agentmeter</code></pre>
 <p>Small Lamp Software ・ <a href="privacy.html">プライバシーポリシー</a> ・ <a href="legal.html">特定商取引法に基づく表記</a></p>
 <p>Claude・Claude Code（Anthropic）、Codex（OpenAI）、Gemini（Google）、GitHub Copilot（GitHub / Microsoft）、OpenCode は、それぞれの所有者の商標です。AgentMeter は個人の開発者による非公式のアプリで、これらの会社やプロジェクトとは提携していません。ツールのバッジは独自の文字で、各社のロゴではありません。画面の数値は見本のログによる架空のものです。</p>
 </footer>
+<script defer src="site.js"></script>
 </html>

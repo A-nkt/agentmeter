@@ -48,3 +48,26 @@ details.langs li a{display:block;padding:5px 14px;margin:0;white-space:nowrap}
 details.langs li a[aria-current]{font-weight:700}
 a.buy{display:inline-block;margin-top:8px;padding:12px 28px;border-radius:10px;background:#2f5d46;color:#fff;font-weight:700;text-decoration:none}
 a.buy:hover{background:#244a37}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(30px,4.2vw,46px)}
+.get{display:flex;margin:24px 0 8px;background:#2b2b2b;border-radius:10px;overflow:hidden}
+.get code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;background:none;color:#fff;padding:14px 16px;border-radius:0;font-size:14px}
+.get button{border:0;padding:0 20px;background:#2f5d46;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.get button:hover{background:#244a37}
+.phone{text-align:center}
+.phone small{display:block;margin-top:10px;font-size:13px;color:#4b6159}
+.screen{max-width:300px;margin:auto;padding:64px 12px 90px;border:8px solid #1d332d;border-radius:38px;background:#dce9df;text-align:left}
+.push{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-bottom:10px;padding:12px 14px;border-radius:16px;background:#fff;font-size:13px;line-height:1.5}
+.push time{color:#4b6159;font-size:12px;white-space:nowrap}
+.push span{grid-column:1/-1}
+.setup{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start}
+.setup ol{margin:0;padding-left:1.4em}
+.setup li p{margin:0 0 18px}
+.ntfy{padding:16px;border:1px solid #d5e1d9;border-radius:20px;background:#eef1f0;font-size:13px}
+.ntfy .top{display:flex;justify-content:space-between}
+.ntfy p{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#fff}
+.ntfy .field{outline:2px solid #2f5d46}
+.ntfy .row{display:flex;align-items:center;gap:8px}
+.ntfy .row em{margin-left:auto;color:#4b6159;font-style:normal;font-size:12px}
+.ntfy .row i{width:38px;height:22px;border-radius:11px;background:radial-gradient(circle at 11px 11px,#fff 9px,#c3ccc7 9.5px)}
+@media(max-width:760px){.hero,.setup{grid-template-columns:minmax(0,1fr)}}
