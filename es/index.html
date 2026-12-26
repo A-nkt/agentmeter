@@ -36,8 +36,8 @@
 <section>
 <!-- hero -->
 <div class="hero"><div>
-<h1>¿Espera tu permiso? ¿Cerca del límite?<br>Tu móvil te avisa.</h1>
-<p class="lead">Cuando Claude Code se detiene para pedir permiso, AgentMeter avisa a tu Mac y a tu móvil. El uso y la hora de reinicio de Claude Code, Codex, Gemini CLI, GitHub Copilot CLI y OpenCode están siempre en la barra de menús. Solo lee los registros de tu Mac: sin iniciar sesión y sin acceder al llavero.</p>
+<h1>Límites, reinicios y permisos.<br>Todo en tu móvil.</h1>
+<p class="lead">AgentMeter avisa a tu Mac y a tu móvil cuando Claude Code o Codex se acerca a un límite o se reinicia, y cuando Claude Code se detiene para pedir permiso. El uso y la hora de reinicio de Claude Code, Codex, Gemini CLI, GitHub Copilot CLI y OpenCode están siempre en la barra de menús. Solo lee los registros de tu Mac: sin iniciar sesión y sin acceder al llavero.</p>
 <div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Copiado">Copiar</button></div>
 <p class="note">Pégalo en Terminal. macOS 13 o posterior. El medidor es gratis para siempre. Pro, que incluye las notificaciones en el móvil, es gratis durante 14 días y después cuesta $3.99, pago único.</p>
 <p class="more"><a href="#phone">Configurar las notificaciones en el móvil</a> <a href="#install">Otras formas de instalar</a></p>
@@ -141,6 +141,10 @@ brew install --cask agentmeter</code></pre>
 <section id="faq">
 <h2>Preguntas frecuentes</h2>
 <dl>
+<!-- official -->
+<dt>¿En qué se diferencia de las notificaciones móviles de Claude Code?</dt>
+<dd>Con <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a>, Claude Code puede enviar las solicitudes de permiso a la app móvil de Claude y puedes responder desde el móvil. Si con eso te basta, usa la función oficial. AgentMeter es para los demás casos: usas una clave de API o Amazon Bedrock, tu organización no ha activado Remote Control, no quieres que las transcripciones se guarden en los servidores de Anthropic mientras estás conectado, o quieres recibir en un solo lugar los límites y reinicios de Claude Code y Codex (a diciembre de 2026).</dd>
+<!-- /official -->
 <dt>¿Qué herramientas son compatibles?</dt>
 <dd>Claude Code, Codex, Gemini CLI, GitHub Copilot CLI y OpenCode, las que uses en el mismo Mac. Puedes elegir cuáles mostrar en Ajustes.</dd>
 <dt>¿El «%» de Claude Code es oficial?</dt>

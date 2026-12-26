@@ -36,8 +36,8 @@
 <section>
 <!-- hero -->
 <div class="hero"><div>
-<h1>Menunggu izin? Hampir mencapai batas?<br>Ponsel Anda memberi tahu.</h1>
-<p class="lead">Saat Claude Code berhenti untuk meminta izin, AgentMeter memberi tahu Mac dan ponsel Anda. Pemakaian dan waktu reset Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, dan OpenCode selalu ada di bar menu. Aplikasi hanya membaca log di Mac Anda: tanpa login, tanpa akses Rantai Kunci.</p>
+<h1>Batas, reset, permintaan izin.<br>Semua di ponsel Anda.</h1>
+<p class="lead">AgentMeter memberi tahu Mac dan ponsel Anda saat Claude Code atau Codex mendekati batas atau direset, dan saat Claude Code berhenti untuk meminta izin. Pemakaian dan waktu reset Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, dan OpenCode selalu ada di bar menu. Aplikasi hanya membaca log di Mac Anda: tanpa login, tanpa akses Rantai Kunci.</p>
 <div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Tersalin">Salin</button></div>
 <p class="note">Tempel di Terminal. macOS 13 atau lebih baru. Meter gratis selamanya. Pro, termasuk notifikasi di ponsel, gratis selama 14 hari, lalu $3.99 sekali bayar.</p>
 <p class="more"><a href="#phone">Atur notifikasi ponsel</a> <a href="#install">Cara instalasi lain</a></p>
@@ -141,6 +141,10 @@ brew install --cask agentmeter</code></pre>
 <section id="faq">
 <h2>FAQ</h2>
 <dl>
+<!-- official -->
+<dt>Apa bedanya dengan notifikasi ponsel bawaan Claude Code?</dt>
+<dd>Dengan <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a>, Claude Code dapat mengirim permintaan izin ke aplikasi seluler Claude, dan Anda dapat menjawabnya dari ponsel. Jika itu sudah cukup, gunakan fitur resminya. AgentMeter cocok untuk kasus lain: Anda memakai kunci API atau Amazon Bedrock, organisasi Anda belum mengaktifkan Remote Control, Anda tidak ingin transkrip sesi disimpan di server Anthropic selama terhubung, atau Anda ingin menerima batas dan reset Claude Code dan Codex di satu tempat (per Desember 2026).</dd>
+<!-- /official -->
 <dt>Alat apa saja yang didukung?</dt>
 <dd>Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, dan OpenCode — mana pun yang Anda pakai di Mac yang sama. Anda bisa memilih mana yang ditampilkan di Pengaturan.</dd>
 <dt>Apakah “%” Claude Code itu resmi?</dt>

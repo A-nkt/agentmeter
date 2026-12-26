@@ -11,8 +11,8 @@
    "test": "試しに送る"
   },
   "text": {
-   "h1": "許可待ちも、上限も。<br>離席中もスマホに届く。",
-   "lead": "Claude Code が許可を待って止まったら、Mac とスマホに知らせます。Claude Code・Codex・Gemini CLI・GitHub Copilot CLI・OpenCode の使用量と回復の時刻は、いつもメニューバーに。読むのはこの Mac のログだけ。ログインもキーチェーンへのアクセスもいりません。",
+   "h1": "上限、回復、許可待ち。<br>まとめてスマホに届く。",
+   "lead": "Claude Code と Codex の上限が近いとき・回復したとき、Claude Code が許可を待って止まったときに、Mac とスマホに知らせます。Claude Code・Codex・Gemini CLI・GitHub Copilot CLI・OpenCode の使用量と回復の時刻は、いつもメニューバーに。読むのはこの Mac のログだけ。ログインもキーチェーンへのアクセスもいりません。",
    "copy": "コピー",
    "copied": "コピーしました",
    "terms": "ターミナルに貼って実行します。macOS 13 以降。メーターはずっと無料。スマホ通知などの Pro は14日間試せて、その後は買い切り600円です。",
@@ -33,7 +33,9 @@
    "off": "オフのまま",
    "n1": "トピック名を知っている人は、誰でも通知を読めます。推測されにくい長い名前にしてください。",
    "n2": "許可の確認に数秒以内に答えたときは、通知は出ません（Claude Code 2.1.358 での実測は約6秒）。席にいる間は鳴りにくく、離れているときに届きます。",
-   "n3": "許可待ちの通知は Claude Code が対象です。送るのは通知の題と本文だけで、ログは送りません。"
+   "n3": "許可待ちの通知は Claude Code が対象です。送るのは通知の題と本文だけで、ログは送りません。",
+   "faq_q": "Claude Code 公式のスマホ通知との違いは？",
+   "faq_a": "Claude Code の <a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a> を使うと、許可の確認を Claude のスマホアプリに通知でき、スマホから答えることもできます。それで足りるなら、公式の機能をおすすめします。AgentMeter が向いているのは、API キーや Amazon Bedrock で使っている、組織で Remote Control が有効になっていない、接続中の会話の記録を Anthropic のサーバーに保存したくない、Claude Code と Codex の上限と回復もまとめて受け取りたい、という場合です（2026年12月時点）。"
   }
  },
  "en": {
@@ -48,8 +50,8 @@
    "test": "Send a test"
   },
   "text": {
-   "h1": "Waiting for permission? Near a limit?<br>Your phone will tell you.",
-   "lead": "When Claude Code stops to ask for permission, AgentMeter notifies your Mac and your phone. Usage and reset times for Claude Code, Codex, Gemini CLI, GitHub Copilot CLI and OpenCode stay in your menu bar. It reads only the logs on your Mac: no sign-in, no Keychain access.",
+   "h1": "Limits, resets, permission prompts.<br>All on your phone.",
+   "lead": "AgentMeter notifies your Mac and your phone when Claude Code or Codex nears a limit or resets, and when Claude Code stops to ask for permission. Usage and reset times for Claude Code, Codex, Gemini CLI, GitHub Copilot CLI and OpenCode stay in your menu bar. It reads only the logs on your Mac: no sign-in, no Keychain access.",
    "copy": "Copy",
    "copied": "Copied",
    "terms": "Paste it into Terminal. macOS 13 or later. The meter is free forever. Pro, which includes phone notifications, is free for 14 days, then $3.99 one-time.",
@@ -70,7 +72,10 @@
    "off": "leave off",
    "n1": "Anyone who knows the topic name can read your notifications, so make it long and hard to guess.",
    "n2": "If you answer a prompt within a few seconds, no notification is sent (about 6 seconds, measured with Claude Code 2.1.358). It stays quiet while you are at your desk and reaches you when you are away.",
-   "n3": "Permission alerts are for Claude Code. Only the notification title and text are sent, never your logs."
+   "n3": "Permission alerts are for Claude Code. Only the notification title and text are sent, never your logs.",
+   "faq_q": "How is this different from Claude Code’s own phone notifications?",
+   "faq_a": "With <a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a>, Claude Code can push permission prompts to the Claude mobile app, and you can answer them from your phone. If that covers you, use it. AgentMeter is for when it does not: you use an API key or Amazon Bedrock, your organization has not enabled Remote Control, you do not want session transcripts stored on Anthropic’s servers while connected, or you want Claude Code and Codex limits and resets in the same place (as of December 2026).",
+   "guide": "<a href=\"claude-code-phone-notifications/\">Compare 3 ways to get Claude Code prompts on your phone</a>, including the official one"
   }
  },
  "zh-Hans": {
@@ -85,8 +90,8 @@
    "test": "发送测试"
   },
   "text": {
-   "h1": "等待许可？快到上限？<br>离开座位，手机也会通知。",
-   "lead": "Claude Code 停下来请求许可时，AgentMeter 会通知你的 Mac 和手机。Claude Code、Codex、Gemini CLI、GitHub Copilot CLI 和 OpenCode 的用量与重置时间始终显示在菜单栏。只读取这台 Mac 上的日志，无需登录，也不访问钥匙串。",
+   "h1": "上限、重置、许可请求，<br>统统发到手机。",
+   "lead": "Claude Code 或 Codex 接近上限、额度重置，以及 Claude Code 停下来请求许可时，AgentMeter 会通知你的 Mac 和手机。Claude Code、Codex、Gemini CLI、GitHub Copilot CLI 和 OpenCode 的用量与重置时间始终显示在菜单栏。只读取这台 Mac 上的日志，无需登录，也不访问钥匙串。",
    "copy": "复制",
    "copied": "已复制",
    "terms": "粘贴到终端运行。需要 macOS 13 或更高版本。计量器永久免费。包含手机通知的 Pro 可免费试用 14 天，之后一次性 $3.99。",
@@ -107,7 +112,9 @@
    "off": "保持关闭",
    "n1": "知道主题名的人都能看到你的通知，请使用不易猜到的长名称。",
    "n2": "如果在几秒内回应许可请求，则不会发送通知（在 Claude Code 2.1.358 上实测约 6 秒）。你在座位上时很少打扰，离开时才会送达。",
-   "n3": "许可通知仅适用于 Claude Code。只发送通知的标题和正文，绝不发送日志。"
+   "n3": "许可通知仅适用于 Claude Code。只发送通知的标题和正文，绝不发送日志。",
+   "faq_q": "与 Claude Code 官方的手机通知有什么不同？",
+   "faq_a": "使用 <a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a> 时，Claude Code 可以把许可请求推送到 Claude 手机应用，并可直接在手机上回应。如果这已满足需要，建议使用官方功能。AgentMeter 适合以下情况：使用 API 密钥或 Amazon Bedrock；组织未启用 Remote Control；不希望连接期间的会话记录保存在 Anthropic 的服务器上；或想在同一处接收 Claude Code 和 Codex 的上限与重置通知（截至 2026 年 12 月）。"
   }
  },
  "zh-Hant": {
@@ -122,8 +129,8 @@
    "test": "傳送測試"
   },
   "text": {
-   "h1": "等待許可？快到上限？<br>離開座位，手機也會通知。",
-   "lead": "Claude Code 停下來請求許可時，AgentMeter 會通知你的 Mac 和手機。Claude Code、Codex、Gemini CLI、GitHub Copilot CLI 和 OpenCode 的用量與重置時間一直顯示在選單列。只讀取這台 Mac 上的記錄，不需登入，也不會存取鑰匙圈。",
+   "h1": "上限、重置、許可請求，<br>全都傳到手機。",
+   "lead": "Claude Code 或 Codex 接近上限、額度重置，以及 Claude Code 停下來請求許可時，AgentMeter 會通知你的 Mac 和手機。Claude Code、Codex、Gemini CLI、GitHub Copilot CLI 和 OpenCode 的用量與重置時間一直顯示在選單列。只讀取這台 Mac 上的記錄，不需登入，也不會存取鑰匙圈。",
    "copy": "拷貝",
    "copied": "已拷貝",
    "terms": "貼到終端機執行。需要 macOS 13 或以上版本。計量器永久免費。包含手機通知的 Pro 可免費試用 14 天，之後一次性 $3.99。",
@@ -144,7 +151,9 @@
    "off": "保持關閉",
    "n1": "知道主題名稱的人都能看到你的通知，請使用不易猜到的長名稱。",
    "n2": "如果在幾秒內回應許可請求，就不會傳送通知（在 Claude Code 2.1.358 實測約 6 秒）。你在座位上時很少打擾，離開時才會送達。",
-   "n3": "許可通知僅適用於 Claude Code。只會傳送通知的標題與內文，絕不傳送記錄。"
+   "n3": "許可通知僅適用於 Claude Code。只會傳送通知的標題與內文，絕不傳送記錄。",
+   "faq_q": "與 Claude Code 官方的手機通知有什麼不同？",
+   "faq_a": "使用 <a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a> 時，Claude Code 可以把許可請求推送到 Claude 手機 App，並可直接在手機上回應。如果這已符合需求，建議使用官方功能。AgentMeter 適合以下情況：使用 API 金鑰或 Amazon Bedrock；組織未啟用 Remote Control；不希望連線期間的工作階段記錄保存在 Anthropic 的伺服器上；或想在同一處收到 Claude Code 和 Codex 的上限與重置通知（截至 2026 年 12 月）。"
   }
  },
  "ko": {
@@ -159,8 +168,8 @@
    "test": "테스트 보내기"
   },
   "text": {
-   "h1": "허가 대기도, 한도도.<br>자리를 비워도 휴대폰으로.",
-   "lead": "Claude Code가 허가를 기다리며 멈추면 Mac과 휴대폰으로 알려 드립니다. Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode의 사용량과 초기화 시각은 언제나 메뉴 막대에 표시됩니다. 이 Mac의 로그만 읽으며, 로그인도 키체인 접근도 필요 없습니다.",
+   "h1": "한도, 초기화, 허가 요청까지.<br>모두 휴대폰으로.",
+   "lead": "Claude Code나 Codex가 한도에 가까워지거나 초기화될 때, 그리고 Claude Code가 허가를 기다리며 멈출 때 Mac과 휴대폰으로 알려 드립니다. Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, OpenCode의 사용량과 초기화 시각은 언제나 메뉴 막대에 표시됩니다. 이 Mac의 로그만 읽으며, 로그인도 키체인 접근도 필요 없습니다.",
    "copy": "복사",
    "copied": "복사됨",
    "terms": "터미널에 붙여 넣어 실행하세요. macOS 13 이상. 미터는 계속 무료입니다. 휴대폰 알림이 포함된 Pro는 14일 무료 체험 후 한 번 결제 $3.99입니다.",
@@ -181,7 +190,9 @@
    "off": "끈 상태 유지",
    "n1": "토픽 이름을 아는 사람은 누구나 알림을 읽을 수 있습니다. 추측하기 어려운 긴 이름을 사용하세요.",
    "n2": "허가 요청에 몇 초 안에 응답하면 알림이 전송되지 않습니다(Claude Code 2.1.358에서 측정한 값은 약 6초). 자리에 있을 때는 조용하고, 자리를 비웠을 때 도착합니다.",
-   "n3": "허가 대기 알림은 Claude Code용입니다. 알림의 제목과 본문만 전송하며 로그는 전송하지 않습니다."
+   "n3": "허가 대기 알림은 Claude Code용입니다. 알림의 제목과 본문만 전송하며 로그는 전송하지 않습니다.",
+   "faq_q": "Claude Code 공식 휴대폰 알림과 무엇이 다른가요?",
+   "faq_a": "<a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a>을 사용하면 Claude Code가 허가 요청을 Claude 모바일 앱으로 보내고, 휴대폰에서 바로 응답할 수 있습니다. 그것으로 충분하다면 공식 기능을 권합니다. AgentMeter는 API 키나 Amazon Bedrock을 사용하는 경우, 조직에서 Remote Control을 켜지 않은 경우, 연결 중의 세션 기록을 Anthropic 서버에 저장하고 싶지 않은 경우, Claude Code와 Codex의 한도와 초기화 알림을 한곳에서 받고 싶은 경우에 적합합니다(2026년 12월 기준)."
   }
  },
  "de": {
@@ -196,8 +207,8 @@
    "test": "Test senden"
   },
   "text": {
-   "h1": "Erlaubnis nötig? Limit fast erreicht?<br>Ihr Handy sagt Bescheid.",
-   "lead": "Wenn Claude Code anhält und um Erlaubnis bittet, benachrichtigt AgentMeter Ihren Mac und Ihr Handy. Verbrauch und Reset-Zeiten von Claude Code, Codex, Gemini CLI, GitHub Copilot CLI und OpenCode stehen immer in der Menüleiste. Gelesen werden nur die Logs auf Ihrem Mac: keine Anmeldung, kein Zugriff auf den Schlüsselbund.",
+   "h1": "Limits, Resets, Erlaubnisanfragen.<br>Alles auf Ihrem Handy.",
+   "lead": "AgentMeter benachrichtigt Ihren Mac und Ihr Handy, wenn Claude Code oder Codex sich einem Limit nähert oder zurückgesetzt wird und wenn Claude Code anhält und um Erlaubnis bittet. Verbrauch und Reset-Zeiten von Claude Code, Codex, Gemini CLI, GitHub Copilot CLI und OpenCode stehen immer in der Menüleiste. Gelesen werden nur die Logs auf Ihrem Mac: keine Anmeldung, kein Zugriff auf den Schlüsselbund.",
    "copy": "Kopieren",
    "copied": "Kopiert",
    "terms": "Im Terminal einfügen und ausführen. Ab macOS 13. Die Anzeige bleibt kostenlos. Pro mit Handy-Benachrichtigungen ist 14 Tage kostenlos, danach einmalig $3.99.",
@@ -218,7 +229,9 @@
    "off": "aus lassen",
    "n1": "Wer den Topic-Namen kennt, kann Ihre Benachrichtigungen lesen. Wählen Sie ihn lang und schwer zu erraten.",
    "n2": "Wenn Sie innerhalb weniger Sekunden antworten, wird nichts gesendet (gemessen mit Claude Code 2.1.358: etwa 6 Sekunden). Am Schreibtisch bleibt es ruhig, unterwegs erreicht Sie die Nachricht.",
-   "n3": "Hinweise auf Erlaubnisanfragen gibt es für Claude Code. Gesendet werden nur Titel und Text der Benachrichtigung, nie Ihre Logs."
+   "n3": "Hinweise auf Erlaubnisanfragen gibt es für Claude Code. Gesendet werden nur Titel und Text der Benachrichtigung, nie Ihre Logs.",
+   "faq_q": "Was ist anders als bei den eigenen Handy-Benachrichtigungen von Claude Code?",
+   "faq_a": "Mit <a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a> kann Claude Code Erlaubnisanfragen an die Claude-App senden, und Sie können direkt am Handy antworten. Wenn Ihnen das reicht, nutzen Sie die offizielle Funktion. AgentMeter ist für die anderen Fälle gedacht: Sie nutzen einen API-Schlüssel oder Amazon Bedrock, Ihre Organisation hat Remote Control nicht aktiviert, Sie möchten nicht, dass Sitzungsprotokolle während der Verbindung auf den Servern von Anthropic gespeichert werden, oder Sie möchten Limits und Resets von Claude Code und Codex an einem Ort (Stand: Dezember 2026)."
   }
  },
  "fr": {
@@ -233,8 +246,8 @@
    "test": "Envoyer un test"
   },
   "text": {
-   "h1": "Autorisation à donner ? Limite proche ?<br>Votre téléphone vous prévient.",
-   "lead": "Quand Claude Code s’arrête pour demander une autorisation, AgentMeter prévient votre Mac et votre téléphone. L’utilisation et les heures de réinitialisation de Claude Code, Codex, Gemini CLI, GitHub Copilot CLI et OpenCode restent dans la barre des menus. Seuls les journaux de votre Mac sont lus : aucune connexion à un compte, aucun accès au trousseau.",
+   "h1": "Limites, réinitialisations, autorisations.<br>Tout sur votre téléphone.",
+   "lead": "AgentMeter prévient votre Mac et votre téléphone quand Claude Code ou Codex approche d’une limite ou se réinitialise, et quand Claude Code s’arrête pour demander une autorisation. L’utilisation et les heures de réinitialisation de Claude Code, Codex, Gemini CLI, GitHub Copilot CLI et OpenCode restent dans la barre des menus. Seuls les journaux de votre Mac sont lus : aucune connexion à un compte, aucun accès au trousseau.",
    "copy": "Copier",
    "copied": "Copié",
    "terms": "À coller dans le Terminal. macOS 13 ou version ultérieure. La jauge reste gratuite. Pro, qui inclut les notifications sur téléphone, est gratuit pendant 14 jours, puis $3.99 en paiement unique.",
@@ -255,7 +268,9 @@
    "off": "laisser désactivé",
    "n1": "Toute personne qui connaît le nom du sujet peut lire vos notifications : choisissez-le long et difficile à deviner.",
    "n2": "Si vous répondez en quelques secondes, aucune notification n’est envoyée (environ 6 secondes, mesuré avec Claude Code 2.1.358). L’app reste discrète quand vous êtes à votre bureau et vous joint quand vous êtes absent.",
-   "n3": "Les alertes d’autorisation concernent Claude Code. Seuls le titre et le texte de la notification sont envoyés, jamais vos journaux."
+   "n3": "Les alertes d’autorisation concernent Claude Code. Seuls le titre et le texte de la notification sont envoyés, jamais vos journaux.",
+   "faq_q": "Quelle différence avec les notifications sur téléphone de Claude Code ?",
+   "faq_a": "Avec <a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a>, Claude Code peut envoyer les demandes d’autorisation à l’application mobile Claude, et vous pouvez y répondre depuis le téléphone. Si cela vous suffit, utilisez la fonction officielle. AgentMeter s’adresse aux autres cas : vous utilisez une clé API ou Amazon Bedrock, votre organisation n’a pas activé Remote Control, vous ne voulez pas que les transcriptions soient stockées sur les serveurs d’Anthropic pendant la connexion, ou vous voulez recevoir au même endroit les limites et réinitialisations de Claude Code et de Codex (décembre 2026)."
   }
  },
  "es": {
@@ -270,8 +285,8 @@
    "test": "Enviar una prueba"
   },
   "text": {
-   "h1": "¿Espera tu permiso? ¿Cerca del límite?<br>Tu móvil te avisa.",
-   "lead": "Cuando Claude Code se detiene para pedir permiso, AgentMeter avisa a tu Mac y a tu móvil. El uso y la hora de reinicio de Claude Code, Codex, Gemini CLI, GitHub Copilot CLI y OpenCode están siempre en la barra de menús. Solo lee los registros de tu Mac: sin iniciar sesión y sin acceder al llavero.",
+   "h1": "Límites, reinicios y permisos.<br>Todo en tu móvil.",
+   "lead": "AgentMeter avisa a tu Mac y a tu móvil cuando Claude Code o Codex se acerca a un límite o se reinicia, y cuando Claude Code se detiene para pedir permiso. El uso y la hora de reinicio de Claude Code, Codex, Gemini CLI, GitHub Copilot CLI y OpenCode están siempre en la barra de menús. Solo lee los registros de tu Mac: sin iniciar sesión y sin acceder al llavero.",
    "copy": "Copiar",
    "copied": "Copiado",
    "terms": "Pégalo en Terminal. macOS 13 o posterior. El medidor es gratis para siempre. Pro, que incluye las notificaciones en el móvil, es gratis durante 14 días y después cuesta $3.99, pago único.",
@@ -292,7 +307,9 @@
    "off": "desactivado",
    "n1": "Cualquiera que conozca el nombre del tema puede leer tus notificaciones. Elige uno largo y difícil de adivinar.",
    "n2": "Si respondes en pocos segundos, no se envía ninguna notificación (unos 6 segundos, medido con Claude Code 2.1.358). No te molesta mientras estás en tu mesa y te llega cuando no estás.",
-   "n3": "Los avisos de permiso son para Claude Code. Solo se envían el título y el texto de la notificación, nunca tus registros."
+   "n3": "Los avisos de permiso son para Claude Code. Solo se envían el título y el texto de la notificación, nunca tus registros.",
+   "faq_q": "¿En qué se diferencia de las notificaciones móviles de Claude Code?",
+   "faq_a": "Con <a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a>, Claude Code puede enviar las solicitudes de permiso a la app móvil de Claude y puedes responder desde el móvil. Si con eso te basta, usa la función oficial. AgentMeter es para los demás casos: usas una clave de API o Amazon Bedrock, tu organización no ha activado Remote Control, no quieres que las transcripciones se guarden en los servidores de Anthropic mientras estás conectado, o quieres recibir en un solo lugar los límites y reinicios de Claude Code y Codex (a diciembre de 2026)."
   }
  },
  "pt-BR": {
@@ -307,8 +324,8 @@
    "test": "Enviar um teste"
   },
   "text": {
-   "h1": "Esperando sua permissão? Perto do limite?<br>Seu celular avisa.",
-   "lead": "Quando o Claude Code para e pede permissão, o AgentMeter avisa no Mac e no celular. O uso e o horário de redefinição do Claude Code, Codex, Gemini CLI, GitHub Copilot CLI e OpenCode ficam sempre na barra de menus. Ele lê apenas os logs do seu Mac: sem login e sem acesso às Chaves.",
+   "h1": "Limites, redefinições e permissões.<br>Tudo no seu celular.",
+   "lead": "O AgentMeter avisa no Mac e no celular quando o Claude Code ou o Codex se aproxima de um limite ou é redefinido, e quando o Claude Code para e pede permissão. O uso e o horário de redefinição do Claude Code, Codex, Gemini CLI, GitHub Copilot CLI e OpenCode ficam sempre na barra de menus. Ele lê apenas os logs do seu Mac: sem login e sem acesso às Chaves.",
    "copy": "Copiar",
    "copied": "Copiado",
    "terms": "Cole no Terminal. macOS 13 ou posterior. O medidor é gratuito para sempre. O Pro, que inclui as notificações no celular, é grátis por 14 dias e depois custa $3.99, pagamento único.",
@@ -329,7 +346,9 @@
    "off": "desativado",
    "n1": "Quem souber o nome do tópico pode ler suas notificações. Escolha um nome longo e difícil de adivinhar.",
    "n2": "Se você responder em poucos segundos, nenhuma notificação é enviada (cerca de 6 segundos, medido com o Claude Code 2.1.358). Ele fica quieto enquanto você está na mesa e avisa quando você está longe.",
-   "n3": "Os avisos de permissão são para o Claude Code. Só o título e o texto da notificação são enviados, nunca seus logs."
+   "n3": "Os avisos de permissão são para o Claude Code. Só o título e o texto da notificação são enviados, nunca seus logs.",
+   "faq_q": "Qual a diferença para as notificações no celular do próprio Claude Code?",
+   "faq_a": "Com o <a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a>, o Claude Code pode enviar os pedidos de permissão ao app do Claude no celular, e você responde por lá. Se isso basta para você, use o recurso oficial. O AgentMeter é para os outros casos: você usa uma chave de API ou o Amazon Bedrock, sua organização não ativou o Remote Control, você não quer que as transcrições fiquem nos servidores da Anthropic durante a conexão, ou quer receber em um só lugar os limites e redefinições do Claude Code e do Codex (em dezembro de 2026)."
   }
  },
  "it": {
@@ -344,8 +363,8 @@
    "test": "Invia una prova"
   },
   "text": {
-   "h1": "Serve il tuo permesso? Vicino al limite?<br>Te lo dice il telefono.",
-   "lead": "Quando Claude Code si ferma per chiedere un permesso, AgentMeter avvisa il Mac e il telefono. Utilizzo e orari di ripristino di Claude Code, Codex, Gemini CLI, GitHub Copilot CLI e OpenCode sono sempre nella barra dei menu. Legge solo i log sul tuo Mac: nessun accesso con account, nessun accesso al portachiavi.",
+   "h1": "Limiti, ripristini e permessi.<br>Tutto sul telefono.",
+   "lead": "AgentMeter avvisa il Mac e il telefono quando Claude Code o Codex si avvicina a un limite o si ripristina, e quando Claude Code si ferma per chiedere un permesso. Utilizzo e orari di ripristino di Claude Code, Codex, Gemini CLI, GitHub Copilot CLI e OpenCode sono sempre nella barra dei menu. Legge solo i log sul tuo Mac: nessun accesso con account, nessun accesso al portachiavi.",
    "copy": "Copia",
    "copied": "Copiato",
    "terms": "Incollalo nel Terminale. macOS 13 o versioni successive. Il contatore è gratuito per sempre. Pro, che include le notifiche sul telefono, è gratis per 14 giorni, poi $3.99 una tantum.",
@@ -366,7 +385,9 @@
    "off": "disattivato",
    "n1": "Chi conosce il nome del topic può leggere le tue notifiche: sceglilo lungo e difficile da indovinare.",
    "n2": "Se rispondi entro pochi secondi, non viene inviata alcuna notifica (circa 6 secondi, misurati con Claude Code 2.1.358). Resta in silenzio mentre sei alla scrivania e ti raggiunge quando sei lontano.",
-   "n3": "Gli avvisi di permesso valgono per Claude Code. Vengono inviati solo titolo e testo della notifica, mai i log."
+   "n3": "Gli avvisi di permesso valgono per Claude Code. Vengono inviati solo titolo e testo della notifica, mai i log.",
+   "faq_q": "Che differenza c’è con le notifiche sul telefono di Claude Code?",
+   "faq_a": "Con <a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a>, Claude Code può inviare le richieste di permesso all’app mobile Claude e puoi rispondere dal telefono. Se ti basta, usa la funzione ufficiale. AgentMeter è per gli altri casi: usi una chiave API o Amazon Bedrock, la tua organizzazione non ha attivato Remote Control, non vuoi che le trascrizioni siano salvate sui server di Anthropic durante la connessione, oppure vuoi ricevere in un unico posto limiti e ripristini di Claude Code e Codex (dicembre 2026)."
   }
  },
  "nl": {
@@ -381,8 +402,8 @@
    "test": "Test versturen"
   },
   "text": {
-   "h1": "Toestemming nodig? Bijna aan je limiet?<br>Je telefoon laat het weten.",
-   "lead": "Als Claude Code stopt om toestemming te vragen, krijg je een melding op je Mac en je telefoon. Gebruik en resettijden van Claude Code, Codex, Gemini CLI, GitHub Copilot CLI en OpenCode staan altijd in je menubalk. AgentMeter leest alleen de logs op je Mac: niet inloggen, geen toegang tot je sleutelhanger.",
+   "h1": "Limieten, resets en toestemming.<br>Alles op je telefoon.",
+   "lead": "Je krijgt een melding op je Mac en je telefoon als Claude Code of Codex een limiet nadert of wordt gereset, en als Claude Code stopt om toestemming te vragen. Gebruik en resettijden van Claude Code, Codex, Gemini CLI, GitHub Copilot CLI en OpenCode staan altijd in je menubalk. AgentMeter leest alleen de logs op je Mac: niet inloggen, geen toegang tot je sleutelhanger.",
    "copy": "Kopieer",
    "copied": "Gekopieerd",
    "terms": "Plak dit in Terminal. macOS 13 of nieuwer. De meter blijft gratis. Pro, met meldingen op je telefoon, is 14 dagen gratis en kost daarna eenmalig $3.99.",
@@ -403,7 +424,9 @@
    "off": "uit laten",
    "n1": "Iedereen die de topicnaam kent, kan je meldingen lezen. Kies een lange naam die moeilijk te raden is.",
    "n2": "Als je binnen een paar seconden antwoordt, wordt er geen melding verstuurd (ongeveer 6 seconden, gemeten met Claude Code 2.1.358). Aan je bureau blijft het stil; ben je weg, dan bereikt het je.",
-   "n3": "Meldingen voor toestemming werken met Claude Code. Alleen de titel en tekst van de melding worden verstuurd, nooit je logs."
+   "n3": "Meldingen voor toestemming werken met Claude Code. Alleen de titel en tekst van de melding worden verstuurd, nooit je logs.",
+   "faq_q": "Wat is het verschil met de telefoonmeldingen van Claude Code zelf?",
+   "faq_a": "Met <a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a> kan Claude Code toestemmingsvragen naar de Claude-app sturen, en je kunt ze op je telefoon beantwoorden. Is dat genoeg voor je, gebruik dan de officiële functie. AgentMeter is voor de andere gevallen: je gebruikt een API-sleutel of Amazon Bedrock, je organisatie heeft Remote Control niet ingeschakeld, je wilt niet dat sessieverslagen tijdens de verbinding op de servers van Anthropic worden bewaard, of je wilt limieten en resets van Claude Code en Codex op één plek (december 2026)."
   }
  },
  "pl": {
@@ -418,8 +441,8 @@
    "test": "Wyślij test"
   },
   "text": {
-   "h1": "Czeka na zgodę? Blisko limitu?<br>Telefon da Ci znać.",
-   "lead": "Gdy Claude Code zatrzyma się, by poprosić o zgodę, AgentMeter powiadomi Cię na Macu i na telefonie. Zużycie i czas resetu Claude Code, Codex, Gemini CLI, GitHub Copilot CLI i OpenCode są zawsze na pasku menu. Aplikacja czyta tylko logi na Twoim Macu: bez logowania i bez dostępu do pęku kluczy.",
+   "h1": "Limity, resety, prośby o zgodę.<br>Wszystko na telefonie.",
+   "lead": "AgentMeter powiadomi Cię na Macu i na telefonie, gdy Claude Code lub Codex zbliża się do limitu albo limit się zresetuje, a także gdy Claude Code zatrzyma się, by poprosić o zgodę. Zużycie i czas resetu Claude Code, Codex, Gemini CLI, GitHub Copilot CLI i OpenCode są zawsze na pasku menu. Aplikacja czyta tylko logi na Twoim Macu: bez logowania i bez dostępu do pęku kluczy.",
    "copy": "Kopiuj",
    "copied": "Skopiowano",
    "terms": "Wklej w Terminalu. macOS 13 lub nowszy. Miernik jest darmowy na zawsze. Pro, z powiadomieniami na telefonie, jest darmowe przez 14 dni, potem kosztuje $3.99 jednorazowo.",
@@ -440,7 +463,9 @@
    "off": "wyłączone",
    "n1": "Każdy, kto zna nazwę tematu, może czytać Twoje powiadomienia. Wybierz nazwę długą i trudną do odgadnięcia.",
    "n2": "Jeśli odpowiesz w ciągu kilku sekund, powiadomienie nie zostanie wysłane (około 6 sekund, pomiar z Claude Code 2.1.358). Przy biurku jest cicho, a gdy odejdziesz, wiadomość do Ciebie dotrze.",
-   "n3": "Powiadomienia o zgodzie działają z Claude Code. Wysyłane są tylko tytuł i treść powiadomienia, nigdy logi."
+   "n3": "Powiadomienia o zgodzie działają z Claude Code. Wysyłane są tylko tytuł i treść powiadomienia, nigdy logi.",
+   "faq_q": "Czym to się różni od powiadomień na telefonie w samym Claude Code?",
+   "faq_a": "Dzięki <a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a> Claude Code może wysyłać prośby o zgodę do aplikacji mobilnej Claude, a Ty możesz odpowiedzieć z telefonu. Jeśli to wystarcza, użyj oficjalnej funkcji. AgentMeter jest na inne sytuacje: używasz klucza API lub Amazon Bedrock, Twoja organizacja nie włączyła Remote Control, nie chcesz, by zapis sesji był przechowywany na serwerach Anthropic podczas połączenia, albo chcesz dostawać w jednym miejscu limity i resety Claude Code i Codex (stan na grudzień 2026)."
   }
  },
  "ru": {
@@ -455,8 +480,8 @@
    "test": "Отправить тест"
   },
   "text": {
-   "h1": "Нужно разрешение? Лимит близко?<br>Телефон сообщит.",
-   "lead": "Когда Claude Code останавливается и просит разрешение, AgentMeter присылает уведомление на Mac и на телефон. Расход и время сброса Claude Code, Codex, Gemini CLI, GitHub Copilot CLI и OpenCode всегда видны в строке меню. Приложение читает только журналы на вашем Mac: без входа в аккаунт и без доступа к связке ключей.",
+   "h1": "Лимиты, сбросы, запросы разрешений.<br>Всё на вашем телефоне.",
+   "lead": "AgentMeter присылает уведомление на Mac и на телефон, когда Claude Code или Codex приближается к лимиту или лимит сбрасывается, а также когда Claude Code останавливается и просит разрешение. Расход и время сброса Claude Code, Codex, Gemini CLI, GitHub Copilot CLI и OpenCode всегда видны в строке меню. Приложение читает только журналы на вашем Mac: без входа в аккаунт и без доступа к связке ключей.",
    "copy": "Копировать",
    "copied": "Скопировано",
    "terms": "Вставьте в Терминал. macOS 13 или новее. Счётчик бесплатен всегда. Pro с уведомлениями на телефон бесплатен 14 дней, затем $3.99 разово.",
@@ -477,7 +502,9 @@
    "off": "выключено",
    "n1": "Любой, кто знает имя темы, может читать ваши уведомления. Выберите длинное имя, которое трудно угадать.",
    "n2": "Если ответить за несколько секунд, уведомление не отправляется (около 6 секунд, измерено с Claude Code 2.1.358). Пока вы за столом, телефон молчит, а когда отойдёте, уведомление придёт.",
-   "n3": "Уведомления о разрешениях работают с Claude Code. Отправляются только заголовок и текст уведомления, но не журналы."
+   "n3": "Уведомления о разрешениях работают с Claude Code. Отправляются только заголовок и текст уведомления, но не журналы.",
+   "faq_q": "Чем это отличается от собственных уведомлений Claude Code на телефон?",
+   "faq_a": "С <a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a> Claude Code может отправлять запросы разрешений в мобильное приложение Claude, и на них можно ответить с телефона. Если этого достаточно, используйте официальную функцию. AgentMeter нужен в других случаях: вы используете ключ API или Amazon Bedrock, ваша организация не включила Remote Control, вы не хотите, чтобы записи сеансов хранились на серверах Anthropic во время подключения, или хотите получать лимиты и сбросы Claude Code и Codex в одном месте (на декабрь 2026 г.)."
   }
  },
  "uk": {
@@ -492,8 +519,8 @@
    "test": "Надіслати тест"
   },
   "text": {
-   "h1": "Потрібен дозвіл? Ліміт близько?<br>Телефон повідомить.",
-   "lead": "Коли Claude Code зупиняється й просить дозвіл, AgentMeter надсилає сповіщення на Mac і на телефон. Використання й час скидання Claude Code, Codex, Gemini CLI, GitHub Copilot CLI та OpenCode завжди видно в рядку меню. Застосунок читає лише журнали на вашому Mac: без входу в обліковий запис і без доступу до В’язки.",
+   "h1": "Ліміти, скидання, запити дозволів.<br>Усе на вашому телефоні.",
+   "lead": "AgentMeter надсилає сповіщення на Mac і на телефон, коли Claude Code або Codex наближається до ліміту чи ліміт скидається, а також коли Claude Code зупиняється й просить дозвіл. Використання й час скидання Claude Code, Codex, Gemini CLI, GitHub Copilot CLI та OpenCode завжди видно в рядку меню. Застосунок читає лише журнали на вашому Mac: без входу в обліковий запис і без доступу до В’язки.",
    "copy": "Копіювати",
    "copied": "Скопійовано",
    "terms": "Вставте в Термінал. macOS 13 або новіша. Лічильник завжди безкоштовний. Pro зі сповіщеннями на телефон безкоштовний 14 днів, потім $3.99 одноразово.",
@@ -514,7 +541,9 @@
    "off": "вимкнено",
    "n1": "Кожен, хто знає назву теми, може читати ваші сповіщення. Оберіть довгу назву, яку важко вгадати.",
    "n2": "Якщо відповісти за кілька секунд, сповіщення не надсилається (близько 6 секунд, виміряно з Claude Code 2.1.358). Поки ви за столом, телефон мовчить, а коли відійдете, сповіщення надійде.",
-   "n3": "Сповіщення про дозволи працюють із Claude Code. Надсилаються лише заголовок і текст сповіщення, але не журнали."
+   "n3": "Сповіщення про дозволи працюють із Claude Code. Надсилаються лише заголовок і текст сповіщення, але не журнали.",
+   "faq_q": "Чим це відрізняється від власних сповіщень Claude Code на телефон?",
+   "faq_a": "З <a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a> Claude Code може надсилати запити дозволів у мобільний застосунок Claude, і на них можна відповісти з телефону. Якщо цього достатньо, користуйтеся офіційною функцією. AgentMeter потрібен в інших випадках: ви використовуєте ключ API або Amazon Bedrock, ваша організація не ввімкнула Remote Control, ви не хочете, щоб записи сеансів зберігалися на серверах Anthropic під час підключення, або хочете отримувати ліміти й скидання Claude Code і Codex в одному місці (станом на грудень 2026 р.)."
   }
  },
  "tr": {
@@ -529,8 +558,8 @@
    "test": "Test gönder"
   },
   "text": {
-   "h1": "İzin mi bekliyor? Limite mi yaklaştınız?<br>Telefonunuz haber verir.",
-   "lead": "Claude Code izin istemek için durduğunda AgentMeter, Mac’inize ve telefonunuza bildirim gönderir. Claude Code, Codex, Gemini CLI, GitHub Copilot CLI ve OpenCode kullanımı ile sıfırlanma saatleri her zaman menü çubuğunuzdadır. Yalnızca Mac’inizdeki günlükleri okur: oturum açmak veya Anahtar Zinciri erişimi gerekmez.",
+   "h1": "Limitler, sıfırlanmalar, izin istekleri.<br>Hepsi telefonunuzda.",
+   "lead": "Claude Code veya Codex bir limite yaklaştığında ya da limit sıfırlandığında ve Claude Code izin istemek için durduğunda AgentMeter, Mac’inize ve telefonunuza bildirim gönderir. Claude Code, Codex, Gemini CLI, GitHub Copilot CLI ve OpenCode kullanımı ile sıfırlanma saatleri her zaman menü çubuğunuzdadır. Yalnızca Mac’inizdeki günlükleri okur: oturum açmak veya Anahtar Zinciri erişimi gerekmez.",
    "copy": "Kopyala",
    "copied": "Kopyalandı",
    "terms": "Terminal’e yapıştırın. macOS 13 veya sonrası. Ölçer her zaman ücretsizdir. Telefon bildirimlerini içeren Pro 14 gün ücretsiz, sonra tek seferlik $3.99.",
@@ -551,7 +580,9 @@
    "off": "kapalı kalsın",
    "n1": "Konu adını bilen herkes bildirimlerinizi okuyabilir. Uzun ve tahmin edilmesi zor bir ad seçin.",
    "n2": "Birkaç saniye içinde yanıt verirseniz bildirim gönderilmez (Claude Code 2.1.358 ile ölçülen süre yaklaşık 6 saniye). Masanızdayken sessiz kalır, uzaktayken size ulaşır.",
-   "n3": "İzin bildirimleri Claude Code içindir. Yalnızca bildirimin başlığı ve metni gönderilir, günlükleriniz asla gönderilmez."
+   "n3": "İzin bildirimleri Claude Code içindir. Yalnızca bildirimin başlığı ve metni gönderilir, günlükleriniz asla gönderilmez.",
+   "faq_q": "Claude Code’un kendi telefon bildirimlerinden farkı ne?",
+   "faq_a": "<a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a> ile Claude Code, izin isteklerini Claude mobil uygulamasına gönderebilir ve telefonunuzdan yanıtlayabilirsiniz. Bu size yetiyorsa resmî özelliği kullanın. AgentMeter diğer durumlar içindir: API anahtarı veya Amazon Bedrock kullanıyorsanız, kuruluşunuz Remote Control’ü etkinleştirmediyse, bağlantı sırasında oturum dökümlerinin Anthropic sunucularında saklanmasını istemiyorsanız ya da Claude Code ve Codex limitlerini ve sıfırlanmalarını tek yerden almak istiyorsanız (Aralık 2026 itibarıyla)."
   }
  },
  "vi": {
@@ -566,8 +597,8 @@
    "test": "Gửi thử nghiệm"
   },
   "text": {
-   "h1": "Đang chờ bạn cho phép? Sắp chạm giới hạn?<br>Điện thoại sẽ báo cho bạn.",
-   "lead": "Khi Claude Code dừng lại để xin phép, AgentMeter thông báo trên máy Mac và điện thoại của bạn. Mức sử dụng và giờ đặt lại của Claude Code, Codex, Gemini CLI, GitHub Copilot CLI và OpenCode luôn hiển thị trên thanh menu. Ứng dụng chỉ đọc nhật ký trên máy Mac: không cần đăng nhập, không truy cập Chuỗi khóa.",
+   "h1": "Giới hạn, đặt lại, yêu cầu cấp quyền.<br>Tất cả trên điện thoại.",
+   "lead": "AgentMeter thông báo trên máy Mac và điện thoại khi Claude Code hoặc Codex sắp chạm giới hạn hay được đặt lại, và khi Claude Code dừng lại để xin phép. Mức sử dụng và giờ đặt lại của Claude Code, Codex, Gemini CLI, GitHub Copilot CLI và OpenCode luôn hiển thị trên thanh menu. Ứng dụng chỉ đọc nhật ký trên máy Mac: không cần đăng nhập, không truy cập Chuỗi khóa.",
    "copy": "Sao chép",
    "copied": "Đã sao chép",
    "terms": "Dán vào Terminal. Cần macOS 13 trở lên. Công cụ đo luôn miễn phí. Pro, gồm thông báo trên điện thoại, miễn phí 14 ngày, sau đó $3.99 mua một lần.",
@@ -588,7 +619,9 @@
    "off": "để tắt",
    "n1": "Ai biết tên chủ đề đều đọc được thông báo của bạn. Hãy đặt tên dài và khó đoán.",
    "n2": "Nếu bạn trả lời trong vài giây, sẽ không có thông báo nào được gửi (khoảng 6 giây, đo với Claude Code 2.1.358). Ứng dụng im lặng khi bạn ở bàn làm việc và báo cho bạn khi bạn đi vắng.",
-   "n3": "Thông báo xin phép dành cho Claude Code. Chỉ gửi tiêu đề và nội dung thông báo, không bao giờ gửi nhật ký."
+   "n3": "Thông báo xin phép dành cho Claude Code. Chỉ gửi tiêu đề và nội dung thông báo, không bao giờ gửi nhật ký.",
+   "faq_q": "Khác gì so với thông báo điện thoại của chính Claude Code?",
+   "faq_a": "Với <a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a>, Claude Code có thể gửi yêu cầu cấp quyền tới ứng dụng Claude trên điện thoại và bạn trả lời ngay tại đó. Nếu vậy là đủ, hãy dùng tính năng chính thức. AgentMeter dành cho các trường hợp khác: bạn dùng khóa API hoặc Amazon Bedrock, tổ chức của bạn chưa bật Remote Control, bạn không muốn bản ghi phiên được lưu trên máy chủ của Anthropic khi đang kết nối, hoặc bạn muốn nhận giới hạn và giờ đặt lại của Claude Code và Codex ở cùng một nơi (tính đến tháng 12 năm 2026)."
   }
  },
  "id": {
@@ -603,8 +636,8 @@
    "test": "Kirim uji coba"
   },
   "text": {
-   "h1": "Menunggu izin? Hampir mencapai batas?<br>Ponsel Anda memberi tahu.",
-   "lead": "Saat Claude Code berhenti untuk meminta izin, AgentMeter memberi tahu Mac dan ponsel Anda. Pemakaian dan waktu reset Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, dan OpenCode selalu ada di bar menu. Aplikasi hanya membaca log di Mac Anda: tanpa login, tanpa akses Rantai Kunci.",
+   "h1": "Batas, reset, permintaan izin.<br>Semua di ponsel Anda.",
+   "lead": "AgentMeter memberi tahu Mac dan ponsel Anda saat Claude Code atau Codex mendekati batas atau direset, dan saat Claude Code berhenti untuk meminta izin. Pemakaian dan waktu reset Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, dan OpenCode selalu ada di bar menu. Aplikasi hanya membaca log di Mac Anda: tanpa login, tanpa akses Rantai Kunci.",
    "copy": "Salin",
    "copied": "Tersalin",
    "terms": "Tempel di Terminal. macOS 13 atau lebih baru. Meter gratis selamanya. Pro, termasuk notifikasi di ponsel, gratis selama 14 hari, lalu $3.99 sekali bayar.",
@@ -625,7 +658,9 @@
    "off": "biarkan nonaktif",
    "n1": "Siapa pun yang tahu nama topik dapat membaca notifikasi Anda. Gunakan nama yang panjang dan sulit ditebak.",
    "n2": "Jika Anda menjawab dalam beberapa detik, notifikasi tidak dikirim (sekitar 6 detik, diukur dengan Claude Code 2.1.358). Ponsel tetap tenang saat Anda di meja dan memberi tahu saat Anda pergi.",
-   "n3": "Notifikasi izin berlaku untuk Claude Code. Hanya judul dan teks notifikasi yang dikirim, bukan log Anda."
+   "n3": "Notifikasi izin berlaku untuk Claude Code. Hanya judul dan teks notifikasi yang dikirim, bukan log Anda.",
+   "faq_q": "Apa bedanya dengan notifikasi ponsel bawaan Claude Code?",
+   "faq_a": "Dengan <a href=\"https://code.claude.com/docs/en/remote-control\">Remote Control</a>, Claude Code dapat mengirim permintaan izin ke aplikasi seluler Claude, dan Anda dapat menjawabnya dari ponsel. Jika itu sudah cukup, gunakan fitur resminya. AgentMeter cocok untuk kasus lain: Anda memakai kunci API atau Amazon Bedrock, organisasi Anda belum mengaktifkan Remote Control, Anda tidak ingin transkrip sesi disimpan di server Anthropic selama terhubung, atau Anda ingin menerima batas dan reset Claude Code dan Codex di satu tempat (per Desember 2026)."
   }
  }
 }

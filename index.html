@@ -36,8 +36,8 @@
 <section>
 <!-- hero -->
 <div class="hero"><div>
-<h1>許可待ちも、上限も。<br>離席中もスマホに届く。</h1>
-<p class="lead">Claude Code が許可を待って止まったら、Mac とスマホに知らせます。Claude Code・Codex・Gemini CLI・GitHub Copilot CLI・OpenCode の使用量と回復の時刻は、いつもメニューバーに。読むのはこの Mac のログだけ。ログインもキーチェーンへのアクセスもいりません。</p>
+<h1>上限、回復、許可待ち。<br>まとめてスマホに届く。</h1>
+<p class="lead">Claude Code と Codex の上限が近いとき・回復したとき、Claude Code が許可を待って止まったときに、Mac とスマホに知らせます。Claude Code・Codex・Gemini CLI・GitHub Copilot CLI・OpenCode の使用量と回復の時刻は、いつもメニューバーに。読むのはこの Mac のログだけ。ログインもキーチェーンへのアクセスもいりません。</p>
 <div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="コピーしました">コピー</button></div>
 <p class="note">ターミナルに貼って実行します。macOS 13 以降。メーターはずっと無料。スマホ通知などの Pro は14日間試せて、その後は買い切り600円です。</p>
 <p class="more"><a href="#phone">スマホ通知の設定</a> <a href="#install">ほかの入れ方</a></p>
@@ -141,6 +141,10 @@ brew install --cask agentmeter</code></pre>
 <section id="faq">
 <h2>よくある質問</h2>
 <dl>
+<!-- official -->
+<dt>Claude Code 公式のスマホ通知との違いは？</dt>
+<dd>Claude Code の <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a> を使うと、許可の確認を Claude のスマホアプリに通知でき、スマホから答えることもできます。それで足りるなら、公式の機能をおすすめします。AgentMeter が向いているのは、API キーや Amazon Bedrock で使っている、組織で Remote Control が有効になっていない、接続中の会話の記録を Anthropic のサーバーに保存したくない、Claude Code と Codex の上限と回復もまとめて受け取りたい、という場合です（2026年12月時点）。</dd>
+<!-- /official -->
 <dt>どのツールに対応していますか？</dt>
 <dd>Claude Code、Codex、Gemini CLI、GitHub Copilot CLI、OpenCode です。同じ Mac で使っているものを見つけて表示します。表示するツールは設定で選べます。</dd>
 <dt>Claude Code の残り「何%」は公式の値ですか？</dt>

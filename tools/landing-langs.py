@@ -40,6 +40,9 @@ TITLES = {
     'id': 'Batas Claude Code dan Codex di bar menu Mac',
 }
 
+# 解説ページ（sitemap に入れる。1言語だけなので hreflang は付けない）
+GUIDES = ['en/claude-code-phone-notifications']
+
 
 def page(folder):
     return ROOT / folder / 'index.html' if folder else ROOT / 'index.html'
@@ -85,7 +88,7 @@ def main():
         s = s.replace('</nav></header>', switch + '</nav></header>', 1)
         p.write_text(s)
         print(f'{code}: {p.relative_to(ROOT.parent)}')
-    locs = ''.join(f'  <url><loc>{url(f)}</loc></url>\n' for _, f, _ in present)
+    locs = ''.join(f'  <url><loc>{url(f)}</loc></url>\n' for f in [f for _, f, _ in present] + GUIDES)
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + locs + '</urlset>\n')
 

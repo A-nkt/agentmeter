@@ -36,8 +36,8 @@
 <section>
 <!-- hero -->
 <div class="hero"><div>
-<h1>等待許可？快到上限？<br>離開座位，手機也會通知。</h1>
-<p class="lead">Claude Code 停下來請求許可時，AgentMeter 會通知你的 Mac 和手機。Claude Code、Codex、Gemini CLI、GitHub Copilot CLI 和 OpenCode 的用量與重置時間一直顯示在選單列。只讀取這台 Mac 上的記錄，不需登入，也不會存取鑰匙圈。</p>
+<h1>上限、重置、許可請求，<br>全都傳到手機。</h1>
+<p class="lead">Claude Code 或 Codex 接近上限、額度重置，以及 Claude Code 停下來請求許可時，AgentMeter 會通知你的 Mac 和手機。Claude Code、Codex、Gemini CLI、GitHub Copilot CLI 和 OpenCode 的用量與重置時間一直顯示在選單列。只讀取這台 Mac 上的記錄，不需登入，也不會存取鑰匙圈。</p>
 <div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="已拷貝">拷貝</button></div>
 <p class="note">貼到終端機執行。需要 macOS 13 或以上版本。計量器永久免費。包含手機通知的 Pro 可免費試用 14 天，之後一次性 $3.99。</p>
 <p class="more"><a href="#phone">設定手機通知</a> <a href="#install">其他安裝方式</a></p>
@@ -141,6 +141,10 @@ brew install --cask agentmeter</code></pre>
 <section id="faq">
 <h2>常見問題</h2>
 <dl>
+<!-- official -->
+<dt>與 Claude Code 官方的手機通知有什麼不同？</dt>
+<dd>使用 <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a> 時，Claude Code 可以把許可請求推送到 Claude 手機 App，並可直接在手機上回應。如果這已符合需求，建議使用官方功能。AgentMeter 適合以下情況：使用 API 金鑰或 Amazon Bedrock；組織未啟用 Remote Control；不希望連線期間的工作階段記錄保存在 Anthropic 的伺服器上；或想在同一處收到 Claude Code 和 Codex 的上限與重置通知（截至 2026 年 12 月）。</dd>
+<!-- /official -->
 <dt>支援哪些工具？</dt>
 <dd>Claude Code、Codex、Gemini CLI、GitHub Copilot CLI 與 OpenCode——只要是在同一台 Mac 上使用的都可以。你可以在設定中選擇要顯示哪些。</dd>
 <dt>Claude Code 的「%」是官方數據嗎？</dt>

@@ -36,8 +36,8 @@
 <section>
 <!-- hero -->
 <div class="hero"><div>
-<h1>Autorisation à donner ? Limite proche ?<br>Votre téléphone vous prévient.</h1>
-<p class="lead">Quand Claude Code s’arrête pour demander une autorisation, AgentMeter prévient votre Mac et votre téléphone. L’utilisation et les heures de réinitialisation de Claude Code, Codex, Gemini CLI, GitHub Copilot CLI et OpenCode restent dans la barre des menus. Seuls les journaux de votre Mac sont lus : aucune connexion à un compte, aucun accès au trousseau.</p>
+<h1>Limites, réinitialisations, autorisations.<br>Tout sur votre téléphone.</h1>
+<p class="lead">AgentMeter prévient votre Mac et votre téléphone quand Claude Code ou Codex approche d’une limite ou se réinitialise, et quand Claude Code s’arrête pour demander une autorisation. L’utilisation et les heures de réinitialisation de Claude Code, Codex, Gemini CLI, GitHub Copilot CLI et OpenCode restent dans la barre des menus. Seuls les journaux de votre Mac sont lus : aucune connexion à un compte, aucun accès au trousseau.</p>
 <div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Copié">Copier</button></div>
 <p class="note">À coller dans le Terminal. macOS 13 ou version ultérieure. La jauge reste gratuite. Pro, qui inclut les notifications sur téléphone, est gratuit pendant 14 jours, puis $3.99 en paiement unique.</p>
 <p class="more"><a href="#phone">Configurer les notifications sur téléphone</a> <a href="#install">Autres façons d’installer</a></p>
@@ -141,6 +141,10 @@ brew install --cask agentmeter</code></pre>
 <section id="faq">
 <h2>FAQ</h2>
 <dl>
+<!-- official -->
+<dt>Quelle différence avec les notifications sur téléphone de Claude Code ?</dt>
+<dd>Avec <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a>, Claude Code peut envoyer les demandes d’autorisation à l’application mobile Claude, et vous pouvez y répondre depuis le téléphone. Si cela vous suffit, utilisez la fonction officielle. AgentMeter s’adresse aux autres cas : vous utilisez une clé API ou Amazon Bedrock, votre organisation n’a pas activé Remote Control, vous ne voulez pas que les transcriptions soient stockées sur les serveurs d’Anthropic pendant la connexion, ou vous voulez recevoir au même endroit les limites et réinitialisations de Claude Code et de Codex (décembre 2026).</dd>
+<!-- /official -->
 <dt>Quels outils sont pris en charge ?</dt>
 <dd>Claude Code, Codex, Gemini CLI, GitHub Copilot CLI et OpenCode, quels que soient ceux que vous utilisez sur le même Mac. Vous choisissez ceux à afficher dans les Réglages.</dd>
 <dt>Le « % » de Claude Code est-il officiel ?</dt>

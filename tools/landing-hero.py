@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""販売ページの冒頭（見出し・導入ボタン・スマホ通知の見本）と「スマホ通知の設定」の節を入れ直す。
+"""販売ページの冒頭（見出し・導入ボタン・スマホ通知の見本）と「スマホ通知の設定」の節、
+よくある質問の「公式の通知との違い」を入れ直す。
 
 文章は landing-hero.json にある。<!-- hero --> … <!-- /hero --> と <!-- phone --> … <!-- /phone --> の間を
 毎回作り直すので、何度実行してもよい。使い方: python3 -I tools/landing-hero.py
@@ -45,6 +46,8 @@ def main():
         s = block(s, 'hero', hero, r'<h1>.*?</h1>\s*<p class="lead">.*?</p>')
         steps = ''.join(f"<li><h3>{t['s' + n]}</h3><p>{t['p' + n].format(**fill)}</p></li>" for n in '123')
         notes = ''.join(f"<li>{t['n' + n]}</li>" for n in '123')
+        if 'guide' in t:
+            notes += f"<li>{t['guide']}</li>"
         phone = f'''<section id="phone">
 <h2>{t['h2']}</h2>
 <p>{t['intro']}</p>
@@ -54,6 +57,10 @@ def main():
 <ul class="note">{notes}</ul>
 </section>'''
         s = block(s, 'phone', phone, r'(?P<keep>\s*<section id="features">)')
+        faq = f"<dt>{t['faq_q']}</dt>\n<dd>{t['faq_a']}</dd>"
+        if '<!-- official -->' not in s:
+            s = re.sub(r'(<section id="faq">.*?<dl>)', r'\1\n<!-- official --><!-- /official -->', s, count=1, flags=re.S)
+        s = block(s, 'official', faq, r'(?!)')
         script = f'<script defer src="{"../" if folder else ""}site.js"></script>'
         if script not in s:
             s = s.replace('</footer>', '</footer>\n' + script, 1)

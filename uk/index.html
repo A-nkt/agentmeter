@@ -36,8 +36,8 @@
 <section>
 <!-- hero -->
 <div class="hero"><div>
-<h1>Потрібен дозвіл? Ліміт близько?<br>Телефон повідомить.</h1>
-<p class="lead">Коли Claude Code зупиняється й просить дозвіл, AgentMeter надсилає сповіщення на Mac і на телефон. Використання й час скидання Claude Code, Codex, Gemini CLI, GitHub Copilot CLI та OpenCode завжди видно в рядку меню. Застосунок читає лише журнали на вашому Mac: без входу в обліковий запис і без доступу до В’язки.</p>
+<h1>Ліміти, скидання, запити дозволів.<br>Усе на вашому телефоні.</h1>
+<p class="lead">AgentMeter надсилає сповіщення на Mac і на телефон, коли Claude Code або Codex наближається до ліміту чи ліміт скидається, а також коли Claude Code зупиняється й просить дозвіл. Використання й час скидання Claude Code, Codex, Gemini CLI, GitHub Copilot CLI та OpenCode завжди видно в рядку меню. Застосунок читає лише журнали на вашому Mac: без входу в обліковий запис і без доступу до В’язки.</p>
 <div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Скопійовано">Копіювати</button></div>
 <p class="note">Вставте в Термінал. macOS 13 або новіша. Лічильник завжди безкоштовний. Pro зі сповіщеннями на телефон безкоштовний 14 днів, потім $3.99 одноразово.</p>
 <p class="more"><a href="#phone">Налаштувати сповіщення на телефон</a> <a href="#install">Інші способи встановлення</a></p>
@@ -141,6 +141,10 @@ brew install --cask agentmeter</code></pre>
 <section id="faq">
 <h2>FAQ</h2>
 <dl>
+<!-- official -->
+<dt>Чим це відрізняється від власних сповіщень Claude Code на телефон?</dt>
+<dd>З <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a> Claude Code може надсилати запити дозволів у мобільний застосунок Claude, і на них можна відповісти з телефону. Якщо цього достатньо, користуйтеся офіційною функцією. AgentMeter потрібен в інших випадках: ви використовуєте ключ API або Amazon Bedrock, ваша організація не ввімкнула Remote Control, ви не хочете, щоб записи сеансів зберігалися на серверах Anthropic під час підключення, або хочете отримувати ліміти й скидання Claude Code і Codex в одному місці (станом на грудень 2026 р.).</dd>
+<!-- /official -->
 <dt>Які інструменти підтримуються?</dt>
 <dd>Claude Code, Codex, Gemini CLI, GitHub Copilot CLI та OpenCode — ті, якими ви користуєтеся на тому самому Mac. У налаштуваннях можна вибрати, які з них показувати.</dd>
 <dt>«%» для Claude Code — офіційний?</dt>

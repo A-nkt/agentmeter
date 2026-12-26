@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Claude Code permission prompts on your phone: 3 ways compared</title>
+<meta name="description" content="Three ways to get a phone notification when Claude Code is waiting for permission: the official Remote Control push, a small ntfy hook you write yourself, and AgentMeter. What each one needs and what it sends.">
+<link rel="canonical" href="https://a-nkt.github.io/agentmeter/en/claude-code-phone-notifications/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://a-nkt.github.io/agentmeter/en/claude-code-phone-notifications/">
+<meta property="og:title" content="Get Claude Code permission prompts on your phone: 3 ways compared">
+<meta property="og:description" content="Three ways to get a phone notification when Claude Code is waiting for permission: the official Remote Control push, a small ntfy hook you write yourself, and AgentMeter. What each one needs and what it sends.">
+<script defer src="../../stats.js"></script>
+<link rel="stylesheet" href="../../style.css">
+<header><a href="../"><strong>AgentMeter</strong></a><nav><a href="#official">Official</a><a href="#hook">DIY hook</a><a href="#agentmeter">AgentMeter</a><a href="#which">Which one?</a></nav></header>
+<main class="guide">
+<section>
+<h1>Get Claude Code permission prompts on your phone</h1>
+<p class="lead">You start a long task, walk away, and come back to find Claude Code has been waiting for a “yes” the whole time. Here are three ways to have your phone tell you, starting with the one built into Claude Code.</p>
+<p class="note">I make AgentMeter, the third option, and it has a paid tier. The first two are free, and for many people one of them is enough. Checked on December 26, 2026 with Claude Code 2.1.358 on macOS.</p>
+</section>
+
+<section id="which">
+<h2>Which one should you use?</h2>
+<div class="compare"><table>
+<thead><tr><th></th><th>Official push</th><th>DIY hook</th><th>AgentMeter</th></tr></thead>
+<tbody>
+<tr><th>Permission prompts on your phone</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th>Answer from your phone</th><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><th>API key, Amazon Bedrock and similar</th><td>Not supported</td><td>Hooks run locally</td><td>Uses the same local hook</td></tr>
+<tr><th>Team and Enterprise plans</th><td>An Owner must turn on Remote Control</td><td>No Remote Control needed</td><td>No Remote Control needed</td></tr>
+<tr><th>What leaves your computer for this</th><td>The session transcript is stored on Anthropic’s servers while connected</td><td>The title and message you choose, to ntfy</td><td>The notification title and text, to ntfy, Slack or Discord</td></tr>
+<tr><th>Usage-limit and reset alerts</th><td>Not described in the docs</td><td>You would write them</td><td>Claude Code and Codex</td></tr>
+<tr><th>Price</th><td>No separate charge mentioned; needs a claude.ai plan</td><td>Free</td><td>14-day trial, then $3.99 one-time</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>You have a claude.ai plan and Remote Control is available:</strong> use the official push. You can also reply from the phone, which the other two cannot do.</li>
+<li><strong>You cannot or do not want to use Remote Control, and you only need this one alert:</strong> use the hook.</li>
+<li><strong>You also want limit and reset alerts for Claude Code and Codex, without writing scripts:</strong> try AgentMeter (macOS only).</li>
+</ul>
+</section>
+
+<section id="official">
+<h2>1. The official way: Remote Control push</h2>
+<p>Claude Code can push to the Claude mobile app while Remote Control is active.</p>
+<ol>
+<li>Install the Claude app on your phone, sign in with the same account and organization as Claude Code, and allow notifications.</li>
+<li>In Claude Code, run <code>/config</code> and turn on <strong>Push when actions required</strong>. “Push when Claude decides” is a separate switch for things like finished tasks.</li>
+<li>Run <code>/remote-control</code> in the session you want to follow.</li>
+</ol>
+<p>It needs a Pro, Max, Ultra, Team or Enterprise plan. API keys, Amazon Bedrock, Google Cloud’s Agent Platform and Microsoft Foundry are not supported. Pushes are skipped while you are typing in the connected terminal. Details are in the <a href="https://code.claude.com/docs/en/remote-control">Remote Control documentation</a>.</p>
+</section>
+
+<section id="hook">
+<h2>2. The DIY way: a Notification hook and ntfy</h2>
+<p>Claude Code runs your <a href="https://code.claude.com/docs/en/hooks">Notification hook</a> when it is waiting for you. A short script can pass that on to <a href="https://ntfy.sh/">ntfy</a>, a free notification app that needs no account.</p>
+<p><strong>Subscribe.</strong> Install ntfy on your phone, tap “+”, and type a long random topic name in the top field. Leave “Use another server” off. Anyone who knows the name can read your notifications, so treat it like a password.</p>
+<p><strong>Save the script</strong> as <code>~/.claude/notify-phone.sh</code>, put your topic name in it, and run <code>chmod +x ~/.claude/notify-phone.sh</code>. It uses <code>jq</code>.</p>
+<pre><code>#!/bin/sh
+# Claude Code Notification hook: send the title and message to ntfy
+TOPIC=&quot;replace-with-a-long-random-name&quot;
+input=$(cat)
+msg=$(printf &#x27;%s&#x27; &quot;$input&quot; | jq -r &#x27;.message // &quot;Claude Code needs you&quot;&#x27;)
+dir=$(printf &#x27;%s&#x27; &quot;$input&quot; | jq -r &#x27;.cwd // &quot;&quot; | split(&quot;/&quot;) | last&#x27;)
+jq -n --arg t &quot;$TOPIC&quot; --arg d &quot;$dir&quot; --arg m &quot;$msg&quot; \
+  &#x27;{topic: $t, title: (&quot;Claude Code: &quot; + $d), message: $m}&#x27; |
+  curl -fsS -m 10 -H &quot;Content-Type: application/json&quot; -d @- https://ntfy.sh/ &gt;/dev/null
+exit 0</code></pre>
+<p><strong>Add the hook</strong> to <code>~/.claude/settings.json</code>. If you already have a <code>hooks</code> section, merge this into it.</p>
+<pre><code>{
+  &quot;hooks&quot;: {
+    &quot;Notification&quot;: [
+      {
+        &quot;matcher&quot;: &quot;permission_prompt|idle_prompt&quot;,
+        &quot;hooks&quot;: [
+          { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;$HOME/.claude/notify-phone.sh&quot; }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+<p><strong>Test it.</strong> Ask Claude Code for something that needs permission, then do not touch the keyboard. In my test the prompt appeared at 12:05:11 and the notification was sent at 12:05:17.</p>
+<h3>Nothing arrives?</h3>
+<ul>
+<li><strong>You answered too soon.</strong> In a terminal, Claude Code waits about six seconds without typing before it runs the hook for a permission prompt. That keeps your phone quiet while you are at your desk.</li>
+<li><strong>You used PermissionRequest instead.</strong> That hook runs immediately, before the prompt appears, so it would notify you every time, even while you are sitting there.</li>
+<li><strong>The topic is in the wrong place.</strong> In the ntfy app it goes in the top field, not under “Use another server”. This is an easy one to get wrong; it happened in our own setup test.</li>
+</ul>
+</section>
+
+<section id="agentmeter">
+<h2>3. AgentMeter: the same alert, plus limits</h2>
+<p>AgentMeter is a macOS menu bar app that shows how much of your Claude Code and Codex limits is left. It installs the same kind of hook with one checkbox. The Pro tier sends permission prompts, limit warnings and resets to ntfy, Slack or Discord. It cannot answer prompts from your phone.</p>
+<div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Copied">Copy</button></div>
+<p class="note">macOS 13 or later. The meter is free. Pro is free for 14 days, then $3.99 one-time.</p>
+<p><a href="../#phone">Phone setup steps</a> · <a href="../">About AgentMeter</a></p>
+</section>
+</main>
+<footer><p>Small Lamp Software · <a href="../../privacy.html#en">Privacy</a></p>
+<p>Claude and Claude Code are trademarks of Anthropic, and Codex is a trademark of OpenAI. AgentMeter is an independent app and is not affiliated with either company.</p></footer>
+<script defer src="../../site.js"></script>
+</html>

@@ -36,8 +36,8 @@
 <section>
 <!-- hero -->
 <div class="hero"><div>
-<h1>Đang chờ bạn cho phép? Sắp chạm giới hạn?<br>Điện thoại sẽ báo cho bạn.</h1>
-<p class="lead">Khi Claude Code dừng lại để xin phép, AgentMeter thông báo trên máy Mac và điện thoại của bạn. Mức sử dụng và giờ đặt lại của Claude Code, Codex, Gemini CLI, GitHub Copilot CLI và OpenCode luôn hiển thị trên thanh menu. Ứng dụng chỉ đọc nhật ký trên máy Mac: không cần đăng nhập, không truy cập Chuỗi khóa.</p>
+<h1>Giới hạn, đặt lại, yêu cầu cấp quyền.<br>Tất cả trên điện thoại.</h1>
+<p class="lead">AgentMeter thông báo trên máy Mac và điện thoại khi Claude Code hoặc Codex sắp chạm giới hạn hay được đặt lại, và khi Claude Code dừng lại để xin phép. Mức sử dụng và giờ đặt lại của Claude Code, Codex, Gemini CLI, GitHub Copilot CLI và OpenCode luôn hiển thị trên thanh menu. Ứng dụng chỉ đọc nhật ký trên máy Mac: không cần đăng nhập, không truy cập Chuỗi khóa.</p>
 <div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Đã sao chép">Sao chép</button></div>
 <p class="note">Dán vào Terminal. Cần macOS 13 trở lên. Công cụ đo luôn miễn phí. Pro, gồm thông báo trên điện thoại, miễn phí 14 ngày, sau đó $3.99 mua một lần.</p>
 <p class="more"><a href="#phone">Thiết lập thông báo trên điện thoại</a> <a href="#install">Cách cài đặt khác</a></p>
@@ -141,6 +141,10 @@ brew install --cask agentmeter</code></pre>
 <section id="faq">
 <h2>FAQ</h2>
 <dl>
+<!-- official -->
+<dt>Khác gì so với thông báo điện thoại của chính Claude Code?</dt>
+<dd>Với <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a>, Claude Code có thể gửi yêu cầu cấp quyền tới ứng dụng Claude trên điện thoại và bạn trả lời ngay tại đó. Nếu vậy là đủ, hãy dùng tính năng chính thức. AgentMeter dành cho các trường hợp khác: bạn dùng khóa API hoặc Amazon Bedrock, tổ chức của bạn chưa bật Remote Control, bạn không muốn bản ghi phiên được lưu trên máy chủ của Anthropic khi đang kết nối, hoặc bạn muốn nhận giới hạn và giờ đặt lại của Claude Code và Codex ở cùng một nơi (tính đến tháng 12 năm 2026).</dd>
+<!-- /official -->
 <dt>Những công cụ nào được hỗ trợ?</dt>
 <dd>Claude Code, Codex, Gemini CLI, GitHub Copilot CLI và OpenCode — công cụ nào bạn dùng trên cùng một Mac. Bạn có thể chọn hiển thị công cụ nào trong Cài đặt.</dd>
 <dt>“%” của Claude Code có phải số chính thức không?</dt>

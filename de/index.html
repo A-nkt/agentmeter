@@ -36,8 +36,8 @@
 <section>
 <!-- hero -->
 <div class="hero"><div>
-<h1>Erlaubnis nötig? Limit fast erreicht?<br>Ihr Handy sagt Bescheid.</h1>
-<p class="lead">Wenn Claude Code anhält und um Erlaubnis bittet, benachrichtigt AgentMeter Ihren Mac und Ihr Handy. Verbrauch und Reset-Zeiten von Claude Code, Codex, Gemini CLI, GitHub Copilot CLI und OpenCode stehen immer in der Menüleiste. Gelesen werden nur die Logs auf Ihrem Mac: keine Anmeldung, kein Zugriff auf den Schlüsselbund.</p>
+<h1>Limits, Resets, Erlaubnisanfragen.<br>Alles auf Ihrem Handy.</h1>
+<p class="lead">AgentMeter benachrichtigt Ihren Mac und Ihr Handy, wenn Claude Code oder Codex sich einem Limit nähert oder zurückgesetzt wird und wenn Claude Code anhält und um Erlaubnis bittet. Verbrauch und Reset-Zeiten von Claude Code, Codex, Gemini CLI, GitHub Copilot CLI und OpenCode stehen immer in der Menüleiste. Gelesen werden nur die Logs auf Ihrem Mac: keine Anmeldung, kein Zugriff auf den Schlüsselbund.</p>
 <div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Kopiert">Kopieren</button></div>
 <p class="note">Im Terminal einfügen und ausführen. Ab macOS 13. Die Anzeige bleibt kostenlos. Pro mit Handy-Benachrichtigungen ist 14 Tage kostenlos, danach einmalig $3.99.</p>
 <p class="more"><a href="#phone">Handy-Benachrichtigungen einrichten</a> <a href="#install">Andere Installationswege</a></p>
@@ -141,6 +141,10 @@ brew install --cask agentmeter</code></pre>
 <section id="faq">
 <h2>FAQ</h2>
 <dl>
+<!-- official -->
+<dt>Was ist anders als bei den eigenen Handy-Benachrichtigungen von Claude Code?</dt>
+<dd>Mit <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a> kann Claude Code Erlaubnisanfragen an die Claude-App senden, und Sie können direkt am Handy antworten. Wenn Ihnen das reicht, nutzen Sie die offizielle Funktion. AgentMeter ist für die anderen Fälle gedacht: Sie nutzen einen API-Schlüssel oder Amazon Bedrock, Ihre Organisation hat Remote Control nicht aktiviert, Sie möchten nicht, dass Sitzungsprotokolle während der Verbindung auf den Servern von Anthropic gespeichert werden, oder Sie möchten Limits und Resets von Claude Code und Codex an einem Ort (Stand: Dezember 2026).</dd>
+<!-- /official -->
 <dt>Welche Tools werden unterstützt?</dt>
 <dd>Claude Code, Codex, Gemini CLI, GitHub Copilot CLI und OpenCode – was immer Sie auf demselben Mac nutzen. In den Einstellungen wählen Sie, welche angezeigt werden.</dd>
 <dt>Ist das „%“ bei Claude Code offiziell?</dt>

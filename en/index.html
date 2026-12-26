@@ -36,8 +36,8 @@
 <section>
 <!-- hero -->
 <div class="hero"><div>
-<h1>Waiting for permission? Near a limit?<br>Your phone will tell you.</h1>
-<p class="lead">When Claude Code stops to ask for permission, AgentMeter notifies your Mac and your phone. Usage and reset times for Claude Code, Codex, Gemini CLI, GitHub Copilot CLI and OpenCode stay in your menu bar. It reads only the logs on your Mac: no sign-in, no Keychain access.</p>
+<h1>Limits, resets, permission prompts.<br>All on your phone.</h1>
+<p class="lead">AgentMeter notifies your Mac and your phone when Claude Code or Codex nears a limit or resets, and when Claude Code stops to ask for permission. Usage and reset times for Claude Code, Codex, Gemini CLI, GitHub Copilot CLI and OpenCode stay in your menu bar. It reads only the logs on your Mac: no sign-in, no Keychain access.</p>
 <div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Copied">Copy</button></div>
 <p class="note">Paste it into Terminal. macOS 13 or later. The meter is free forever. Pro, which includes phone notifications, is free for 14 days, then $3.99 one-time.</p>
 <p class="more"><a href="#phone">Set up phone notifications</a> <a href="#install">Other ways to install</a></p>
@@ -56,7 +56,7 @@
 <div class="setup"><ol><li><h3>Subscribe on your phone</h3><p>Install the <a href="https://ntfy.sh/">ntfy</a> app and tap “+”. Type a topic name of your own in <strong>the top field</strong> and tap Subscribe. Leave “Use another server” off.</p></li><li><h3>Enter the same topic in AgentMeter</h3><p>Open “Settings…” from the menu, enter <code>https://ntfy.sh/your-topic</code> in “Also send to phone (ntfy)” and click “Send a test”. If it shows up on your phone, you are set.</p></li><li><h3>Turn on permission alerts</h3><p>Just above, tick “Notify instantly when Claude Code needs permission or input”. This adds one hook to your Claude Code settings and leaves your other hooks alone.</p></li></ol>
 <div class="ntfy" aria-hidden="true"><div class="top"><span>Cancel</span><b>Add subscription</b><span>Subscribe</span></div>
 <p class="field">Topic name (e.g. agentmeter- plus a long random string)</p><p class="row"><span>Use another server</span><em>leave off</em><i></i></p></div></div>
-<ul class="note"><li>Anyone who knows the topic name can read your notifications, so make it long and hard to guess.</li><li>If you answer a prompt within a few seconds, no notification is sent (about 6 seconds, measured with Claude Code 2.1.358). It stays quiet while you are at your desk and reaches you when you are away.</li><li>Permission alerts are for Claude Code. Only the notification title and text are sent, never your logs.</li></ul>
+<ul class="note"><li>Anyone who knows the topic name can read your notifications, so make it long and hard to guess.</li><li>If you answer a prompt within a few seconds, no notification is sent (about 6 seconds, measured with Claude Code 2.1.358). It stays quiet while you are at your desk and reaches you when you are away.</li><li>Permission alerts are for Claude Code. Only the notification title and text are sent, never your logs.</li><li><a href="claude-code-phone-notifications/">Compare 3 ways to get Claude Code prompts on your phone</a>, including the official one</li></ul>
 </section>
 <!-- /phone -->
 
@@ -141,6 +141,10 @@ brew install --cask agentmeter</code></pre>
 <section id="faq">
 <h2>FAQ</h2>
 <dl>
+<!-- official -->
+<dt>How is this different from Claude Code’s own phone notifications?</dt>
+<dd>With <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a>, Claude Code can push permission prompts to the Claude mobile app, and you can answer them from your phone. If that covers you, use it. AgentMeter is for when it does not: you use an API key or Amazon Bedrock, your organization has not enabled Remote Control, you do not want session transcripts stored on Anthropic’s servers while connected, or you want Claude Code and Codex limits and resets in the same place (as of December 2026).</dd>
+<!-- /official -->
 <dt>Which tools are supported?</dt>
 <dd>Claude Code, Codex, Gemini CLI, GitHub Copilot CLI and OpenCode — whichever you use on the same Mac. You can choose which ones to show in Settings.</dd>
 <dt>Is the Claude Code “%” official?</dt>
