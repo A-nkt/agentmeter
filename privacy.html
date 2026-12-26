@@ -31,6 +31,8 @@
 <h2>購入時の情報</h2>
 <p>ライセンスの購入は Stripe（Managed Payments）で行い、販売者は Stripe の Link として表示されます。カード番号などの決済情報は Stripe が扱い、Small Lamp Software は受け取りません。</p>
 <p>支払いの後、Small Lamp Software のキー発行サーバー（Cloudflare Workers）が Stripe から署名つきの支払いの知らせを受け取り、メールアドレスを入れたライセンスキーを作って画面に表示します。発行したキーとメールアドレスは、表示のためにキー発行サーバー（Cloudflare の保存領域）に最長400日置きます。メールアドレスはキーの発行と問い合わせへの対応にだけ使います（Stripe の記録にも残ります）。</p>
+<h2>販売ページのアクセスの集計</h2>
+<p>本アプリではなく、この販売サイトの製品ページでは、ページの表示、インストールのコマンドのコピー、ダウンロードと購入のリンクのクリックを数えます。Small Lamp Software の集計サーバー（Cloudflare Workers）に保存するのは、日付（UTC）・種類・ページ・参照元のドメイン（または URL の from の値）ごとの合計の件数だけです。Cookie や識別子は使わず、IP アドレスやブラウザの情報は集計に保存しません。ブラウザの Do Not Track か Global Privacy Control がオンのときは数えません。</p>
 <h2>お問い合わせ</h2>
 <p>販売開始時に、連絡先をこのページに記載します。</p>
 <p class="note">制定日: 2026年12月19日（下書き）</p>
@@ -49,6 +51,7 @@
 <p>Settings (including the phone-notification URL), the cost recorded when you hit a limit, notification history, the trial start date and your license key are stored in macOS preferences (UserDefaults) on your Mac. Usage history is kept in ~/Library/Application Support/AgentMeter, and the latest values for the terminal command (plus imported official Claude Code figures, if you turned that on) in ~/.agentmeter. Running the uninstall script with <code>AGENTMETER_PURGE=1</code> removes all of it.</p>
 <p>Purchases are processed by Stripe (Managed Payments); the seller is shown as Stripe’s Link. Stripe handles your card details; Small Lamp Software never receives them.</p>
 <p>After payment, Small Lamp Software’s license server (Cloudflare Workers) receives a signed payment notice from Stripe and creates a license key containing your email address, which is shown on screen. The issued key and your email are kept in the license server’s storage (Cloudflare) for up to 400 days so the page can show them. Your email is used only to issue your key and answer support requests (it also remains in Stripe’s records).</p>
+<p><strong>Website statistics (this site, not the app).</strong> The product pages count page views, copies of the install command, and clicks on the download and buy links. Small Lamp Software’s statistics server (Cloudflare Workers) stores only totals per day (UTC), event type, page and referring domain (or the “from” value in the URL). There are no cookies or identifiers, and IP addresses and browser details are not stored in the statistics. Nothing is counted if your browser sends Do Not Track or Global Privacy Control.</p>
 <p class="note">Effective December 19, 2026 (draft)</p>
 </section>
 </main>
