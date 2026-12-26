@@ -233,8 +233,8 @@
    "test": "Envoyer un test"
   },
   "text": {
-   "h1": "Une autorisation à donner ? Une limite proche ?<br>Votre téléphone vous prévient.",
-   "lead": "Quand Claude Code s’arrête pour demander une autorisation, AgentMeter prévient votre Mac et votre téléphone. L’utilisation et les heures de réinitialisation de Claude Code, Codex, Gemini CLI, GitHub Copilot CLI et OpenCode restent dans la barre des menus. Seuls les journaux de votre Mac sont lus : aucune connexion à un compte, aucun accès au trousseau.",
+   "h1": "Autorisation à donner ? Limite proche ?<br>Votre téléphone vous prévient.",
+   "lead": "Quand Claude Code s’arrête pour demander une autorisation, AgentMeter prévient votre Mac et votre téléphone. L’utilisation et les heures de réinitialisation de Claude Code, Codex, Gemini CLI, GitHub Copilot CLI et OpenCode restent dans la barre des menus. Seuls les journaux de votre Mac sont lus : aucune connexion à un compte, aucun accès au trousseau.",
    "copy": "Copier",
    "copied": "Copié",
    "terms": "À coller dans le Terminal. macOS 13 ou version ultérieure. La jauge reste gratuite. Pro, qui inclut les notifications sur téléphone, est gratuit pendant 14 jours, puis $3.99 en paiement unique.",
@@ -246,14 +246,14 @@
    "h2": "Configurer les notifications sur téléphone",
    "intro": "AgentMeter utilise ntfy, une application de notification gratuite. Aucun compte ntfy n’est nécessaire.",
    "s1": "S’abonner sur le téléphone",
-   "p1": "Installez l’application <a href=\"https://ntfy.sh/\">ntfy</a> et touchez « + ». Saisissez un nom de sujet de votre choix dans <strong>le champ du haut</strong>, puis touchez Subscribe. Laissez « Use another server » désactivé.",
+   "p1": "Installez l’application <a href=\"https://ntfy.sh/\">ntfy</a> et touchez « + ». Saisissez un nom de sujet de votre choix dans <strong>le champ du haut</strong>, puis touchez Subscribe. Laissez « Use another server » désactivé.",
    "s2": "Saisir le même sujet dans AgentMeter",
-   "p2": "Ouvrez « {settings} » dans le menu, saisissez <code>https://ntfy.sh/votre-sujet</code> dans « {field} » et cliquez sur « {test} ». Si la notification arrive sur votre téléphone, c’est prêt.",
+   "p2": "Ouvrez « {settings} » dans le menu, saisissez <code>https://ntfy.sh/votre-sujet</code> dans « {field} » et cliquez sur « {test} ». Si la notification arrive sur votre téléphone, c’est prêt.",
    "s3": "Activer les alertes d’autorisation",
-   "p3": "Juste au-dessus, cochez « {check} ». Un hook est ajouté aux réglages de Claude Code ; vos autres hooks ne changent pas.",
+   "p3": "Juste au-dessus, cochez « {check} ». Un hook est ajouté aux réglages de Claude Code ; vos autres hooks ne changent pas.",
    "topic": "Nom du sujet (par ex. agentmeter- suivi d’une longue suite aléatoire)",
    "off": "laisser désactivé",
-   "n1": "Toute personne qui connaît le nom du sujet peut lire vos notifications : choisissez-le long et difficile à deviner.",
+   "n1": "Toute personne qui connaît le nom du sujet peut lire vos notifications : choisissez-le long et difficile à deviner.",
    "n2": "Si vous répondez en quelques secondes, aucune notification n’est envoyée (environ 6 secondes, mesuré avec Claude Code 2.1.358). L’app reste discrète quand vous êtes à votre bureau et vous joint quand vous êtes absent.",
    "n3": "Les alertes d’autorisation concernent Claude Code. Seuls le titre et le texte de la notification sont envoyés, jamais vos journaux."
   }
