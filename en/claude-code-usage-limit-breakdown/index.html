@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What used up your Claude Code limit? 4 ways to find out</title>
+<meta name="description" content="Why does the Claude Code limit run out so fast? Four ways to see what used it: the built-in /usage breakdown, ccusage, a short Python script, and AgentMeter. What each one shows and what it leaves out.">
+<link rel="canonical" href="https://a-nkt.github.io/agentmeter/en/claude-code-usage-limit-breakdown/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://a-nkt.github.io/agentmeter/en/claude-code-usage-limit-breakdown/">
+<meta property="og:title" content="What used up your Claude Code limit? 4 ways to find out">
+<meta property="og:description" content="Why does the Claude Code limit run out so fast? Four ways to see what used it: the built-in /usage breakdown, ccusage, a short Python script, and AgentMeter. What each one shows and what it leaves out.">
+<script defer src="../../stats.js"></script>
+<link rel="stylesheet" href="../../style.css">
+<header><a href="../"><strong>AgentMeter</strong></a><nav><a href="#usage">/usage</a><a href="#ccusage">ccusage</a><a href="#script">Script</a><a href="#agentmeter">AgentMeter</a></nav></header>
+<main class="guide">
+<section>
+<h1>What used up your Claude Code limit?</h1>
+<p class="lead">You hit the 5-hour limit much sooner than expected. Was it the subagents, one long session, or coming back after lunch? Here are four ways to find out, starting with the one built into Claude Code.</p>
+<p class="note">I make AgentMeter, the fourth option, and the breakdown is part of its paid tier. The first three are free, and one of them may be all you need. Checked against the public documentation on December 27, 2026.</p>
+</section>
+
+<section id="which">
+<h2>Which one answers your question?</h2>
+<div class="compare"><table>
+<thead><tr><th></th><th>/usage</th><th>ccusage</th><th>Script below</th><th>AgentMeter</th></tr></thead>
+<tbody>
+<tr><th>Split by</th><td>Skills, subagents, plugins, MCP servers</td><td>Day, week, month, session, project</td><td>Token type, subagents, idle time</td><td>Session name, folder, model</td></tr>
+<tr><th>Period</th><td>Last 24 hours or 7 days</td><td>Whatever logs you still have</td><td>Any number of days still in your logs</td><td>Current 5-hour window, today, 7, 30 or 90 days</td></tr>
+<tr><th>Other tools</th><td>Claude Code only</td><td>Codex and many others</td><td>Claude Code only</td><td>Codex, Gemini CLI, Copilot CLI, OpenCode</td></tr>
+<tr><th>Where it runs</th><td>Inside Claude Code</td><td>Terminal</td><td>Terminal, Python 3</td><td>macOS menu bar</td></tr>
+<tr><th>Price</th><td>Included</td><td>Free, open source</td><td>Free</td><td>Breakdown: 14-day trial, then $3.99 one-time</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>“Is it a skill, a plugin or an MCP server?”</strong> Use <code>/usage</code>. The other three do not split it that way.</li>
+<li><strong>“Which day or session was it?”</strong> Use ccusage.</li>
+<li><strong>“Is it cache writes, subagents, or coming back after a break?”</strong> Run the script.</li>
+<li><strong>“What is using the window I am in right now, by task?”</strong> Try AgentMeter.</li>
+</ul>
+</section>
+
+<section id="usage">
+<h2>1. Built in: /usage</h2>
+<p>Type <code>/usage</code> in Claude Code. On a Pro, Max, Ultra, Team or Enterprise plan it shows your plan limits and what recent usage went to: skills, subagents, plugins and individual MCP servers, each as a percentage. Press <code>d</code> for the last 24 hours or <code>w</code> for the last 7 days. It also points out habits behind 10% or more of your usage, such as long context and cache misses.</p>
+<p>It is computed from the session history on this machine, so other computers and claude.ai are not included. The documentation does not describe a split by project folder, a longer history or an export. Details are in the <a href="https://code.claude.com/docs/en/costs">cost documentation</a>.</p>
+</section>
+
+<section id="ccusage">
+<h2>2. By day and session: ccusage</h2>
+<p><a href="https://github.com/ccusage/ccusage">ccusage</a> is a free, open-source command that turns the local logs of Claude Code, Codex and many other agents into reports.</p>
+<pre><code>npx ccusage@latest claude daily</code></pre>
+<p>It also has weekly, monthly and session reports, and <code>--instances</code> groups them by project. Start here if you want totals over time in the terminal.</p>
+</section>
+
+<section id="script">
+<h2>3. By token type: a 50-line script</h2>
+<p>Claude Code writes a log of every session under <code>~/.claude/projects/</code>. Each response records four token counts. They cost very different amounts: a cache write is 1.25× the input price (5-minute cache) or 2× (1-hour cache), while a cache read is 0.025× to 0.1× depending on the <a href="https://platform.claude.com/docs/en/about-claude/pricing">model</a>.</p>
+<p>This script adds them up and shows how much went to subagents, and how much was rewritten after a break. It uses only the usage numbers, not your conversations, and sends nothing. Save it as <code>cc_usage_mix.py</code> and run <code>python3 cc_usage_mix.py 30</code>.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Count token types in the last N days of Claude Code logs. Does not read conversation text.&quot;&quot;&quot;
+import collections, datetime as dt, glob, json, os, sys
+
+days = int(sys.argv[1]) if len(sys.argv) &gt; 1 else 30
+since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)
+seen, rows = set(), []
+for path in glob.glob(os.path.expanduser(&quot;~/.claude/projects/**/*.jsonl&quot;), recursive=True):
+    if os.path.getmtime(path) &lt; since.timestamp():
+        continue
+    for line in open(path, errors=&quot;ignore&quot;):
+        if &#x27;&quot;usage&quot;&#x27; not in line:
+            continue
+        try:
+            o = json.loads(line)
+        except ValueError:
+            continue
+        m = o.get(&quot;message&quot;) or {}
+        u = m.get(&quot;usage&quot;)
+        if o.get(&quot;type&quot;) != &quot;assistant&quot; or not u:
+            continue
+        key = (m.get(&quot;id&quot;), o.get(&quot;requestId&quot;))  # one response can span several lines
+        if key in seen:
+            continue
+        seen.add(key)
+        t = dt.datetime.fromisoformat(o[&quot;timestamp&quot;].replace(&quot;Z&quot;, &quot;+00:00&quot;))
+        if t &gt;= since:
+            sub = o.get(&quot;isSidechain&quot;) or &quot;/subagents/&quot; in path
+            rows.append((path, t, sub, u))
+
+kinds = [&quot;input_tokens&quot;, &quot;output_tokens&quot;, &quot;cache_creation_input_tokens&quot;, &quot;cache_read_input_tokens&quot;]
+total, sub_total, gaps, gap_n, last = collections.Counter(), collections.Counter(), collections.Counter(), collections.Counter(), {}
+for path, t, sub, u in sorted(rows, key=lambda r: (r[0], r[1])):
+    for k in kinds:
+        total[k] += u.get(k) or 0
+        if sub:
+            sub_total[k] += u.get(k) or 0
+    gap = (t - last[path]).total_seconds() / 60 if path in last else None
+    last[path] = t
+    b = &quot;start&quot; if gap is None else &quot;&lt;5m&quot; if gap &lt; 5 else &quot;5-60m&quot; if gap &lt; 60 else &quot;&gt;60m&quot;
+    gaps[b] += u.get(&quot;cache_creation_input_tokens&quot;) or 0
+    gap_n[b] += 1
+
+all_tokens = sum(total.values()) or 1
+print(f&quot;last {days} days: {len(rows)} responses, {all_tokens:,} tokens&quot;)
+for k in kinds:
+    print(f&quot;  {k:30} {total[k]:&gt;15,}  {total[k] / all_tokens:6.1%}  (subagents {sub_total[k] / max(total[k], 1):.0%})&quot;)
+cw = total[&quot;cache_creation_input_tokens&quot;] or 1
+print(&quot;cache writes by idle time before the response:&quot;)
+for b in [&quot;start&quot;, &quot;&lt;5m&quot;, &quot;5-60m&quot;, &quot;&gt;60m&quot;]:
+    print(f&quot;  {b:6} {gap_n[b]:&gt;7} responses  {gaps[b] / cw:6.1%} of cache writes  avg {gaps[b] / max(gap_n[b], 1):&gt;9,.0f} tokens&quot;)</code></pre>
+<h3>What it showed on my own logs</h3>
+<p>From November 21 to December 20, 2026: 36,402 responses, about $3,400 at public API prices. These are estimates, not what Anthropic bills or counts toward a limit, but the proportions helped.</p>
+<ul>
+<li><strong>A few big tasks.</strong> 13 of 403 sessions made up half of the total. The largest was 23%, and 81% of that one was subagents.</li>
+<li><strong>Cache writes.</strong> 2.6% of the tokens, 38% of the cost.</li>
+<li><strong>Breaks mattered less than I thought.</strong> A response after more than an hour away rewrote about 113,000 tokens, but together those were 5% of cache writes. 75% came from normal back-and-forth.</li>
+</ul>
+<p>What I would try first: tell Claude how many subagents to use and on what, and have it read only the part of a long file or log that it needs.</p>
+</section>
+
+<section id="agentmeter">
+<h2>4. By task, in the menu bar: AgentMeter</h2>
+<p>AgentMeter is a macOS menu bar app that keeps your limits and reset times for Claude Code, Codex and three other tools in view. The Pro tier lists which sessions and folders are using the current 5-hour window, forecasts when you will reach the limit, and makes 7, 30 and 90-day reports with CSV and JSON export. The history stays after Claude Code deletes its old logs (30 days by default).</p>
+<figure><img src="../../img/detail-benchmark-en.png" alt="AgentMeter details window with usage by session and by folder (sample logs)" loading="lazy"><figcaption>Details window · sample logs (numbers are made up)</figcaption></figure>
+<p>It reads the logs on your Mac and stays offline unless you turn on phone notifications. It does not split usage by skill, plugin or MCP server; <code>/usage</code> does.</p>
+<div class="get"><code>curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh</code><button type="button" data-copy="curl -fsSL https://a-nkt.github.io/agentmeter/install.sh | sh" data-done="Copied">Copy</button></div>
+<p class="note">macOS 13 or later. The meter is free. Pro is free for 14 days, then $3.99 one-time.</p>
+<p><a href="../">About AgentMeter</a> · <a href="../claude-code-phone-notifications/">Get permission prompts on your phone</a></p>
+</section>
+</main>
+<footer><p>Small Lamp Software · <a href="../../privacy.html#en">Privacy</a></p>
+<p>Claude and Claude Code are trademarks of Anthropic, and Codex is a trademark of OpenAI. AgentMeter is an independent app and is not affiliated with either company.</p></footer>
+<script defer src="../../site.js"></script>
+</html>
